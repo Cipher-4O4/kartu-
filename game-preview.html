@@ -1,0 +1,3947 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Crown of Glyphs — Tactical Chess Deckbuilder</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      /* Chess.com Authentic Warm Dark Palette */
+      --bg-root: #1e1e1e;
+      --bg-nav: #161512;
+      --bg-surface: #262421;
+      --bg-surface-hover: #312e2b;
+      --bg-surface-active: #3b3734;
+      
+      --border-base: rgba(255, 255, 255, 0.08);
+      --border-light: rgba(255, 255, 255, 0.14);
+      --border-accent: #69923e;
+      
+      --text-primary: #ffffff;
+      --text-secondary: #c3c1be;
+      --text-muted: #8b8987;
+      --text-faint: #565452;
+      
+      /* Accents */
+      --green-brand: #81b64c;
+      --green-hover: #96c95d;
+      --blue-team: #3b82f6;
+      --blue-subtle: rgba(59, 130, 246, 0.15);
+      --red-team: #ef4444;
+      --red-subtle: rgba(239, 68, 68, 0.15);
+      --gold-accent: #f59e0b;
+      
+      /* Board Square Colors (Sleek Tactical Slate & Olive Options) */
+      --tile-light: #ece9d8;
+      --tile-dark: #779952;
+      --tile-highlight: rgba(245, 158, 11, 0.42);
+      --tile-dest: rgba(129, 182, 76, 0.6);
+      --tile-attack: rgba(239, 68, 68, 0.55);
+      
+      --font-main: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    /* Dark Tactical Slate Board Preset */
+    body.theme-obsidian {
+      --tile-light: #526075;
+      --tile-dark: #2c3545;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+    }
+
+    body {
+      background: var(--bg-root);
+      color: var(--text-primary);
+      font-family: var(--font-main);
+      min-height: 100vh;
+      display: flex;
+      overflow-x: hidden;
+      overflow-y: auto;
+    }
+
+    
+    /* ============================================================
+       LIVING TCG CARD ANIMATIONS (FLUID 60FPS CSS KEYFRAMES)
+       ============================================================ */
+    @keyframes charFloat {
+      0% { transform: translateY(0px); }
+      100% { transform: translateY(-5px); }
+    }
+
+    @keyframes auraPulse {
+      0%, 100% { transform: scale(0.96); opacity: 0.45; }
+      50% { transform: scale(1.04); opacity: 0.85; }
+    }
+
+    @keyframes haloSpin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    @keyframes ringSpin {
+      0% { transform: rotate(360deg); }
+      100% { transform: rotate(0deg); }
+    }
+
+    @keyframes glowPulse {
+      0%, 100% { opacity: 0.75; filter: drop-shadow(0 0 2px currentColor); }
+      50% { opacity: 1; filter: drop-shadow(0 0 8px currentColor); }
+    }
+
+    @keyframes emberRise1 {
+      0% { transform: translate(0, 0); opacity: 0.2; }
+      50% { opacity: 0.9; }
+      100% { transform: translate(-4px, -18px); opacity: 0; }
+    }
+
+    @keyframes emberRise2 {
+      0% { transform: translate(0, 0); opacity: 0.2; }
+      50% { opacity: 0.8; }
+      100% { transform: translate(5px, -22px); opacity: 0; }
+    }
+
+    @keyframes emberRise3 {
+      0% { transform: translate(0, 0); opacity: 0.1; }
+      50% { opacity: 0.95; }
+      100% { transform: translate(-2px, -26px); opacity: 0; }
+    }
+
+    @keyframes holoSweep {
+      0% { transform: translateX(-150%) skewX(-25deg); opacity: 0; }
+      50% { opacity: 0.35; }
+      100% { transform: translateX(250%) skewX(-25deg); opacity: 0; }
+    }
+
+    @keyframes shockwaveExpand {
+      0% { transform: scale(0.6); opacity: 0.8; }
+      100% { transform: scale(1.15); opacity: 0; }
+    }
+
+    /* Animation Classes Applied to SVGs */
+    .animated-card-art, .anim-ult-svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    .anim-char-float {
+      animation: charFloat 2.8s ease-in-out infinite alternate;
+      transform-origin: 50% 80%;
+    }
+
+    .anim-aura-pulse {
+      animation: auraPulse 3.2s ease-in-out infinite;
+      transform-origin: 50% 50%;
+    }
+
+    .anim-halo-spin {
+      animation: haloSpin 14s linear infinite;
+      transform-origin: 50% 50%;
+    }
+
+    .anim-ring-spin {
+      animation: ringSpin 10s linear infinite;
+      transform-origin: 50% 50%;
+    }
+
+    .anim-glow-pulse {
+      animation: glowPulse 2s ease-in-out infinite;
+    }
+
+    .anim-ember-1 { animation: emberRise1 2.2s linear infinite; }
+    .anim-ember-2 { animation: emberRise2 2.8s linear infinite; }
+    .anim-ember-3 { animation: emberRise3 3.4s linear infinite; }
+
+    .anim-shockwave {
+      animation: shockwaveExpand 1.8s ease-out infinite;
+      transform-origin: 50% 50%;
+    }
+
+    /* Card Holographic Foil Layer */
+    .king-tcg-card::after, .ultimate-tcg-card::after {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      border-radius: 12px;
+      background: linear-gradient(105deg, transparent 20%, rgba(255, 255, 255, 0.08) 35%, rgba(255, 215, 0, 0.15) 45%, transparent 60%);
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      z-index: 10;
+    }
+
+    .king-tcg-card:hover::after, .ultimate-tcg-card:hover::after {
+      opacity: 1;
+      animation: holoSweep 1.6s ease-in-out infinite;
+    }
+
+    /* Physical Card Dimensions & Depth */
+    .king-art-canvas {
+      height: 128px !important;
+      position: relative;
+    }
+
+    .ult-art-frame {
+      height: 128px !important;
+      position: relative;
+    }
+
+    /* ============================================================
+       1. LEFT NAVIGATION RAIL (CHESS.COM STYLE, CLEAN & PROFESSIONAL)
+       ============================================================ */
+    .left-rail {
+      width: 210px;
+      min-width: 210px;
+      background: var(--bg-nav);
+      border-right: 1px solid var(--border-base);
+      display: flex;
+      flex-direction: column;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      z-index: 20;
+    }
+
+    .brand-header {
+      padding: 16px 16px 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-logo-svg {
+      width: 32px;
+      height: 32px;
+      color: var(--green-brand);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+      color: var(--text-primary);
+      line-height: 1.15;
+    }
+
+    .brand-subtitle {
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--text-muted);
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    .nav-menu {
+      list-style: none;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      flex: 1;
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 12px;
+      border-radius: 6px;
+      color: var(--text-secondary);
+      font-size: 13.5px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 0.12s, color 0.12s;
+    }
+
+    .nav-link:hover {
+      background: var(--bg-surface-hover);
+      color: var(--text-primary);
+    }
+
+    .nav-link.active {
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-weight: 700;
+    }
+
+    .nav-icon {
+      width: 18px;
+      height: 18px;
+      stroke-width: 2;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .nav-link.active .nav-icon {
+      color: var(--green-brand);
+    }
+
+    .nav-badge {
+      margin-left: auto;
+      font-size: 10px;
+      font-family: var(--font-mono);
+      padding: 2px 5px;
+      border-radius: 4px;
+      background: var(--bg-surface-hover);
+      color: var(--text-muted);
+    }
+
+    /* Rail Bottom Controls */
+    .rail-footer {
+      padding: 12px 10px;
+      border-top: 1px solid var(--border-base);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .btn-auth-signup {
+      width: 100%;
+      padding: 9px;
+      background: var(--green-brand);
+      color: #ffffff;
+      border: 0;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.12s;
+    }
+
+    .btn-auth-signup:hover {
+      background: var(--green-hover);
+    }
+
+    .btn-auth-login {
+      width: 100%;
+      padding: 8px;
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-base);
+      border-radius: 6px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.12s;
+    }
+
+    .btn-auth-login:hover {
+      background: var(--bg-surface-hover);
+      color: var(--text-primary);
+    }
+
+    .rail-sublinks {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 4px 4px 0;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .rail-sublink {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      color: var(--text-muted);
+      text-decoration: none;
+    }
+
+    .rail-sublink:hover {
+      color: var(--text-secondary);
+    }
+
+    /* ============================================================
+       2. CENTER ARENA: THE BATTLEFIELD + DUAL CHESS.COM STATUS BARS
+       ============================================================ */
+    .center-arena {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 18px 24px 28px;
+      min-width: 0;
+    }
+
+    .stage-wrapper {
+      width: 100%;
+      max-width: 680px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    /* Opponent & Player Bar (Exact Chess.com Layout) */
+    .player-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 4px;
+    }
+
+    .player-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .player-avatar-box {
+      width: 36px;
+      height: 36px;
+      border-radius: 4px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-base);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      overflow: hidden;
+    }
+
+    .player-avatar-box.red-border {
+      border-left: 3px solid var(--red-team);
+    }
+
+    .player-avatar-box.blue-border {
+      border-left: 3px solid var(--blue-team);
+    }
+
+    .avatar-icon-svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    .player-name-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .player-name {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .player-rating {
+      font-size: 11px;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+    }
+
+    .player-faction-badge {
+      font-size: 9px;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 1px 5px;
+      border-radius: 3px;
+    }
+
+    .player-faction-badge.red {
+      background: var(--red-subtle);
+      color: var(--red-team);
+    }
+
+    .player-faction-badge.blue {
+      background: var(--blue-subtle);
+      color: var(--blue-team);
+    }
+
+    .player-subrow {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 2px;
+      font-size: 11px;
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+    }
+
+    .stat-pill {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .captured-pieces {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      min-height: 16px;
+    }
+
+    .captured-icon {
+      width: 14px;
+      height: 14px;
+      opacity: 0.7;
+    }
+
+    /* Timer / Clock Box (Chess.com Clock style) */
+    .player-clock {
+      padding: 6px 12px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-base);
+      border-radius: 4px;
+      font-family: var(--font-mono);
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .player-clock.active-turn {
+      background: #ffffff;
+      color: #000000;
+      border-color: #ffffff;
+    }
+
+    /* King Ultimate Skill Button (PRD Section 3.B) */
+    .btn-ultimate-skill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 8px;
+      border-radius: 4px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-base);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-ultimate-skill:hover {
+      background: var(--bg-surface-hover);
+      color: var(--text-primary);
+      border-color: var(--border-light);
+    }
+
+    .btn-ultimate-skill.ready {
+      color: #000000;
+      background: var(--gold-accent);
+      border-color: #ffffff;
+      box-shadow: 0 0 12px rgba(245, 158, 11, 0.6);
+      animation: ultReadyPulse 1.6s infinite alternate ease-in-out;
+      cursor: pointer;
+    }
+
+    @keyframes ultReadyPulse {
+      0% { transform: scale(1); box-shadow: 0 0 6px rgba(245, 158, 11, 0.4); }
+      100% { transform: scale(1.04); box-shadow: 0 0 16px rgba(245, 158, 11, 0.85); }
+    }
+
+    /* Unit Inspector Bar (PRD Section 3.B Roles) */
+    .unit-inspector-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 12px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-base);
+      border-radius: 4px;
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    .inspector-title {
+      font-weight: 700;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .inspector-role {
+      color: var(--text-muted);
+      font-size: 10.5px;
+      font-family: var(--font-main);
+      text-align: right;
+    }
+
+    /* ============================================================
+       THE BOARD FRAME & BOARD (LONGER: 8x10 DEFAULT)
+       ============================================================ */
+    .board-container {
+      position: relative;
+      background: var(--bg-surface);
+      padding: 18px;
+      border-radius: 6px;
+      border: 1px solid var(--border-base);
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.03);
+      overflow: hidden;
+      transition: transform 0.15s ease-out;
+    }
+
+    /* PRD 3.A: Ambient Faction Territory Glows */
+    .board-container::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 48px;
+      background: linear-gradient(180deg, rgba(239, 68, 68, 0.14) 0%, transparent 100%);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .board-container::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 48px;
+      background: linear-gradient(0deg, rgba(59, 130, 246, 0.14) 0%, transparent 100%);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Screen shake on heavy combat / spell impact */
+    .board-container.shake-sm {
+      animation: boardMicroShake 0.22s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+    }
+
+    @keyframes boardMicroShake {
+      0%, 100% { transform: translate(0, 0); }
+      20% { transform: translate(-2px, 1.5px); }
+      40% { transform: translate(2px, -1.5px); }
+      60% { transform: translate(-1.5px, -1px); }
+      80% { transform: translate(1px, 1px); }
+    }
+
+    .board-grid-frame {
+      position: relative;
+      width: 100%;
+      z-index: 2;
+    }
+
+    .board-canvas {
+      display: grid;
+      width: 100%;
+      border-radius: 3px;
+      overflow: hidden;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+      position: relative;
+    }
+
+    /* Responsive grid aspect ratios */
+    .board-canvas.grid-8x10 {
+      grid-template-columns: repeat(8, 1fr);
+      grid-template-rows: repeat(10, 1fr);
+      aspect-ratio: 8 / 10;
+    }
+
+    .board-canvas.grid-8x8 {
+      grid-template-columns: repeat(8, 1fr);
+      grid-template-rows: repeat(8, 1fr);
+      aspect-ratio: 1 / 1;
+    }
+
+    .board-canvas.grid-6x10 {
+      grid-template-columns: repeat(6, 1fr);
+      grid-template-rows: repeat(10, 1fr);
+      aspect-ratio: 6 / 10;
+    }
+
+    /* Files & Ranks Coordinates with Crosshair Hover Glow */
+    .files-coord {
+      display: grid;
+      width: 100%;
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--text-muted);
+      padding: 3px 0;
+      z-index: 2;
+      position: relative;
+    }
+
+    .files-coord.cols-8 { grid-template-columns: repeat(8, 1fr); }
+    .files-coord.cols-6 { grid-template-columns: repeat(6, 1fr); }
+
+    .files-coord span.active-coord {
+      color: var(--gold-accent);
+      text-shadow: 0 0 8px rgba(245, 158, 11, 0.6);
+      transform: scale(1.15);
+      transition: all 0.1s ease;
+    }
+
+    .ranks-coord {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: -14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-around;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--text-muted);
+      z-index: 2;
+    }
+
+    .ranks-coord span.active-coord {
+      color: var(--gold-accent);
+      text-shadow: 0 0 8px rgba(245, 158, 11, 0.6);
+      transform: scale(1.15);
+      transition: all 0.1s ease;
+    }
+
+    /* Board Tiles with Tactical Bevel */
+    .tile {
+      position: relative;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: background 0.12s ease;
+    }
+
+    .tile.light {
+      background: var(--tile-light);
+      box-shadow: inset 0 0 0 0.5px rgba(255, 255, 255, 0.05);
+    }
+
+    .tile.dark {
+      background: var(--tile-dark);
+      box-shadow: inset 0 0 0 0.5px rgba(0, 0, 0, 0.15);
+    }
+
+    /* Subtle hover inner highlight */
+    .tile:hover::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.28);
+      pointer-events: none;
+      z-index: 4;
+    }
+
+    /* Selected Tile Active Concentric Pulse */
+    .tile.selected {
+      background: var(--tile-highlight) !important;
+      z-index: 5;
+    }
+
+    .tile.selected::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      box-shadow: inset 0 0 0 2px var(--gold-accent), 0 0 14px rgba(245, 158, 11, 0.4);
+      animation: tileSelectPulse 1.8s ease-in-out infinite alternate;
+      pointer-events: none;
+      z-index: 4;
+    }
+
+    @keyframes tileSelectPulse {
+      0% { box-shadow: inset 0 0 0 2px var(--gold-accent), 0 0 6px rgba(245, 158, 11, 0.25); }
+      100% { box-shadow: inset 0 0 0 2px var(--gold-accent), 0 0 16px rgba(245, 158, 11, 0.55); }
+    }
+
+    /* Valid Destination Subtle Breathing Pip */
+    .tile.valid-dest::after {
+      content: "";
+      width: 28%;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: var(--tile-dest);
+      pointer-events: none;
+      z-index: 4;
+      animation: destPipPulse 1.5s ease-in-out infinite alternate;
+    }
+
+    @keyframes destPipPulse {
+      0% { transform: scale(0.85); opacity: 0.75; }
+      100% { transform: scale(1.1); opacity: 1; }
+    }
+
+    /* Valid Attack Rotating Target Reticle */
+    .tile.valid-attack {
+      background: var(--tile-attack) !important;
+      z-index: 5;
+    }
+
+    .tile.valid-attack::after {
+      content: "";
+      width: 76%;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      border: 2px dashed rgba(239, 68, 68, 0.9);
+      pointer-events: none;
+      z-index: 4;
+      animation: attackReticleSpin 8s linear infinite;
+    }
+
+    @keyframes attackReticleSpin {
+      100% { transform: rotate(360deg); }
+    }
+
+    /* Dynamic Visual FX Elements on Board */
+    .fx-ripple {
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 2px solid var(--blue-team);
+      pointer-events: none;
+      transform: translate(-50%, -50%) scale(0.5);
+      opacity: 1;
+      animation: rippleExpand 0.45s ease-out forwards;
+      z-index: 20;
+    }
+
+    @keyframes rippleExpand {
+      to {
+        transform: translate(-50%, -50%) scale(4);
+        opacity: 0;
+      }
+    }
+
+    .fx-spell-beam {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 25;
+      animation: spellBeamFlash 0.4s ease-out forwards;
+    }
+
+    @keyframes spellBeamFlash {
+      0% {
+        background: radial-gradient(circle, rgba(56, 189, 248, 0.8) 0%, rgba(56, 189, 248, 0.2) 60%, transparent 100%);
+        transform: scale(0.6);
+        opacity: 0;
+      }
+      35% {
+        background: radial-gradient(circle, rgba(255, 255, 255, 0.95) 0%, rgba(56, 189, 248, 0.7) 50%, transparent 100%);
+        transform: scale(1.15);
+        opacity: 1;
+      }
+      100% {
+        background: radial-gradient(circle, rgba(56, 189, 248, 0.4) 0%, transparent 80%);
+        transform: scale(1.4);
+        opacity: 0;
+      }
+    }
+
+    .fx-slash {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      pointer-events: none;
+      z-index: 25;
+    }
+
+    .fx-slash-blade {
+      width: 120%;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, #ffffff, var(--red-team), transparent);
+      box-shadow: 0 0 10px var(--red-team);
+      transform: rotate(-35deg) scaleX(0);
+      animation: slashSlice 0.3s cubic-bezier(0.1, 0.9, 0.2, 1) forwards;
+    }
+
+    @keyframes slashSlice {
+      0% { transform: rotate(-35deg) scaleX(0); opacity: 0; }
+      40% { transform: rotate(-35deg) scaleX(1); opacity: 1; }
+      100% { transform: rotate(-35deg) scaleX(1.2); opacity: 0; }
+    }
+
+    /* Floating Combat Text (Damage / Buff / Status) */
+    .floating-combat-text {
+      position: absolute;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      pointer-events: none;
+      z-index: 30;
+      transform: translate(-50%, -50%);
+      animation: combatFloatUp 0.85s cubic-bezier(0.2, 0.8, 0.3, 1) forwards;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.9);
+      white-space: nowrap;
+    }
+
+    .floating-combat-text.damage {
+      color: #ff4d6d;
+      font-size: 13px;
+    }
+
+    .floating-combat-text.magic {
+      color: #38bdf8;
+      font-size: 13px;
+    }
+
+    .floating-combat-text.shield {
+      color: #f59e0b;
+      font-size: 12px;
+    }
+
+    @keyframes combatFloatUp {
+      0% {
+        opacity: 0;
+        transform: translate(-50%, 0) scale(0.7);
+      }
+      25% {
+        opacity: 1;
+        transform: translate(-50%, -14px) scale(1.15);
+      }
+      65% {
+        opacity: 1;
+        transform: translate(-50%, -24px) scale(1);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(-50%, -36px) scale(0.9);
+      }
+    }
+
+    /* Clean Vector Chess Pieces */
+    .piece-svg {
+      width: 82%;
+      height: 82%;
+      pointer-events: none;
+      filter: drop-shadow(0 2px 3px rgba(0,0,0,0.4));
+      transition: transform 0.1s ease;
+    }
+
+    .tile:hover .piece-svg {
+      transform: scale(1.05);
+    }
+
+    /* Blue Team (Clean Crisp White/Sapphire) */
+    .piece-svg.team-blue .piece-body {
+      fill: #ffffff;
+      stroke: #1e293b;
+      stroke-width: 1.5;
+    }
+
+    .piece-svg.team-blue .piece-accent {
+      fill: #3b82f6;
+    }
+
+    /* Red Team (Clean Crisp Charcoal/Crimson) */
+    .piece-svg.team-red .piece-body {
+      fill: #262626;
+      stroke: #0a0a0a;
+      stroke-width: 1.5;
+    }
+
+    .piece-svg.team-red .piece-accent {
+      fill: #ef4444;
+    }
+
+    .piece-hp-tag {
+      position: absolute;
+      bottom: 2px;
+      right: 2px;
+      font-family: var(--font-mono);
+      font-size: 8px;
+      font-weight: 700;
+      padding: 0 3px;
+      border-radius: 2px;
+      line-height: 1.2; 
+      background: rgba(0, 0, 0, 0.75);
+      color: #ffffff;
+    }
+
+    /* ============================================================
+       TACTICAL CARD DOCK (CLEAN, MINIMALIST, HIGH LEGIBILITY)
+       ============================================================ */
+    .card-dock {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-base);
+      border-radius: 6px;
+      padding: 12px 14px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+    }
+
+    .card-dock-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .dock-title {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dock-count {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--blue-team);
+      font-weight: 700;
+    }
+
+    .dock-helper {
+      color: var(--text-muted);
+      font-size: 11px;
+      font-family: var(--font-main);
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    .tactical-card {
+      position: relative;
+      background: #181b22;
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 6px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 105px;
+      cursor: pointer;
+      transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+    }
+
+    /* Simple, clean colored accent bar on top */
+    .tactical-card.type-attack {
+      border-top: 3px solid #e11d48;
+    }
+    .tactical-card.type-defense {
+      border-top: 3px solid #0284c7;
+    }
+    .tactical-card.type-tactical {
+      border-top: 3px solid #d97706;
+    }
+    .tactical-card.type-element {
+      border-top: 3px solid #059669;
+    }
+
+    .tactical-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(255, 255, 255, 0.25);
+      background: #1e222b;
+    }
+
+    .tactical-card.selected {
+      border-color: #38bdf8 !important;
+      background: #152233 !important;
+      box-shadow: 0 0 0 1px #38bdf8, 0 6px 18px rgba(0, 0, 0, 0.5);
+    }
+
+    .card-head-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+    }
+
+    .card-cat-name {
+      font-size: 9px;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--text-muted);
+    }
+
+    .card-mana-pill {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      color: #38bdf8;
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 1px 6px;
+      border-radius: 4px;
+      letter-spacing: 0.3px;
+    }
+
+    .card-name-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.25;
+      margin-bottom: 4px;
+    }
+
+    .card-effect-text {
+      font-size: 10.5px;
+      color: #94a3b8;
+      line-height: 1.4;
+      flex: 1;
+    }
+
+    .card-target-footer {
+      margin-top: 8px;
+      padding-top: 6px;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      font-size: 9.5px;
+      font-family: var(--font-mono);
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .card-ready-status {
+      color: #38bdf8;
+      font-weight: 700;
+      font-size: 9px;
+      display: none;
+    }
+
+    .tactical-card.selected .card-ready-status {
+      display: inline-block;
+    }
+
+    /* ============================================================
+       3. RIGHT SIDEBAR (CHESS.COM EXACT ACTION PANEL)
+       ============================================================ */
+    .right-sidebar {
+      width: 330px;
+      min-width: 330px;
+      background: var(--bg-nav);
+      border-left: 1px solid var(--border-base);
+      display: flex;
+      flex-direction: column;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      z-index: 20;
+    }
+
+    .panel-top {
+      padding: 18px 18px 14px;
+      border-bottom: 1px solid var(--border-base);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .panel-top-icon {
+      width: 24px;
+      height: 24px;
+      color: var(--green-brand);
+    }
+
+    .panel-heading {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--text-primary);
+      letter-spacing: -0.3px;
+    }
+
+    /* Chess.com Style Large Action Cards */
+    .action-stack {
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      border-bottom: 1px solid var(--border-base);
+    }
+
+    .action-card {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 13px 14px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-base);
+      border-radius: 8px;
+      color: var(--text-primary);
+      cursor: pointer;
+      text-align: left;
+      text-decoration: none;
+      transition: background 0.12s, border-color 0.12s;
+    }
+
+    .action-card:hover {
+      background: var(--bg-surface-hover);
+      border-color: var(--border-light);
+    }
+
+    .action-card.highlight {
+      background: #2b2b2b;
+      border-color: var(--border-light);
+    }
+
+    .action-card-icon {
+      width: 34px;
+      height: 34px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--green-brand);
+      flex-shrink: 0;
+    }
+
+    .action-card-icon svg {
+      width: 26px;
+      height: 26px;
+      stroke-width: 1.8;
+    }
+
+    .action-card-text strong {
+      display: block;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .action-card-text span {
+      display: block;
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 1px;
+    }
+
+    /* Board Controls: Size & Theme */
+    .board-config-box {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border-base);
+      background: rgba(0,0,0,0.15);
+    }
+
+    .config-label {
+      font-size: 10px;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .btn-segmented-group {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+      background: var(--bg-surface);
+      padding: 3px;
+      border-radius: 6px;
+      border: 1px solid var(--border-base);
+    }
+
+    .segmented-btn {
+      padding: 6px 4px;
+      background: transparent;
+      border: 0;
+      border-radius: 4px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      text-align: center;
+      transition: background 0.12s, color 0.12s;
+    }
+
+    .segmented-btn.active {
+      background: var(--bg-surface-hover);
+      color: var(--text-primary);
+      font-weight: 700;
+    }
+
+    /* Turn Controller */
+    .turn-status-panel {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border-base);
+    }
+
+    .turn-summary-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .active-turn-label {
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .active-turn-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--blue-team);
+    }
+
+    .active-turn-dot.red {
+      background: var(--red-team);
+    }
+
+    .btn-end-turn {
+      width: 100%;
+      padding: 11px;
+      background: var(--green-brand);
+      border: 0;
+      border-radius: 6px;
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      letter-spacing: 0.3px;
+      transition: background 0.12s;
+    }
+
+    .btn-end-turn:hover {
+      background: var(--green-hover);
+    }
+
+    /* Move History Table (Authentic Chess.com Table) */
+    .move-log-panel {
+      flex: 1;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      min-height: 180px;
+    }
+
+    .log-title-row {
+      font-size: 10.5px;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .move-table {
+      flex: 1;
+      overflow-y: auto;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-base);
+      border-radius: 4px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+    }
+
+    .move-row {
+      display: grid;
+      grid-template-columns: 36px 1fr 1fr;
+      padding: 4px 8px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+      color: var(--text-secondary);
+    }
+
+    .move-row:nth-child(even) {
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .move-idx {
+      color: var(--text-muted);
+    }
+
+    .move-action.spell {
+      color: var(--gold-accent);
+    }
+
+    .move-action.capture {
+      color: var(--red-team);
+    }
+
+    /* ============================================================
+       MODAL: RITUAL PRA-PERTANDINGAN (KING TACTICS SELECTION - PRD 3.D)
+       ============================================================ */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.85);
+      backdrop-filter: blur(6px);
+      z-index: 200;
+      display: none;
+      place-items: center;
+      padding: 16px;
+    }
+
+    .modal-overlay.open {
+      display: grid;
+    }
+
+    .modal-dialog {
+      width: min(880px, 96vw);
+      max-height: 92vh;
+      overflow-y: auto;
+      background: #141721;
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
+      padding: 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
+      position: relative;
+    }
+
+    .modal-dialog::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, #f59e0b, #e11d48, #0284c7, #10b981);
+    }
+
+    .modal-header {
+      margin-bottom: 16px;
+    }
+
+    .modal-header h3 {
+      font-size: 19px;
+      font-weight: 800;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .modal-header p {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-top: 4px;
+      line-height: 1.45;
+    }
+
+    /* King selection tabs inside modal */
+    .modal-king-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    @media (max-width: 700px) {
+      .modal-king-tabs {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .modal-king-tab {
+      background: #0f121b;
+      border: 1px solid var(--border-base);
+      border-radius: 6px;
+      padding: 10px 12px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.15s ease;
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .modal-king-tab:hover {
+      background: var(--bg-surface-hover);
+      border-color: var(--border-light);
+      color: #ffffff;
+    }
+
+    .modal-king-tab.active {
+      border-color: #f59e0b;
+      background: #1c2233;
+      color: #ffffff;
+      box-shadow: 0 0 0 1px #f59e0b, inset 0 0 12px rgba(245, 158, 11, 0.15);
+    }
+
+    .ritual-cards-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    @media (max-width: 820px) {
+      .ritual-cards-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .ritual-box {
+      background: #0c0f17;
+      border: 2px solid #d4af37;
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      cursor: pointer;
+      transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+      position: relative;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.75), inset 0 0 0 1px rgba(212, 175, 55, 0.2);
+    }
+
+    .ritual-box:hover {
+      border-color: #fbbf24;
+      transform: translateY(-5px);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.85), 0 0 24px rgba(245, 158, 11, 0.3), inset 0 0 0 1px rgba(251, 191, 36, 0.4);
+    }
+
+    .ritual-box.active {
+      border-color: #fbbf24;
+      background: #141926;
+      box-shadow: 0 0 0 2px #fbbf24, 0 18px 44px rgba(0, 0, 0, 0.9), 0 0 32px rgba(245, 158, 11, 0.45);
+    }
+
+    .ritual-box-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .ritual-box-tag {
+      font-size: 10.5px;
+      font-weight: 800;
+      color: #fbbf24;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+    }
+
+    .ritual-box-cd {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 800;
+      color: #fbbf24;
+      background: rgba(245, 158, 11, 0.15);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      border-radius: 4px;
+      padding: 3px 8px;
+    }
+
+    .ritual-box-art {
+      width: 100%;
+      height: 96px;
+      background: #07090e;
+      border: 1px solid rgba(245, 158, 11, 0.3);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fbbf24;
+      position: relative;
+      overflow: hidden;
+      box-shadow: inset 0 4px 14px rgba(0, 0, 0, 0.9);
+    }
+
+    .ritual-box-art::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 50%, rgba(245, 158, 11, 0.12) 0%, rgba(0,0,0,0.85) 100%);
+      pointer-events: none;
+    }
+
+    .ritual-box-art svg {
+      width: 44px;
+      height: 44px;
+      position: relative;
+      z-index: 1;
+      filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.95));
+      transition: transform 0.2s ease;
+    }
+
+    .ritual-box:hover .ritual-box-art svg {
+      transform: scale(1.1);
+    }
+
+    .ritual-box h4 {
+      font-size: 16px;
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.2;
+      letter-spacing: 0.5px;
+    }
+
+    .ritual-box .ritual-sub {
+      font-size: 11.5px;
+      color: #fbbf24;
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    .ritual-box .ritual-desc {
+      font-size: 12px;
+      color: #e2e8f0;
+      line-height: 1.45;
+      margin-top: 6px;
+      background: rgba(0, 0, 0, 0.35);
+      padding: 9px 11px;
+      border-radius: 6px;
+      border-left: 3px solid #fbbf24;
+      flex: 1;
+    }
+
+    .ritual-box .ritual-passive {
+      font-size: 11px;
+      color: #94a3b8;
+      font-style: italic;
+      line-height: 1.4;
+      margin-top: 4px;
+      background: rgba(255, 255, 255, 0.02);
+      padding: 6px 8px;
+      border-radius: 4px;
+    }
+
+    .ritual-box .ritual-btn {
+      margin-top: 6px;
+      padding: 9px 12px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      border-radius: 6px;
+      border: 1.5px solid #d4af37;
+      background: rgba(212, 175, 55, 0.12);
+      color: #fbbf24;
+      text-align: center;
+      transition: all 0.2s ease;
+    }
+
+    .ritual-box:hover .ritual-btn {
+      background: rgba(212, 175, 55, 0.25);
+      border-color: #fbbf24;
+    }
+
+    .ritual-box.active .ritual-btn {
+      background: linear-gradient(135deg, #fbbf24, #d4af37);
+      color: #0b0e14;
+      border-color: #fbbf24;
+      box-shadow: 0 4px 14px rgba(245, 158, 11, 0.35);
+    }
+
+    .modal-actions {
+      margin-top: 20px;
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    .btn-secondary {
+      padding: 8px 16px;
+      background: transparent;
+      border: 1px solid var(--border-base);
+      border-radius: 6px;
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      padding: 8px 18px;
+      background: var(--green-brand);
+      border: 0;
+      border-radius: 6px;
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    @media (max-width: 1080px) {
+      .left-rail { width: 60px; min-width: 60px; }
+      .brand-title, .brand-subtitle, .nav-link span, .nav-badge, .rail-footer { display: none; }
+      .nav-link { justify-content: center; padding: 12px; }
+      .right-sidebar { width: 280px; min-width: 280px; }
+    }
+  
+    /* ============================================================
+       3-COLUMN PORTRAIT TCG CARDS (STRICT DESKTOP & MOBILE GRID)
+       ============================================================ */
+    .king-ultimates-section {
+      background: #10141f !important;
+      border: 1px solid var(--border-base) !important;
+      border-radius: 12px !important;
+      padding: 22px 24px !important;
+      margin-bottom: 24px !important;
+      position: relative !important;
+    }
+
+    .ultimates-cards-grid {
+      display: grid !important;
+      grid-template-columns: repeat(3, 1fr) !important;
+      gap: 22px !important;
+      width: 100% !important;
+      box-sizing: border-box !important;
+      margin-top: 14px !important;
+    }
+
+    @media (max-width: 900px) {
+      .ultimates-cards-grid {
+        grid-template-columns: 1fr !important;
+      }
+    }
+
+    /* Vertical Portrait Card */
+    .ultimate-tcg-card {
+      background: #0d111a !important;
+      border: 2px solid #d4af37 !important;
+      border-radius: 14px !important;
+      padding: 14px !important;
+      display: flex !important;
+      flex-direction: column !important;
+      gap: 10px !important;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.8), inset 0 0 0 1px rgba(212, 175, 55, 0.25) !important;
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1) !important;
+      cursor: pointer !important;
+      position: relative !important;
+      width: 100% !important;
+      box-sizing: border-box !important;
+    }
+
+    .ultimate-tcg-card:hover {
+      transform: translateY(-6px) scale(1.015) !important;
+      border-color: #fbbf24 !important;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.85), 0 0 24px rgba(245, 158, 11, 0.3), inset 0 0 0 1px rgba(251, 191, 36, 0.4) !important;
+    }
+
+    .ultimate-tcg-card.selected {
+      border-color: #fbbf24 !important;
+      background: #141926 !important;
+      box-shadow: 0 0 0 2px #fbbf24, 0 20px 48px rgba(0, 0, 0, 0.9), 0 0 32px rgba(245, 158, 11, 0.45) !important;
+    }
+
+    .ult-card-top {
+      display: flex !important;
+      align-items: center !important;
+      justify-content: space-between !important;
+    }
+
+    .ult-choice-tag {
+      font-family: var(--font-cinzel), serif !important;
+      font-size: 10.5px !important;
+      font-weight: 800 !important;
+      color: #fbbf24 !important;
+      letter-spacing: 0.8px !important;
+    }
+
+    .ult-cooldown-badge {
+      font-family: var(--font-mono) !important;
+      font-size: 11px !important;
+      font-weight: 800 !important;
+      color: #fbbf24 !important;
+      background: rgba(245, 158, 11, 0.15) !important;
+      border: 1px solid rgba(245, 158, 11, 0.35) !important;
+      border-radius: 4px !important;
+      padding: 3px 8px !important;
+    }
+
+    /* Generous, Beautiful Art Frame (Height 175px) */
+    .ult-art-frame {
+      width: 100% !important;
+      height: 175px !important;
+      background: #090a10 !important;
+      border: 1.5px solid rgba(212, 175, 55, 0.4) !important;
+      border-radius: 8px !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      position: relative !important;
+      overflow: hidden !important;
+      box-shadow: inset 0 4px 14px rgba(0, 0, 0, 0.9) !important;
+    }
+
+    .ult-art-frame svg, .full-ult-art {
+      width: 100% !important;
+      height: 100% !important;
+      display: block !important;
+      object-fit: cover !important;
+    }
+
+    .ult-info-block {
+      flex: 1 !important;
+      display: flex !important;
+      flex-direction: column !important;
+      gap: 6px !important;
+    }
+
+    .ult-card-name {
+      font-family: var(--font-cinzel), serif !important;
+      font-size: 15.5px !important;
+      font-weight: 800 !important;
+      color: #ffffff !important;
+      line-height: 1.2 !important;
+      letter-spacing: 0.5px !important;
+    }
+
+    .ult-card-subtitle {
+      font-size: 11.5px !important;
+      color: #fbbf24 !important;
+      font-weight: 600 !important;
+    }
+
+    .ult-card-desc {
+      font-size: 12px !important;
+      color: #e2e8f0 !important;
+      line-height: 1.45 !important;
+      background: rgba(0, 0, 0, 0.4) !important;
+      padding: 9px 11px !important;
+      border-radius: 6px !important;
+      border-left: 3px solid #fbbf24 !important;
+    }
+
+    .ult-card-passive {
+      font-size: 11px !important;
+      color: #94a3b8 !important;
+      line-height: 1.4 !important;
+      font-style: italic !important;
+      background: rgba(255, 255, 255, 0.02) !important;
+      padding: 6px 9px !important;
+      border-radius: 4px !important;
+    }
+
+    .ult-select-btn {
+      margin-top: 4px !important;
+      width: 100% !important;
+      padding: 10px 14px !important;
+      font-family: var(--font-cinzel), serif !important;
+      font-size: 12px !important;
+      font-weight: 800 !important;
+      letter-spacing: 0.6px !important;
+      border-radius: 6px !important;
+      border: 1.5px solid #d4af37 !important;
+      background: rgba(212, 175, 55, 0.12) !important;
+      color: #fbbf24 !important;
+      cursor: pointer !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      gap: 8px !important;
+      transition: all 0.2s ease !important;
+    }
+
+    .ultimate-tcg-card:hover .ult-select-btn {
+      background: rgba(212, 175, 55, 0.25) !important;
+      border-color: #fbbf24 !important;
+    }
+
+    .ultimate-tcg-card.selected .ult-select-btn {
+      background: linear-gradient(135deg, #fbbf24, #d4af37) !important;
+      color: #0b0e14 !important;
+      border-color: #fbbf24 !important;
+      box-shadow: 0 4px 14px rgba(245, 158, 11, 0.35) !important;
+    }
+
+  
+    /* ============================================================
+       MINI TCG CARDS IN TACTICAL HAND DOCK (MATCHING BOARD THEME)
+       ============================================================ */
+    .card-grid {
+      display: grid !important;
+      grid-template-columns: repeat(4, 1fr) !important;
+      gap: 12px !important;
+      margin-top: 10px !important;
+    }
+
+    @media (max-width: 900px) {
+      .card-grid {
+        grid-template-columns: repeat(2, 1fr) !important;
+      }
+    }
+
+    .tactical-card {
+      position: relative !important;
+      background: #0d1017 !important;
+      border: 1.5px solid rgba(255, 255, 255, 0.12) !important;
+      border-radius: 8px !important;
+      padding: 10px 11px !important;
+      display: flex !important;
+      flex-direction: column !important;
+      justify-content: space-between !important;
+      min-height: 150px !important;
+      cursor: pointer !important;
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5) !important;
+      user-select: none !important;
+      overflow: hidden !important;
+    }
+
+    .tactical-card:hover {
+      transform: translateY(-5px) !important;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.75) !important;
+      border-color: rgba(255, 255, 255, 0.3) !important;
+    }
+
+    .tactical-card.type-attack {
+      border-top: 3.5px solid #e11d48 !important;
+      --card-accent: #e11d48;
+    }
+    .tactical-card.type-defense {
+      border-top: 3.5px solid #0284c7 !important;
+      --card-accent: #0284c7;
+    }
+    .tactical-card.type-tactical {
+      border-top: 3.5px solid #d97706 !important;
+      --card-accent: #d97706;
+    }
+    .tactical-card.type-arena {
+      border-top: 3.5px solid #10b981 !important;
+      --card-accent: #10b981;
+    }
+
+    .tactical-card.selected {
+      border-color: #f59e0b !important;
+      background: #151e2e !important;
+      box-shadow: 0 0 0 2px #f59e0b, 0 8px 24px rgba(245, 158, 11, 0.45) !important;
+      transform: translateY(-8px) scale(1.02) !important;
+    }
+
+    .card-head-row {
+      display: flex !important;
+      align-items: center !important;
+      justify-content: space-between !important;
+      margin-bottom: 6px !important;
+    }
+
+    .card-mana-pill {
+      font-family: var(--font-mono) !important;
+      font-size: 11px !important;
+      font-weight: 800 !important;
+      color: #0b0e14 !important;
+      background: #f59e0b !important;
+      padding: 2px 7px !important;
+      border-radius: 4px !important;
+      box-shadow: 0 0 8px rgba(245, 158, 11, 0.5) !important;
+    }
+
+    .card-cat-badge {
+      font-size: 9.5px !important;
+      font-weight: 800 !important;
+      letter-spacing: 0.5px !important;
+      text-transform: uppercase !important;
+      color: var(--card-accent, #94a3b8) !important;
+      background: rgba(255, 255, 255, 0.06) !important;
+      padding: 2px 6px !important;
+      border-radius: 3px !important;
+    }
+
+    .card-art-mini {
+      width: 100% !important;
+      height: 44px !important;
+      background: #080a0f !important;
+      border: 1px solid rgba(255, 255, 255, 0.08) !important;
+      border-radius: 5px !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      margin-bottom: 6px !important;
+      color: var(--card-accent, #f59e0b) !important;
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.8) !important;
+    }
+
+    .card-art-mini svg {
+      width: 24px !important;
+      height: 24px !important;
+      opacity: 0.9 !important;
+    }
+
+    .card-name-title {
+      font-family: var(--font-cinzel), serif !important;
+      font-size: 12px !important;
+      font-weight: 800 !important;
+      color: #ffffff !important;
+      line-height: 1.2 !important;
+      margin-bottom: 4px !important;
+      white-space: nowrap !important;
+      overflow: hidden !important;
+      text-overflow: ellipsis !important;
+    }
+
+    .card-effect-text {
+      font-size: 10px !important;
+      color: #cbd5e1 !important;
+      line-height: 1.35 !important;
+      display: -webkit-box !important;
+      -webkit-line-clamp: 2 !important;
+      -webkit-box-orient: vertical !important;
+      overflow: hidden !important;
+    }
+
+    .card-target-footer {
+      margin-top: 6px !important;
+      padding-top: 6px !important;
+      border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: space-between !important;
+      font-size: 9.5px !important;
+      color: var(--text-muted) !important;
+    }
+
+    .card-ready-status {
+      font-weight: 700 !important;
+      color: var(--card-accent, var(--green-brand)) !important;
+    }
+
+    .tactical-card.selected .card-ready-status {
+      color: #f59e0b !important;
+      font-weight: 800 !important;
+    }
+
+    /* Board Tile Targeting Highlights */
+    .tile.valid-card-target, .cell.valid-card-target {
+      box-shadow: inset 0 0 0 3px #ef4444, inset 0 0 20px rgba(239, 68, 68, 0.7) !important;
+      cursor: crosshair !important;
+      animation: targetPulseRed 1.2s ease-in-out infinite !important;
+    }
+
+    .tile.valid-card-target-blue, .cell.valid-card-target-blue {
+      box-shadow: inset 0 0 0 3px #38bdf8, inset 0 0 20px rgba(56, 189, 248, 0.7) !important;
+      cursor: pointer !important;
+      animation: targetPulseBlue 1.2s ease-in-out infinite !important;
+    }
+
+    .tile.valid-card-target-arena, .cell.valid-card-target-arena {
+      box-shadow: inset 0 0 0 3px #10b981, inset 0 0 18px rgba(16, 185, 129, 0.5) !important;
+      cursor: pointer !important;
+      animation: targetPulseGreen 1.2s ease-in-out infinite !important;
+    }
+
+    @keyframes targetPulseRed {
+      0%, 100% { box-shadow: inset 0 0 0 3px #ef4444, inset 0 0 20px rgba(239, 68, 68, 0.7) !important; }
+      50% { box-shadow: inset 0 0 0 1.5px #ef4444, inset 0 0 8px rgba(239, 68, 68, 0.3) !important; }
+    }
+    @keyframes targetPulseBlue {
+      0%, 100% { box-shadow: inset 0 0 0 3px #38bdf8, inset 0 0 20px rgba(56, 189, 248, 0.7) !important; }
+      50% { box-shadow: inset 0 0 0 1.5px #38bdf8, inset 0 0 8px rgba(56, 189, 248, 0.3) !important; }
+    }
+    @keyframes targetPulseGreen {
+      0%, 100% { box-shadow: inset 0 0 0 3px #10b981, inset 0 0 18px rgba(16, 185, 129, 0.5) !important; }
+      50% { box-shadow: inset 0 0 0 1.5px #10b981, inset 0 0 8px rgba(16, 185, 129, 0.25) !important; }
+    }
+
+    /* Floating Combat Text */
+    .floating-combat-text {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      pointer-events: none;
+      z-index: 50;
+      white-space: nowrap;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.95);
+      animation: floatUpCombat 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .floating-combat-text.text-damage {
+      color: #f43f5e;
+      text-shadow: 0 0 12px rgba(244, 63, 94, 0.9), 0 2px 4px #000;
+    }
+    .floating-combat-text.text-shield {
+      color: #38bdf8;
+      text-shadow: 0 0 12px rgba(56, 189, 248, 0.9), 0 2px 4px #000;
+    }
+    .floating-combat-text.text-magic {
+      color: #a855f7;
+      text-shadow: 0 0 12px rgba(168, 85, 247, 0.9), 0 2px 4px #000;
+    }
+    .floating-combat-text.text-physical {
+      color: #f59e0b;
+      text-shadow: 0 0 12px rgba(245, 158, 11, 0.9), 0 2px 4px #000;
+    }
+    @keyframes floatUpCombat {
+      0% { opacity: 1; transform: translate(-50%, -20%) scale(0.9); }
+      30% { transform: translate(-50%, -60%) scale(1.15); }
+      100% { opacity: 0; transform: translate(-50%, -120%) scale(1); }
+    }
+
+    /* Spell & Slash FX */
+    .spell-flash-fx {
+      position: absolute;
+      inset: 4px;
+      border-radius: 6px;
+      background: radial-gradient(circle, rgba(168, 85, 247, 0.7) 0%, rgba(56, 189, 248, 0.3) 50%, transparent 80%);
+      pointer-events: none;
+      z-index: 45;
+      animation: spellBurst 0.6s ease-out forwards;
+    }
+    @keyframes spellBurst {
+      0% { opacity: 0; transform: scale(0.4); }
+      50% { opacity: 1; transform: scale(1.15); }
+      100% { opacity: 0; transform: scale(1.4); }
+    }
+
+    .slash-fx {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 45;
+      background: linear-gradient(135deg, transparent 40%, #ff4d6d 48%, #ffffff 50%, #ff4d6d 52%, transparent 60%);
+      animation: slashWipe 0.4s ease-out forwards;
+    }
+    @keyframes slashWipe {
+      0% { opacity: 0; clip-path: polygon(0 0, 0 0, 0 100%, 0 100%); }
+      50% { opacity: 1; }
+      100% { opacity: 0; clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
+    }
+
+    .tile-click-ripple {
+      position: absolute;
+      inset: 8px;
+      border: 2px solid rgba(212, 168, 83, 0.7);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 30;
+      animation: rippleExpand 0.5s ease-out forwards;
+    }
+    @keyframes rippleExpand {
+      0% { transform: scale(0.3); opacity: 1; }
+      100% { transform: scale(1.3); opacity: 0; }
+    }
+
+    /* Board Shake */
+    .board-shake-anim {
+      animation: screenShake 0.35s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+    }
+    @keyframes screenShake {
+      10%, 90% { transform: translate3d(-1px, 0, 0); }
+      20%, 80% { transform: translate3d(2px, 1px, 0); }
+      30%, 50%, 70% { transform: translate3d(-2px, -1px, 0); }
+      40%, 60% { transform: translate3d(2px, 0, 0); }
+    }
+
+  
+    /* ============================================================
+       TACTICAL HAND DOCK: EXACT PHYSICAL TCG CARDS (FROM CARD VAULT)
+       ============================================================ */
+    .card-dock {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-base);
+      border-radius: 8px;
+      padding: 12px 14px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
+    }
+
+    .card-dock-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .dock-title {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dock-count {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--blue-team);
+      font-weight: 700;
+    }
+
+    .dock-helper {
+      color: var(--text-muted);
+      font-size: 11px;
+      font-family: var(--font-main);
+    }
+
+    .card-grid {
+      display: grid !important;
+      grid-template-columns: repeat(4, 1fr) !important;
+      gap: 10px !important;
+    }
+
+    @media (max-width: 800px) {
+      .card-grid {
+        grid-template-columns: repeat(2, 1fr) !important;
+      }
+    }
+
+    /* PHYSICAL TCG CARD SPECIFICATION (MATCHING index.html) */
+    .tcg-card {
+      position: relative;
+      background: #141720;
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 9px;
+      padding: 7px;
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      overflow: hidden;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5);
+      transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.18s ease, border-color 0.18s ease;
+      user-select: none;
+    }
+
+    .tcg-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.7);
+    }
+
+    /* Type Bezel Accents */
+    .tcg-card.type-attack { border-color: rgba(225, 29, 72, 0.4); }
+    .tcg-card.type-attack:hover { border-color: #e11d48; box-shadow: 0 12px 28px rgba(0, 0, 0, 0.75), 0 0 16px rgba(225, 29, 72, 0.25); }
+
+    .tcg-card.type-defense { border-color: rgba(2, 132, 199, 0.4); }
+    .tcg-card.type-defense:hover { border-color: #0284c7; box-shadow: 0 12px 28px rgba(0, 0, 0, 0.75), 0 0 16px rgba(2, 132, 199, 0.25); }
+
+    .tcg-card.type-tactical { border-color: rgba(217, 119, 6, 0.4); }
+    .tcg-card.type-tactical:hover { border-color: #d97706; box-shadow: 0 12px 28px rgba(0, 0, 0, 0.75), 0 0 16px rgba(217, 119, 6, 0.25); }
+
+    .tcg-card.type-arena { border-color: rgba(5, 150, 105, 0.4); }
+    .tcg-card.type-arena:hover { border-color: #059669; box-shadow: 0 12px 28px rgba(0, 0, 0, 0.75), 0 0 16px rgba(5, 150, 105, 0.25); }
+
+    /* Selected State: Active Board Targeting */
+    .tcg-card.selected {
+      border-color: #fbbf24 !important;
+      background: #191e2b !important;
+      transform: translateY(-8px) scale(1.02) !important;
+      box-shadow: 0 0 0 2px #fbbf24, 0 14px 30px rgba(0, 0, 0, 0.85), 0 0 24px rgba(245, 158, 11, 0.5) !important;
+      z-index: 10;
+    }
+
+    .tcg-card-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 6px;
+      background: #11131a;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      padding: 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    /* Header: Mana Gem, Title, Category Badge */
+    .tcg-header {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .tcg-mana-gem {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+      border: 1.5px solid #7dd3fc;
+      display: grid;
+      place-items: center;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 800;
+      color: #ffffff;
+      flex-shrink: 0;
+      box-shadow: 0 0 8px rgba(56, 189, 248, 0.4);
+    }
+
+    .tcg-card.selected .tcg-mana-gem {
+      background: linear-gradient(135deg, #fbbf24 0%, #d97706 100%);
+      border-color: #fef08a;
+      box-shadow: 0 0 10px rgba(245, 158, 11, 0.6);
+    }
+
+    .tcg-title {
+      font-family: var(--font-main);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.2;
+      flex: 1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .tcg-type-badge {
+      font-size: 7.5px;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 2px 4px;
+      border-radius: 3px;
+      flex-shrink: 0;
+    }
+
+    .type-attack .tcg-type-badge { background: rgba(225, 29, 72, 0.15); color: #fb7185; border: 1px solid rgba(225, 29, 72, 0.3); }
+    .type-defense .tcg-type-badge { background: rgba(2, 132, 199, 0.15); color: #38bdf8; border: 1px solid rgba(2, 132, 199, 0.3); }
+    .type-tactical .tcg-type-badge { background: rgba(217, 119, 6, 0.15); color: #f59e0b; border: 1px solid rgba(217, 119, 6, 0.3); }
+    .type-arena .tcg-type-badge { background: rgba(5, 150, 105, 0.15); color: #34d399; border: 1px solid rgba(5, 150, 105, 0.3); }
+
+    /* Art Frame Window */
+    .tcg-art-window {
+      position: relative;
+      width: 100%;
+      height: 64px;
+      border-radius: 5px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: inset 0 0 16px rgba(0, 0, 0, 0.8);
+    }
+
+    .type-attack .tcg-art-window { background: radial-gradient(circle at center, #3d141d 0%, #17090d 100%); }
+    .type-defense .tcg-art-window { background: radial-gradient(circle at center, #0f2c45 0%, #071522 100%); }
+    .type-tactical .tcg-art-window { background: radial-gradient(circle at center, #382711 0%, #171107 100%); }
+    .type-arena .tcg-art-window { background: radial-gradient(circle at center, #0a2d21 0%, #05140f 100%); }
+
+    .tcg-art-graphic {
+      width: 34px;
+      height: 34px;
+      opacity: 0.95;
+      filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.8));
+      transition: transform 0.2s ease;
+    }
+    .tcg-card:hover .tcg-art-graphic {
+      transform: scale(1.12);
+    }
+    .type-attack .tcg-art-graphic { color: #f43f5e; }
+    .type-defense .tcg-art-graphic { color: #38bdf8; }
+    .type-tactical .tcg-art-graphic { color: #f59e0b; }
+    .type-arena .tcg-art-graphic { color: #10b981; }
+
+    /* Subtype Ribbon with King Ownership */
+    .tcg-ribbon {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 2px 5px;
+      background: #0d0f14;
+      border-radius: 3px;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      font-size: 7.5px;
+      font-family: var(--font-mono);
+      color: var(--text-muted);
+    }
+    .tcg-ribbon span.king-owner {
+      color: #e2e8f0;
+      font-weight: 700;
+    }
+
+    /* Rules Box */
+    .tcg-rules-box {
+      flex: 1;
+      background: #0a0b10;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: 4px;
+      padding: 5px 7px;
+      font-size: 9.5px;
+      line-height: 1.35;
+      color: #cbd5e1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-height: 48px;
+    }
+
+    /* Footer Collector Strip */
+    .tcg-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 3px;
+      border-top: 1px solid rgba(255, 255, 255, 0.04);
+      font-size: 7.5px;
+      font-family: var(--font-mono);
+      color: var(--text-faint);
+    }
+    .tcg-card.selected .tcg-footer {
+      color: #fbbf24;
+      font-weight: 800;
+    }
+
+    /* ============================================================
+       MODAL: RITUAL PRA-PERTANDINGAN (KING ULTIMATES & 4 KINGS)
+       ============================================================ */
+    .modal-dialog {
+      width: min(960px, 96vw) !important;
+      max-height: 94vh;
+      overflow-y: auto;
+      background: #11141d;
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      padding: 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85);
+      position: relative;
+    }
+
+    .modal-header h3 {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-cinzel), serif;
+      font-size: 19px;
+      color: #ffffff;
+      margin-bottom: 6px;
+    }
+    .modal-header p {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    .modal-king-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin: 16px 0 20px;
+    }
+    .modal-king-tab {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 14px;
+      background: #171b26;
+      border: 1px solid var(--border-base);
+      border-radius: 8px;
+      color: var(--text-secondary);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .modal-king-tab:hover {
+      background: #202636;
+      border-color: rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+    }
+    .modal-king-tab.active {
+      background: #1f2538;
+      border-color: #fbbf24;
+      color: #fbbf24;
+      box-shadow: 0 0 16px rgba(245, 158, 11, 0.25);
+    }
+
+    /* 3 Ultimate Cards Grid in Modal */
+    .ritual-cards-row {
+      display: grid !important;
+      grid-template-columns: repeat(3, 1fr) !important;
+      gap: 18px !important;
+      width: 100% !important;
+      margin: 14px 0 22px !important;
+    }
+    @media (max-width: 820px) {
+      .ritual-cards-row {
+        grid-template-columns: 1fr !important;
+      }
+    }
+
+    .ultimate-tcg-card {
+      background: #0d111a !important;
+      border: 2px solid #d4af37 !important;
+      border-radius: 12px !important;
+      padding: 14px !important;
+      display: flex !important;
+      flex-direction: column !important;
+      gap: 10px !important;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.8), inset 0 0 0 1px rgba(212, 175, 55, 0.25) !important;
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1) !important;
+      cursor: pointer !important;
+      position: relative !important;
+      width: 100% !important;
+      box-sizing: border-box !important;
+    }
+
+    .ultimate-tcg-card:hover {
+      transform: translateY(-6px) scale(1.015) !important;
+      border-color: #fbbf24 !important;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.85), 0 0 24px rgba(245, 158, 11, 0.35), inset 0 0 0 1px rgba(251, 191, 36, 0.4) !important;
+    }
+
+    .ultimate-tcg-card.selected {
+      border-color: #fbbf24 !important;
+      background: #141926 !important;
+      box-shadow: 0 0 0 2px #fbbf24, 0 20px 48px rgba(0, 0, 0, 0.9), 0 0 32px rgba(245, 158, 11, 0.45) !important;
+    }
+
+    .ult-card-top {
+      display: flex !important;
+      align-items: center !important;
+      justify-content: space-between !important;
+    }
+
+    .ult-choice-tag {
+      font-family: var(--font-cinzel), serif !important;
+      font-size: 11px !important;
+      font-weight: 800 !important;
+      color: #fbbf24 !important;
+      letter-spacing: 0.8px !important;
+    }
+
+    .ult-cooldown-badge {
+      font-family: var(--font-mono) !important;
+      font-size: 11px !important;
+      font-weight: 800 !important;
+      color: #fbbf24 !important;
+      background: rgba(245, 158, 11, 0.15) !important;
+      border: 1px solid rgba(245, 158, 11, 0.35) !important;
+      border-radius: 4px !important;
+      padding: 3px 8px !important;
+    }
+
+    .ult-art-frame {
+      width: 100% !important;
+      height: 140px !important;
+      background: #07090e !important;
+      border: 1px solid rgba(245, 158, 11, 0.3) !important;
+      border-radius: 8px !important;
+      position: relative !important;
+      overflow: hidden !important;
+      box-shadow: inset 0 4px 14px rgba(0, 0, 0, 0.9) !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+    }
+
+    .ult-art-frame svg.full-ult-art {
+      width: 100% !important;
+      height: 100% !important;
+      display: block !important;
+      object-fit: cover !important;
+    }
+
+    .ult-info-block {
+      display: flex !important;
+      flex-direction: column !important;
+      gap: 6px !important;
+      flex: 1 !important;
+    }
+
+    .ult-card-name {
+      font-family: var(--font-cinzel), serif !important;
+      font-size: 16px !important;
+      font-weight: 800 !important;
+      color: #ffffff !important;
+      letter-spacing: 0.5px !important;
+    }
+
+    .ult-card-subtitle {
+      font-size: 11.5px !important;
+      color: #fbbf24 !important;
+      font-weight: 600 !important;
+    }
+
+    .ult-card-desc {
+      font-size: 11.5px !important;
+      color: #e2e8f0 !important;
+      line-height: 1.45 !important;
+      background: rgba(0, 0, 0, 0.35) !important;
+      padding: 8px 10px !important;
+      border-radius: 5px !important;
+      border-left: 3px solid #fbbf24 !important;
+    }
+
+    .ult-card-passive {
+      font-size: 10.5px !important;
+      color: #94a3b8 !important;
+      font-style: italic !important;
+      line-height: 1.35 !important;
+      background: rgba(255, 255, 255, 0.02) !important;
+      padding: 6px 8px !important;
+      border-radius: 4px !important;
+    }
+
+    .ult-select-btn {
+      width: 100% !important;
+      margin-top: 6px !important;
+      padding: 9px 12px !important;
+      font-size: 12px !important;
+      font-weight: 800 !important;
+      letter-spacing: 0.6px !important;
+      border-radius: 6px !important;
+      border: 1.5px solid #d4af37 !important;
+      background: rgba(212, 175, 55, 0.12) !important;
+      color: #fbbf24 !important;
+      text-align: center !important;
+      cursor: pointer !important;
+      transition: all 0.2s ease !important;
+    }
+    .ult-select-btn:hover {
+      background: rgba(212, 175, 55, 0.25) !important;
+      border-color: #fbbf24 !important;
+    }
+    .ultimate-tcg-card.selected .ult-select-btn {
+      background: linear-gradient(135deg, #fbbf24, #d4af37) !important;
+      color: #0b0e14 !important;
+      border-color: #fbbf24 !important;
+      box-shadow: 0 4px 14px rgba(245, 158, 11, 0.35) !important;
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- ============================================================
+       1. LEFT SIDEBAR (EXACT CHESS.COM MINIMALIST NAVIGATION)
+       ============================================================ -->
+  <aside class="left-rail">
+    <div class="brand-header">
+      <svg class="brand-logo-svg" viewBox="0 0 24 24" fill="currentColor">
+        <!-- Clean Crown Sigil -->
+        <path d="M5 16L3 5l5.5 5L12 4l3.5 6L21 5l-2 11H5zm14 3c0 .6-.4 1-1 1H6c-.6 0-1-.4-1-1v-1h14v1z"/>
+      </svg>
+      <div>
+        <div class="brand-title">Crown of Glyphs</div>
+        <div class="brand-subtitle">Royal Ultimatum</div>
+      </div>
+    </div>
+
+    <ul class="nav-menu">
+      <li>
+        <a class="nav-link active" title="Play Tactical Arena">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <!-- Pawn / Play Icon -->
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 2a3 3 0 0 0-3 3c0 .93.42 1.76 1.08 2.31C8.25 8.1 7 9.88 7 12c0 .87.21 1.69.58 2.41L6 20h12l-1.58-5.59c.37-.72.58-1.54.58-2.41 0-2.12-1.25-3.9-3.08-4.69A3.003 3.003 0 0 0 15 5a3 3 0 0 0-3-3z"/>
+          </svg>
+          <span>Play</span>
+        </a>
+      </li>
+      <li>
+        <a class="nav-link" id="nav-open-ritual" title="Ritual Pra-Pertandingan">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <!-- Scroll / Ritual Icon -->
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5.586a1 1 0 0 1 .707.293l5.414 5.414a1 1 0 0 1 .293.707V19a2 2 0 0 1-2 2z"/>
+          </svg>
+          <span>King Ritual</span>
+        </a>
+      </li>
+      <li>
+        <a class="nav-link" href="index.html" title="Card Vault (140 Cards)">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <!-- Cards Deck Icon -->
+            <rect x="3" y="3" width="13" height="18" rx="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 7h8a2 2 0 0 1 2 2v10"/>
+          </svg>
+          <span>Card Vault</span>
+          <span class="nav-badge">140</span>
+        </a>
+      </li>
+      <li>
+        <a class="nav-link" title="Bestiary & Lore">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <!-- Book / Lore Icon -->
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+          </svg>
+          <span>Lore</span>
+        </a>
+      </li>
+      <li>
+        <a class="nav-link" title="Settings">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <!-- Gear Icon -->
+            <circle cx="12" cy="12" r="3"/>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+          </svg>
+          <span>Settings</span>
+        </a>
+      </li>
+    </ul>
+
+    <div class="rail-footer">
+      <div class="rail-sublinks">
+        <span class="rail-sublink">Help & Support</span>
+        <span class="rail-sublink">English</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ============================================================
+       2. CENTER ARENA (THE BATTLEFIELD)
+       ============================================================ -->
+  <main class="center-arena">
+    <div class="stage-wrapper">
+      
+      <!-- OPPONENT BAR (CRIMSON ARCHON AI) -->
+      <header class="player-strip">
+        <div class="player-meta">
+          <div class="player-avatar-box red-border">
+            <svg class="avatar-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <rect x="3" y="11" width="18" height="10" rx="2" stroke-width="2"/>
+              <circle cx="12" cy="5" r="2" stroke-width="2"/>
+              <path d="M12 7v4" stroke-width="2"/>
+              <line x1="8" y1="16" x2="8" y2="16.01" stroke-width="3" stroke-linecap="round"/>
+              <line x1="16" y1="16" x2="16" y2="16.01" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div>
+            <div class="player-name-row">
+              <span class="player-name">Crimson Archon</span>
+              <span class="player-rating">(AI 1500)</span>
+              <span class="player-faction-badge red">Red Ember</span>
+            </div>
+            <div class="player-subrow">
+              <span class="stat-pill">HP: <strong id="enemy-hp-val">20 / 20</strong></span>
+              <span class="stat-pill">Status: <strong>Normal</strong></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="player-clock" id="opponent-clock">
+          10:00
+        </div>
+      </header>
+
+      <!-- THE TACTICAL BOARD (DEFAULT: 8x10 LONGER BATTLEFIELD) -->
+      <section class="board-container">
+        <div class="files-coord cols-8" id="coords-top">
+          <span>a</span><span>b</span><span>c</span><span>d</span><span>e</span><span>f</span><span>g</span><span>h</span>
+        </div>
+
+        <div class="board-grid-frame">
+          <div class="ranks-coord" id="coords-left">
+            <!-- 10 to 1 populated via JS -->
+          </div>
+          <div class="board-canvas grid-8x10" id="board-cells">
+            <!-- Dynamic Grid Cells -->
+          </div>
+        </div>
+
+        <div class="files-coord cols-8" id="coords-bottom">
+          <span>a</span><span>b</span><span>c</span><span>d</span><span>e</span><span>f</span><span>g</span><span>h</span>
+        </div>
+      </section>
+
+      <!-- PLAYER BAR (BLUE SOVEREIGN) -->
+      <footer class="player-strip">
+        <div class="player-meta">
+          <div class="player-avatar-box blue-border">
+            <svg class="avatar-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+            </svg>
+          </div>
+          <div>
+            <div class="player-name-row">
+              <span class="player-name">Blue Sovereign</span>
+              <span class="player-rating">(Player)</span>
+              <span class="player-faction-badge blue">Sapphire Rune</span>
+            </div>
+            <div class="player-subrow">
+              <span class="stat-pill">HP: <strong id="player-hp-val">20 / 20</strong></span>
+              <span class="stat-pill">Mana: <strong id="player-mana-val" style="color:var(--blue-team);">10 / 10</strong></span>
+              <button class="btn-ultimate-skill" id="btn-king-ult" title="Skill Ultimate Global Raja (PRD 3.B: 10 Giliran Cooldown)">
+                <span>✦</span>
+                <span id="player-ult-val">King Ult: 10 Turns</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="player-clock active-turn" id="player-clock">
+          10:00
+        </div>
+      </footer>
+
+      <!-- UNIT INSPECTOR BAR (PRD 3.B ROLE SPECIFICATION) -->
+      <div class="unit-inspector-bar" id="unit-inspector">
+        <div class="inspector-title">
+          <span id="insp-name">Inspeksi Bidak</span>
+          <span class="player-faction-badge blue" id="insp-badge" style="display:none;">Sapphire</span>
+        </div>
+        <div class="inspector-role" id="insp-role">
+          Arahkan kursor atau klik bidak untuk membaca peran taktis spesifik sesuai PRD.
+        </div>
+      </div>
+
+      <!-- TACTICAL CARD HAND DOCK -->
+      <section class="card-dock">
+        <div class="card-dock-top">
+          <div class="dock-title">
+            <span>Tactical Hand</span>
+            <span style="color:var(--blue-team); font-family:var(--font-mono);">(4 / 5 Cards)</span>
+          </div>
+          <div class="dock-helper">
+            Click card to prepare spell, then select target tile
+          </div>
+        </div>
+
+        <div class="card-grid" id="card-dock-grid">
+          <!-- Dynamic Hand Cards -->
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- ============================================================
+       3. RIGHT SIDEBAR (CHESS.COM EXACT ACTION CARDS & MOVE LOG)
+       ============================================================ */
+       ============================================================ -->
+  <aside class="right-sidebar">
+    <div class="panel-top">
+      <svg class="panel-top-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+      </svg>
+      <div class="panel-heading">Play Game</div>
+    </div>
+
+    <!-- Chess.com Style Large Action Cards -->
+    <div class="action-stack">
+      <div class="action-card highlight" id="btn-challenge-bot">
+        <div class="action-card-icon">
+          <!-- Bot Icon -->
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <rect x="3" y="11" width="18" height="10" rx="2"/>
+            <circle cx="12" cy="5" r="2"/>
+            <path d="M12 7v4"/>
+            <line x1="8" y1="16" x2="8" y2="16.01" stroke-linecap="round"/>
+            <line x1="16" y1="16" x2="16" y2="16.01" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="action-card-text">
+          <strong>Play vs Bot</strong>
+          <span>Challenge Crimson Archon (AI)</span>
+        </div>
+      </div>
+
+      <div class="action-card" id="btn-ritual-modal">
+        <div class="action-card-icon">
+          <!-- Scroll / Ritual Icon -->
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5.586a1 1 0 0 1 .707.293l5.414 5.414a1 1 0 0 1 .293.707V19a2 2 0 0 1-2 2z"/>
+          </svg>
+        </div>
+        <div class="action-card-text">
+          <strong>King Ritual</strong>
+          <span id="active-ritual-name">Active: Sovereign Aegis</span>
+        </div>
+      </div>
+
+      <a href="index.html" class="action-card" style="text-decoration:none;">
+        <div class="action-card-icon">
+          <!-- Cards Icon -->
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <rect x="3" y="3" width="13" height="18" rx="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 7h8a2 2 0 0 1 2 2v10"/>
+          </svg>
+        </div>
+        <div class="action-card-text">
+          <strong>Card Vault (140 Cards)</strong>
+          <span>Browse entire tactical pool</span>
+        </div>
+      </a>
+    </div>
+
+    <!-- Board Dimension & Theme Controls -->
+    <div class="board-config-box">
+      <div class="config-label">
+        <span>Board Dimension</span>
+        <span>Battlefield</span>
+      </div>
+      <div class="btn-segmented-group" id="size-toggle">
+        <button class="segmented-btn active" data-size="8x10">8 × 10 (Long)</button>
+        <button class="segmented-btn" data-size="8x8">8 × 8 (Chess)</button>
+        <button class="segmented-btn" data-size="6x10">6 × 10 (Skirmish)</button>
+      </div>
+
+      <div class="config-label" style="margin-top:10px;">
+        <span>Board Theme</span>
+      </div>
+      <div class="btn-segmented-group" id="theme-toggle">
+        <button class="segmented-btn active" data-theme="classic">Olive Green</button>
+        <button class="segmented-btn" data-theme="obsidian">Slate Stone</button>
+      </div>
+    </div>
+
+    <!-- Turn Controls -->
+    <div class="turn-status-panel">
+      <div class="turn-summary-row">
+        <div class="active-turn-label" id="turn-label">
+          <span class="active-turn-dot" id="turn-dot"></span>
+          <span id="turn-name">Blue Turn</span>
+        </div>
+        <span style="font-family:var(--font-mono); font-size:11px; color:var(--text-muted);" id="round-num">Round 1</span>
+      </div>
+
+      <button class="btn-end-turn" id="btn-end-turn">
+        END TURN
+      </button>
+    </div>
+
+    <!-- Authentic Move & Spell History Table -->
+    <div class="move-log-panel">
+      <div class="log-title-row">
+        <span>Move Log</span>
+        <span>White (Blue) / Black (Red)</span>
+      </div>
+      <div class="move-table" id="move-table-body">
+        <div class="move-row">
+          <span class="move-idx">1.</span>
+          <span class="move-action">e2-e4</span>
+          <span class="move-action">e9-e7</span>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ============================================================
+       MODAL: RITUAL PRA-PERTANDINGAN (KING TACTICS SELECTION)
+       ============================================================ -->
+  <div class="modal-overlay" id="ritual-modal">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3>
+          <span>👑</span>
+          <span>Ritual Pra-Pertandingan (PRD Section 3.D)</span>
+        </h3>
+        <p>Sebelum pertempuran dimulai, pilih salah satu dari 4 Raja dan tentukan 1 dari 3 kartu ultimate taktik pamungkas untuk memegang kendali skill global armada (Cooldown: 10 Giliran):</p>
+      </div>
+
+      <!-- 4 Kings Tabs -->
+      <div class="modal-king-tabs" id="modal-king-tabs">
+        <button class="modal-king-tab active" data-king="ironfury">
+          <span>🔥</span>
+          <span>Raja Ironfury</span>
+        </button>
+        <button class="modal-king-tab" data-king="royal-aegis">
+          <span>🛡️</span>
+          <span>Raja Royal Aegis</span>
+        </button>
+        <button class="modal-king-tab" data-king="nights-edge">
+          <span>🗡️</span>
+          <span>Raja Night's Edge</span>
+        </button>
+        <button class="modal-king-tab" data-king="elemental-weaver">
+          <span>✨</span>
+          <span>Ratu Elemental</span>
+        </button>
+      </div>
+
+      <!-- 3 King Ultimate Cards Row -->
+      <div class="ritual-cards-row" id="ritual-cards-row">
+        <!-- Rendered dynamically via JS -->
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn-secondary" id="modal-close-btn">Batal</button>
+        <button class="btn-primary" id="modal-confirm-btn">Kukuhkan Taktik & Terapkan Ulti</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       JAVASCRIPT: CLEAN VECTOR PIECES & CHESS DECKBUILDER ENGINE
+       ============================================================ -->
+  <script>
+    // Authentic Vector Piece SVGs (Clean, Crisp, Professional Silhouette)
+    const PIECE_SVGS = {
+      pawn: `<svg class="piece-svg" viewBox="0 0 45 45">
+        <path class="piece-body" d="M22.5 9c-2.21 0-4 1.79-4 4 0 .89.29 1.71.78 2.38C17.33 16.5 16 18.59 16 21c0 2.03.94 3.84 2.41 5.03-3 1.06-7.41 5.55-7.41 13.47h23c0-7.92-4.41-12.41-7.41-13.47 1.47-1.19 2.41-3 2.41-5.03 0-2.41-1.33-4.5-3.28-5.62.49-.67.78-1.49.78-2.38 0-2.21-1.79-4-4-4z"/>
+        <circle class="piece-accent" cx="22.5" cy="13" r="1.5"/>
+      </svg>`,
+      knight: `<svg class="piece-svg" viewBox="0 0 45 45">
+        <path class="piece-body" d="M22 10c-3 0-6 1.5-7.5 4.5-2.5 5-1 9 1 12-2 0-4.5-1-6 1-1.5 2-.5 4.5 1 5.5 2.5 1.5 5.5 1 7.5.5-1.5 2-2 4.5-2 6.5h18c0-3-1-5.5-2.5-8 1.5-2.5 2.5-5.5 2.5-8.5 0-7.5-5-13.5-12-13.5z"/>
+        <circle class="piece-accent" cx="20" cy="15" r="1.5"/>
+      </svg>`,
+      rook: `<svg class="piece-svg" viewBox="0 0 45 45">
+        <path class="piece-body" d="M12 10v4h2v-2h4v2h5v-2h4v2h2v-4H12zm2 6v12h17V16H14zm-3 14v10h23V30H11z"/>
+        <rect class="piece-accent" x="18" y="20" width="9" height="3" rx="1"/>
+      </svg>`,
+      queen: `<svg class="piece-svg" viewBox="0 0 45 45">
+        <path class="piece-body" d="M9 13l3.5 14h20L36 13l-6.5 8-7-10-7 10L9 13zm3.5 16v11h20V29h-20z"/>
+        <circle class="piece-accent" cx="22.5" cy="11" r="2"/>
+        <circle class="piece-accent" cx="9" cy="13" r="1.5"/>
+        <circle class="piece-accent" cx="36" cy="13" r="1.5"/>
+      </svg>`,
+      king: `<svg class="piece-svg" viewBox="0 0 45 45">
+        <path class="piece-body" d="M21 6h3v3h3v3h-3v3h-3v-3h-3V9h3V6zm-8.5 11l4 11h12l4-11-5 4-5-6-5 6-5-4zm1.5 13v9h17v-9H14z"/>
+        <circle class="piece-accent" cx="22.5" cy="22" r="2.5"/>
+      </svg>`
+    };
+
+    // --- DATA 4 RAJA & 3 KARTU ULTIMATE PRA-PERTANDINGAN (PRD 3.D & 3.B) ---
+    const KINGS_CATALOG = [{"id": "ironfury", "name": "Raja Ironfury", "title": "The Molten Warlord \u00b7 Faksi Bara Api", "desc": "Pemimpin tempur tanpa tanding yang memusatkan kekuatan pada tebasan fisik brutal, penghancuran armor musuh, dan kobaran api lahar yang membakar arena.", "ultimate": {"name": "Molten Execution", "mana": "Ultimate", "desc": "Memberikan 12 Fire Damage instan dan menghancurkan 3 Armor musuh secara global."}, "color": "#e11d48", "themeClass": "king-ironfury", "ultimates": [{"id": "ult-iron-1", "name": "Cataclysmic Meteor", "title": "Hujan Meteor Magma", "type": "Offensive Global AoE", "cooldown": "10 Giliran", "tag": "AoE Fire & Lava", "desc": "Menghujani area 3x3 musuh dengan pecahan meteor pijar, memberikan 6 Fire Damage seketika dan mengubah petak menjadi Lava Membara selama 3 giliran.", "passive": "Pasif: Semua kartu Serangan faksi bara api mendapatkan +1 Fire Damage ekstra.", "iconSvg": "<svg viewBox=\"0 0 240 180\" class=\"full-ult-art\" xmlns=\"http://www.w3.org/2000/svg\">\n  <defs>\n    <radialGradient id=\"meteorGlow\" cx=\"50%\" cy=\"50%\" r=\"50%\">\n      <stop offset=\"0%\" stop-color=\"#fef08a\"/><stop offset=\"35%\" stop-color=\"#f97316\"/><stop offset=\"70%\" stop-color=\"#dc2626\"/><stop offset=\"100%\" stop-color=\"#450a0a\" stop-opacity=\"0\"/>\n    </radialGradient>\n    <linearGradient id=\"meteorTail\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\">\n      <stop offset=\"0%\" stop-color=\"#fef08a\" stop-opacity=\"0\"/><stop offset=\"40%\" stop-color=\"#ea580c\" stop-opacity=\"0.8\"/><stop offset=\"100%\" stop-color=\"#fef08a\"/>\n    </linearGradient>\n  </defs>\n  <rect width=\"240\" height=\"180\" fill=\"#090a10\"/>\n  <circle cx=\"30\" cy=\"25\" r=\"1.5\" fill=\"#fef08a\" opacity=\"0.6\"/>\n  <circle cx=\"75\" cy=\"18\" r=\"1\" fill=\"#ffffff\" opacity=\"0.8\"/>\n  <circle cx=\"210\" cy=\"35\" r=\"1.5\" fill=\"#fef08a\" opacity=\"0.5\"/>\n  <path d=\"M0 150 Q 60 140 120 152 Q 180 142 240 150 V 180 H 0 Z\" fill=\"#1c0f0f\"/>\n  <path d=\"M20 162 Q 80 156 140 165 Q 200 158 230 162\" stroke=\"#ea580c\" stroke-width=\"3\" stroke-linecap=\"round\" fill=\"none\" class=\"anim-core-glow\"/>\n  <g class=\"anim-meteor-streak\">\n    <polygon points=\"30,10 165,125 145,140 15,20\" fill=\"url(#meteorTail)\" opacity=\"0.85\"/>\n    <polygon points=\"55,5 160,118 150,130 40,12\" fill=\"#fef08a\" opacity=\"0.6\"/>\n    <circle cx=\"85\" cy=\"55\" r=\"3\" fill=\"#f97316\" class=\"anim-ember-fast\"/>\n    <circle cx=\"115\" cy=\"85\" r=\"3.5\" fill=\"#fef08a\" class=\"anim-ember-mid\"/>\n    <circle cx=\"155\" cy=\"125\" r=\"34\" fill=\"url(#meteorGlow)\"/>\n    <path d=\"M135 110 Q 155 96 172 112 Q 185 128 170 144 Q 150 156 136 140 Q 126 126 135 110 Z\" fill=\"#291515\" stroke=\"#f97316\" stroke-width=\"3\"/>\n    <path d=\"M142 118 Q 155 125 165 120 M146 135 Q 160 132 168 138\" stroke=\"#fef08a\" stroke-width=\"3\" stroke-linecap=\"round\" fill=\"none\" class=\"anim-core-glow\"/>\n    <circle cx=\"155\" cy=\"126\" r=\"6\" fill=\"#fef08a\" class=\"anim-core-glow\"/>\n  </g>\n  <ellipse cx=\"160\" cy=\"162\" rx=\"48\" ry=\"12\" fill=\"#f97316\" opacity=\"0.6\" class=\"anim-shockwave\"/>\n</svg>"}, {"id": "ult-iron-2", "name": "Berserk Warcry", "title": "Gempita Amarah Perang", "type": "Global Army Buff", "cooldown": "10 Giliran", "tag": "Damage + Lifesteal", "desc": "Seluruh bidak sekutu memperoleh +3 Attack Damage, kekebalan penuh dari efek Stun, serta 50% Lifesteal pemulihan darah selama 2 giliran berturut-turut.", "passive": "Pasif: Ketika bidak sekutu mengeliminasi musuh, pulihkan 3 Mana seketika.", "iconSvg": "<svg viewBox=\"0 0 240 180\" class=\"full-ult-art\" xmlns=\"http://www.w3.org/2000/svg\">\n  <defs>\n    <radialGradient id=\"warcryBlast\" cx=\"50%\" cy=\"50%\" r=\"50%\">\n      <stop offset=\"0%\" stop-color=\"#fef08a\"/><stop offset=\"40%\" stop-color=\"#ea580c\"/><stop offset=\"80%\" stop-color=\"#991b1b\"/><stop offset=\"100%\" stop-color=\"#000000\" stop-opacity=\"0\"/>\n    </radialGradient>\n  </defs>\n  <rect width=\"240\" height=\"180\" fill=\"#090a10\"/>\n  <circle cx=\"120\" cy=\"90\" r=\"75\" stroke=\"#f97316\" stroke-width=\"3\" fill=\"none\" class=\"anim-shockwave\"/>\n  <circle cx=\"120\" cy=\"90\" r=\"54\" stroke=\"#fef08a\" stroke-width=\"2\" stroke-dasharray=\"8 6\" fill=\"none\" class=\"anim-halo-spin\"/>\n  <circle cx=\"120\" cy=\"90\" r=\"48\" fill=\"url(#warcryBlast)\" opacity=\"0.5\" class=\"anim-core-glow\"/>\n  <g class=\"anim-greatsword\" transform-origin=\"120px 90px\">\n    <line x1=\"45\" y1=\"25\" x2=\"195\" y2=\"155\" stroke=\"#fef08a\" stroke-width=\"8\" stroke-linecap=\"round\"/>\n    <line x1=\"45\" y1=\"25\" x2=\"195\" y2=\"155\" stroke=\"#ea580c\" stroke-width=\"4\" stroke-linecap=\"round\"/>\n    <line x1=\"58\" y1=\"52\" x2=\"40\" y2=\"34\" stroke=\"#d97706\" stroke-width=\"7\" stroke-linecap=\"round\"/>\n    <line x1=\"195\" y1=\"25\" x2=\"45\" y2=\"155\" stroke=\"#fef08a\" stroke-width=\"8\" stroke-linecap=\"round\"/>\n    <line x1=\"195\" y1=\"25\" x2=\"45\" y2=\"155\" stroke=\"#ea580c\" stroke-width=\"4\" stroke-linecap=\"round\"/>\n    <line x1=\"182\" y1=\"52\" x2=\"200\" y2=\"34\" stroke=\"#d97706\" stroke-width=\"7\" stroke-linecap=\"round\"/>\n    <circle cx=\"120\" cy=\"90\" r=\"14\" fill=\"#ffffff\" class=\"anim-core-glow\"/>\n    <circle cx=\"120\" cy=\"90\" r=\"26\" stroke=\"#fef08a\" stroke-width=\"3\" fill=\"none\"/>\n  </g>\n</svg>"}, {"id": "ult-iron-3", "name": "Guillotine Decree", "title": "Titah Penggalan Mutlak", "type": "Single Execution", "cooldown": "10 Giliran", "tag": "Instant Kill & Splash", "desc": "Mengeksekusi mati seketika 1 unit musuh non-Raja dengan sisa HP di bawah 50%, serta memicu gelombang kejut 4 splash damage ke 4 petak sekitarnya.", "passive": "Pasif: Serangan pion membongkar 1 Armor musuh pada setiap tebasan.", "iconSvg": "<svg viewBox=\"0 0 240 180\" class=\"full-ult-art\" xmlns=\"http://www.w3.org/2000/svg\">\n  <defs>\n    <linearGradient id=\"bladeGrad\" x1=\"0%\" y1=\"0%\" x2=\"0%\" y2=\"100%\">\n      <stop offset=\"0%\" stop-color=\"#71717a\"/><stop offset=\"60%\" stop-color=\"#e4e4e7\"/><stop offset=\"100%\" stop-color=\"#ffffff\"/>\n    </linearGradient>\n  </defs>\n  <rect width=\"240\" height=\"180\" fill=\"#090a10\"/>\n  <rect x=\"55\" y=\"15\" width=\"16\" height=\"150\" fill=\"#18181b\" stroke=\"#3f3f46\" stroke-width=\"2.5\"/>\n  <rect x=\"169\" y=\"15\" width=\"16\" height=\"150\" fill=\"#18181b\" stroke=\"#3f3f46\" stroke-width=\"2.5\"/>\n  <rect x=\"45\" y=\"15\" width=\"150\" height=\"18\" fill=\"#27272a\" stroke=\"#52525b\" stroke-width=\"2\"/>\n  <circle cx=\"120\" cy=\"24\" r=\"5\" fill=\"#f59e0b\"/>\n  <path d=\"M30 110 Q 120 70 210 115\" stroke=\"#ef4444\" stroke-width=\"4.5\" stroke-linecap=\"round\" fill=\"none\" opacity=\"0.8\" class=\"anim-core-glow\"/>\n  <path d=\"M40 120 Q 120 85 200 125\" stroke=\"#fca5a5\" stroke-width=\"2\" stroke-linecap=\"round\" fill=\"none\"/>\n  <g class=\"anim-cape-wave\" transform-origin=\"120px 40px\">\n    <path d=\"M71 42 H 169 V 75 L 71 125 Z\" fill=\"url(#bladeGrad)\" stroke=\"#fef08a\" stroke-width=\"3\" stroke-linejoin=\"round\"/>\n    <line x1=\"75\" y1=\"122\" x2=\"165\" y2=\"76\" stroke=\"#fef08a\" stroke-width=\"4\" stroke-linecap=\"round\" class=\"anim-core-glow\"/>\n    <circle cx=\"120\" cy=\"58\" r=\"7\" fill=\"#dc2626\"/>\n  </g>\n</svg>"}]}, {"id": "royal-aegis", "name": "Raja Royal Aegis", "title": "The Sapphire Bastion \u00b7 Faksi Safir Suci", "desc": "Penguasa pertahanan mutlak yang memperkokoh formasi benteng dan pion dengan perisai pelindung kuno, pemulihan luka, dan zona sakral kebal serangan.", "ultimate": {"name": "Crownward Bastion", "mana": "Ultimate", "desc": "Memberikan +10 Shield untuk Raja dan +4 Shield untuk seluruh sekutu di medan perang."}, "color": "#0284c7", "themeClass": "king-aegis", "ultimates": [{"id": "ult-aegis-1", "name": "Sovereign Aegis Sanctuary", "title": "Kubah Suci Safir", "type": "Defensive Global Shield", "cooldown": "10 Giliran", "tag": "Shield & Kebal", "desc": "Memberikan +8 Shield ke seluruh armada sekutu di arena, dan membuat Raja kebal dari segala jenis kerusakan fisik & sihir selama 1 giliran penuh.", "passive": "Pasif: Seluruh pion sekutu memulai laga dengan +2 Shield permanen.", "iconSvg": "<svg viewBox=\"0 0 240 180\" class=\"full-ult-art\" xmlns=\"http://www.w3.org/2000/svg\">\n  <defs>\n    <radialGradient id=\"sanctGlow\" cx=\"50%\" cy=\"50%\" r=\"50%\">\n      <stop offset=\"0%\" stop-color=\"#bae6fd\"/><stop offset=\"50%\" stop-color=\"#0284c7\"/><stop offset=\"100%\" stop-color=\"#082f49\" stop-opacity=\"0\"/>\n    </radialGradient>\n  </defs>\n  <rect width=\"240\" height=\"180\" fill=\"#060d17\"/>\n  <circle cx=\"120\" cy=\"95\" r=\"75\" fill=\"url(#sanctGlow)\" class=\"anim-aura-breathe\"/>\n  <path d=\"M35 155 Q 120 30 205 155 Z\" fill=\"#0284c7\" fill-opacity=\"0.25\" stroke=\"#38bdf8\" stroke-width=\"3\" class=\"anim-shield-pulse\"/>\n  <path d=\"M60 155 Q 120 60 180 155\" stroke=\"#bae6fd\" stroke-width=\"2\" stroke-dasharray=\"6 4\" fill=\"none\"/>\n  <g class=\"anim-character-breathe\">\n    <path d=\"M95 65 H 145 C145 65 148 115 120 138 C92 115 95 65 95 65 Z\" fill=\"#0c4a6e\" stroke=\"#bae6fd\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/>\n    <path d=\"M120 74 V 125 M105 92 H 135\" stroke=\"#ffffff\" stroke-width=\"3.5\" stroke-linecap=\"round\"/>\n    <circle cx=\"120\" cy=\"92\" r=\"5\" fill=\"#fef08a\" class=\"anim-core-glow\"/>\n  </g>\n</svg>"}, {"id": "ult-aegis-2", "name": "Fortress Bulwark", "title": "Benteng Abadi Bastion", "type": "Sustain & Retaliation", "cooldown": "10 Giliran", "tag": "Heal + Armor + Reflect", "desc": "Memulihkan 6 HP seluruh sekutu, memperkuat unit Benteng dengan +5 Armor permanen, dan memantulkan 50% damage fisik kembali ke penyerang.", "passive": "Pasif: Benteng sekutu memblokir serangan musuh yang menembus garis belakang.", "iconSvg": "<svg viewBox=\"0 0 240 180\" class=\"full-ult-art\" xmlns=\"http://www.w3.org/2000/svg\">\n  <rect width=\"240\" height=\"180\" fill=\"#060d17\"/>\n  <g class=\"anim-character-breathe\">\n    <path d=\"M40 160 V 85 L 60 70 V 82 L 85 70 V 82 L 110 70 V 82 L 135 70 V 82 L 155 70 V 82 L 180 70 V 82 L 200 70 V 160 Z\" fill=\"#1e293b\" stroke=\"#38bdf8\" stroke-width=\"3\"/>\n    <path d=\"M100 160 V 125 C 100 112 140 112 140 125 V 160\" fill=\"#0284c7\" stroke=\"#bae6fd\" stroke-width=\"3\"/>\n    <circle cx=\"120\" cy=\"98\" r=\"8\" fill=\"#e0f2fe\" class=\"anim-core-glow\"/>\n    <line x1=\"60\" y1=\"160\" x2=\"60\" y2=\"105\" stroke=\"#38bdf8\" stroke-width=\"2\"/>\n    <line x1=\"180\" y1=\"160\" x2=\"180\" y2=\"105\" stroke=\"#38bdf8\" stroke-width=\"2\"/>\n  </g>\n  <circle cx=\"120\" cy=\"50\" r=\"28\" stroke=\"#38bdf8\" stroke-width=\"2\" stroke-dasharray=\"6 4\" class=\"anim-halo-spin\"/>\n</svg>"}, {"id": "ult-aegis-3", "name": "Retribution Judgment", "title": "Hukuman Pembalasan Suci", "type": "Purify & Counter Burst", "cooldown": "10 Giliran", "tag": "Cleanse + Burst", "desc": "Menghapus seluruh efek racun dan debuff sekutu, lalu memancarkan badai suci yang menghantam seluruh musuh sebanding total Shield sekutu aktif.", "passive": "Pasif: Setiap kali Shield sekutu pecah, musuh terdekat menerima 2 Magic Damage.", "iconSvg": "<svg viewBox=\"0 0 240 180\" class=\"full-ult-art\" xmlns=\"http://www.w3.org/2000/svg\">\n  <rect width=\"240\" height=\"180\" fill=\"#060d17\"/>\n  <g class=\"anim-halo-spin\" transform-origin=\"120px 85px\">\n    <line x1=\"120\" y1=\"15\" x2=\"120\" y2=\"35\" stroke=\"#fef08a\" stroke-width=\"4\" stroke-linecap=\"round\"/>\n    <line x1=\"120\" y1=\"135\" x2=\"120\" y2=\"155\" stroke=\"#fef08a\" stroke-width=\"4\" stroke-linecap=\"round\"/>\n    <line x1=\"50\" y1=\"85\" x2=\"70\" y2=\"85\" stroke=\"#fef08a\" stroke-width=\"4\" stroke-linecap=\"round\"/>\n    <line x1=\"170\" y1=\"85\" x2=\"190\" y2=\"85\" stroke=\"#fef08a\" stroke-width=\"4\" stroke-linecap=\"round\"/>\n    <circle cx=\"120\" cy=\"85\" r=\"50\" stroke=\"#bae6fd\" stroke-width=\"2\" stroke-dasharray=\"8 6\"/>\n  </g>\n  <g class=\"anim-greatsword\" transform-origin=\"120px 30px\">\n    <path d=\"M120 25 V 135 M100 50 H 140 M114 135 L 120 148 L 126 135\" stroke=\"#38bdf8\" stroke-width=\"6\" stroke-linecap=\"round\"/>\n    <path d=\"M120 25 V 135\" stroke=\"#ffffff\" stroke-width=\"2.5\" stroke-linecap=\"round\"/>\n    <circle cx=\"120\" cy=\"50\" r=\"6\" fill=\"#fef08a\" class=\"anim-core-glow\"/>\n  </g>\n</svg>"}]}, {"id": "nights-edge", "name": "Raja Night's Edge", "title": "The Shadow Sovereign \u00b7 Faksi Bayangan Malam", "desc": "Ahli taktik infiltrasi senyap yang mengeksekusi musuh dari balik bayangan, memanipulasi posisi bidak musuh, dan meracuni barisan depan lawan.", "ultimate": {"name": "Deathmark Covenant", "mana": "Ultimate", "desc": "Menandai 1 target musuh; serangan berikutnya langsung mengeksekusi fatal jika HP musuh di bawah 50%."}, "color": "#d97706", "themeClass": "king-shadow", "ultimates": [{"id": "ult-night-1", "name": "Eclipse Shadow Realm", "title": "Alam Gerhana Bayangan", "type": "Global Debuff & Stealth", "cooldown": "10 Giliran", "tag": "Kebutaan & Stealth", "desc": "Membutakan seluruh armada musuh (Jarak serang -2 petak, akurasi berkurang 50%) selama 2 giliran, serta memberikan efek Stealth pada Ratu & Kuda sekutu.", "passive": "Pasif: Kuda sekutu tidak dapat ditarget mantra sihir musuh di giliran 1-3.", "iconSvg": "<svg viewBox=\"0 0 240 180\" class=\"full-ult-art\" xmlns=\"http://www.w3.org/2000/svg\">\n  <rect width=\"240\" height=\"180\" fill=\"#050308\"/>\n  <circle cx=\"120\" cy=\"85\" r=\"70\" fill=\"#3b0764\" class=\"anim-aura-breathe\"/>\n  <circle cx=\"120\" cy=\"85\" r=\"55\" stroke=\"#c084fc\" stroke-width=\"3\" stroke-dasharray=\"10 8\" class=\"anim-halo-spin\"/>\n  <circle cx=\"120\" cy=\"85\" r=\"44\" fill=\"#050308\"/>\n  <path d=\"M120 41 C95 41 76 60 76 85 C76 110 95 129 120 129 C108 116 102 101 102 85 C102 69 108 54 120 41 Z\" fill=\"#a855f7\" class=\"anim-core-glow\"/>\n</svg>"}, {"id": "ult-night-2", "name": "Thousand Phantom Knives", "title": "Ribuan Belati Ilusi", "type": "Multi-Target Pure Damage", "cooldown": "10 Giliran", "tag": "Pure Damage & Bleed", "desc": "Melepaskan badai belati menembus 5 bidak musuh acak dengan 4 Dark Damage tembus perisai (Pure Damage) serta memberi status Bleed 2 damage per giliran.", "passive": "Pasif: Serangan dari posisi belakang musuh selalu memberikan damage kritis x1.5.", "iconSvg": "<svg viewBox=\"0 0 240 180\" class=\"full-ult-art\" xmlns=\"http://www.w3.org/2000/svg\">\n  <rect width=\"240\" height=\"180\" fill=\"#050308\"/>\n  <g class=\"anim-daggers-float\">\n    <path d=\"M45 45 L 85 125\" stroke=\"#e9d5ff\" stroke-width=\"5\" stroke-linecap=\"round\"/>\n    <path d=\"M80 30 L 105 130\" stroke=\"#c084fc\" stroke-width=\"5\" stroke-linecap=\"round\"/>\n    <path d=\"M120 20 L 120 135\" stroke=\"#e9d5ff\" stroke-width=\"6\" stroke-linecap=\"round\"/>\n    <path d=\"M160 30 L 135 130\" stroke=\"#c084fc\" stroke-width=\"5\" stroke-linecap=\"round\"/>\n    <path d=\"M195 45 L 155 125\" stroke=\"#e9d5ff\" stroke-width=\"5\" stroke-linecap=\"round\"/>\n    <circle cx=\"120\" cy=\"75\" r=\"16\" fill=\"#7e22ce\" opacity=\"0.6\" class=\"anim-core-glow\"/>\n  </g>\n</svg>"}, {"id": "ult-night-3", "name": "Void Swap Dominance", "title": "Tukar Raga Bayangan", "type": "Tactical Disruption", "cooldown": "10 Giliran", "tag": "Teleport + Silence", "desc": "Menukar posisi 1 bidak sekutu mana pun dengan bidak kunci musuh, kemudian mengunci bidak lawan tersebut dengan efek Immobilize & Silence selama 2 giliran.", "passive": "Pasif: Bidak sekutu dapat melompati bidak lain satu kali setiap putaran.", "iconSvg": "<svg viewBox=\"0 0 240 180\" class=\"full-ult-art\" xmlns=\"http://www.w3.org/2000/svg\">\n  <rect width=\"240\" height=\"180\" fill=\"#050308\"/>\n  <circle cx=\"75\" cy=\"90\" r=\"40\" stroke=\"#a855f7\" stroke-width=\"3\" stroke-dasharray=\"8 6\" class=\"anim-halo-spin\"/>\n  <circle cx=\"165\" cy=\"90\" r=\"40\" stroke=\"#c084fc\" stroke-width=\"3\" stroke-dasharray=\"8 6\" class=\"anim-ring-spin\"/>\n  <path d=\"M75 90 Q 120 50 165 90 Q 120 130 75 90\" stroke=\"#e9d5ff\" stroke-width=\"4\" fill=\"none\" class=\"anim-core-glow\"/>\n  <circle cx=\"75\" cy=\"90\" r=\"10\" fill=\"#f0abfc\" class=\"anim-core-glow\"/>\n  <circle cx=\"165\" cy=\"90\" r=\"10\" fill=\"#f0abfc\" class=\"anim-core-glow\"/>\n</svg>"}]}, {"id": "elemental-weaver", "name": "Raja Elemental Weaver", "title": "The Arcane Sorcerer \u00b7 Faksi Rune Mistik", "desc": "Penyihir agung pengendali elemen kosmik dan glitch realitas, mampu memanggil petir Starbolt, membekukan papan, serta memutarbalikkan ruang dan waktu.", "ultimate": {"name": "Astral Rewriting", "mana": "Ultimate", "desc": "Mereset seluruh rintangan hazard di arena dan melepaskan 10 Pure Magic Damage AoE ke seluruh papan."}, "color": "#059669", "themeClass": "king-arcane", "ultimates": [{"id": "ult-weaver-1", "name": "Tri-Elemental Catastrophe", "title": "Bencana Tiga Badai", "type": "Global Elemental Control", "cooldown": "10 Giliran", "tag": "Freeze + Shock + Burn", "desc": "Membekukan (Freeze) 2 unit musuh terkuat selama 1 giliran, menyengat seluruh musuh dengan 3 Lightning Damage, dan membakar 2 Mana lawan.", "passive": "Pasif: Setiap mantra elemen yang digunakan meningkatkan Magic Power sebesar +1.", "iconSvg": "<svg viewBox=\"0 0 240 180\" class=\"full-ult-art\" xmlns=\"http://www.w3.org/2000/svg\">\n  <rect width=\"240\" height=\"180\" fill=\"#021c1a\"/>\n  <g class=\"anim-halo-spin\" transform-origin=\"120px 85px\">\n    <circle cx=\"120\" cy=\"40\" r=\"16\" fill=\"#38bdf8\"/>\n    <circle cx=\"80\" cy=\"115\" r=\"16\" fill=\"#f59e0b\"/>\n    <circle cx=\"160\" cy=\"115\" r=\"16\" fill=\"#a855f7\"/>\n  </g>\n  <circle cx=\"120\" cy=\"85\" r=\"26\" fill=\"#5eead4\" class=\"anim-core-glow\"/>\n  <path d=\"M120 60 V 110 M95 85 H 145\" stroke=\"#ffffff\" stroke-width=\"3.5\"/>\n</svg>"}, {"id": "ult-weaver-2", "name": "Chrono Glyph Warp", "title": "Manipulasi Poros Waktu", "type": "Time Manipulation", "cooldown": "10 Giliran", "tag": "Extra Turn + Mana", "desc": "Memutar balik poros waktu untuk memberikan giliran ekstra instan (Extra Turn) bagi armada sekutu dan memulihkan 6 Mana seketika.", "passive": "Pasif: Kapasitas Mana maksimal pemain meningkat dari 10 menjadi 12.", "iconSvg": "<svg viewBox=\"0 0 240 180\" class=\"full-ult-art\" xmlns=\"http://www.w3.org/2000/svg\">\n  <rect width=\"240\" height=\"180\" fill=\"#021c1a\"/>\n  <circle cx=\"120\" cy=\"90\" r=\"65\" stroke=\"#2dd4bf\" stroke-width=\"3\" stroke-dasharray=\"10 6\" class=\"anim-halo-spin\"/>\n  <g class=\"anim-character-breathe\">\n    <path d=\"M90 40 H 150 V 55 L 128 85 L 150 115 V 130 H 90 V 115 L 112 85 L 90 55 Z\" fill=\"#134e4a\" stroke=\"#5eead4\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/>\n    <circle cx=\"120\" cy=\"85\" r=\"5\" fill=\"#fef08a\" class=\"anim-core-glow\"/>\n  </g>\n</svg>"}, {"id": "ult-weaver-3", "name": "Leyline Singularity", "title": "Singularitas Gravitasi Rune", "type": "Spatial Vortex & Burst", "cooldown": "10 Giliran", "tag": "Pull 4x4 + 5 Magic Dmg", "desc": "Menciptakan lubang gravitasi rune di area 4x4, menyedot seluruh bidak musuh ke satu petak pusat, memberikan 5 Magic Damage, dan melumpuhkan pergerakan mereka.", "passive": "Pasif: Petak tengah arena memancarkan aura pemulihan 2 HP per giliran bagi sekutu.", "iconSvg": "<svg viewBox=\"0 0 240 180\" class=\"full-ult-art\" xmlns=\"http://www.w3.org/2000/svg\">\n  <rect width=\"240\" height=\"180\" fill=\"#021c1a\"/>\n  <circle cx=\"120\" cy=\"85\" r=\"72\" fill=\"#042f2e\" class=\"anim-aura-breathe\"/>\n  <g class=\"anim-ring-spin\" transform-origin=\"120px 85px\">\n    <circle cx=\"120\" cy=\"85\" r=\"58\" stroke=\"#2dd4bf\" stroke-width=\"3\" stroke-dasharray=\"12 8\"/>\n    <circle cx=\"120\" cy=\"85\" r=\"38\" stroke=\"#5eead4\" stroke-width=\"3.5\" stroke-dasharray=\"6 6\"/>\n  </g>\n  <circle cx=\"120\" cy=\"85\" r=\"18\" fill=\"#000000\" stroke=\"#2dd4bf\" stroke-width=\"4.5\" class=\"anim-core-glow\"/>\n</svg>"}]}];
+    let currentSelectedKingId = 'ironfury';
+    let currentSelectedUltIdx = 0;
+    let equippedKing = KINGS_CATALOG[0];
+    let equippedUlt = equippedKing.ultimates[0];
+    let activeRitual = equippedUlt ? equippedUlt.name : 'Cataclysmic Meteor';
+
+    // State Variables
+    let config = { cols: 8, rows: 10 };
+    let pieces = [];
+    let selectedPiece = null;
+    let selectedCard = null;
+    let playerMana = 10;
+    let turnCount = 1;
+    let isPlayerTurn = true;
+    let ultCooldown = 10;
+
+    // DOM Elements
+    const boardCellsEl = document.querySelector('#board-cells');
+    const coordsLeftEl = document.querySelector('#coords-left');
+    const coordsTopEl = document.querySelector('#coords-top');
+    const coordsBottomEl = document.querySelector('#coords-bottom');
+    const cardDockGridEl = document.querySelector('#card-dock-grid');
+    const moveTableBody = document.querySelector('#move-table-body');
+    const btnEndTurn = document.querySelector('#btn-end-turn');
+    const btnKingUlt = document.querySelector('#btn-king-ult');
+    const turnDot = document.querySelector('#turn-dot');
+    const turnName = document.querySelector('#turn-name');
+    const roundNum = document.querySelector('#round-num');
+    const playerClock = document.querySelector('#player-clock');
+    const opponentClock = document.querySelector('#opponent-clock');
+
+    // Setup Pieces
+    function initArmy(cols, rows) {
+      pieces = [];
+      const redBack = 0;
+      const redPawn = 1;
+      const bluePawn = rows - 2;
+      const blueBack = rows - 1;
+
+      if (cols === 8) {
+        // Red Pieces (AI Crimson Archon)
+        pieces.push({ id: 'r_r1', type: 'rook', team: 'red', x: 0, y: redBack, hp: 12 });
+        pieces.push({ id: 'r_n1', type: 'knight', team: 'red', x: 1, y: redBack, hp: 8 });
+        pieces.push({ id: 'r_q', type: 'queen', team: 'red', x: 3, y: redBack, hp: 10 });
+        pieces.push({ id: 'r_k', type: 'king', team: 'red', x: 4, y: redBack, hp: 20 });
+        pieces.push({ id: 'r_n2', type: 'knight', team: 'red', x: 6, y: redBack, hp: 8 });
+        pieces.push({ id: 'r_r2', type: 'rook', team: 'red', x: 7, y: redBack, hp: 12 });
+        for (let i = 0; i < 8; i++) {
+          pieces.push({ id: `r_p${i}`, type: 'pawn', team: 'red', x: i, y: redPawn, hp: 5 });
+        }
+
+        // Blue Pieces (Player Sovereign)
+        pieces.push({ id: 'b_r1', type: 'rook', team: 'blue', x: 0, y: blueBack, hp: 12 });
+        pieces.push({ id: 'b_n1', type: 'knight', team: 'blue', x: 1, y: blueBack, hp: 8 });
+        pieces.push({ id: 'b_q', type: 'queen', team: 'blue', x: 3, y: blueBack, hp: 10 });
+        pieces.push({ id: 'b_k', type: 'king', team: 'blue', x: 4, y: blueBack, hp: 20 });
+        pieces.push({ id: 'b_n2', type: 'knight', team: 'blue', x: 6, y: blueBack, hp: 8 });
+        pieces.push({ id: 'b_r2', type: 'rook', team: 'blue', x: 7, y: blueBack, hp: 12 });
+        for (let i = 0; i < 8; i++) {
+          pieces.push({ id: `b_p${i}`, type: 'pawn', team: 'blue', x: i, y: bluePawn, hp: 5 });
+        }
+      } else if (cols === 6) {
+        pieces.push({ id: 'r_r1', type: 'rook', team: 'red', x: 0, y: redBack, hp: 12 });
+        pieces.push({ id: 'r_n1', type: 'knight', team: 'red', x: 1, y: redBack, hp: 8 });
+        pieces.push({ id: 'r_q', type: 'queen', team: 'red', x: 2, y: redBack, hp: 10 });
+        pieces.push({ id: 'r_k', type: 'king', team: 'red', x: 3, y: redBack, hp: 20 });
+        pieces.push({ id: 'r_n2', type: 'knight', team: 'red', x: 4, y: redBack, hp: 8 });
+        pieces.push({ id: 'r_r2', type: 'rook', team: 'red', x: 5, y: redBack, hp: 12 });
+        for (let i = 0; i < 6; i++) pieces.push({ id: `r_p${i}`, type: 'pawn', team: 'red', x: i, y: redPawn, hp: 5 });
+
+        pieces.push({ id: 'b_r1', type: 'rook', team: 'blue', x: 0, y: blueBack, hp: 12 });
+        pieces.push({ id: 'b_n1', type: 'knight', team: 'blue', x: 1, y: blueBack, hp: 8 });
+        pieces.push({ id: 'b_q', type: 'queen', team: 'blue', x: 2, y: blueBack, hp: 10 });
+        pieces.push({ id: 'b_k', type: 'king', team: 'blue', x: 3, y: blueBack, hp: 20 });
+        pieces.push({ id: 'b_n2', type: 'knight', team: 'blue', x: 4, y: blueBack, hp: 8 });
+        pieces.push({ id: 'b_r2', type: 'rook', team: 'blue', x: 5, y: blueBack, hp: 12 });
+        for (let i = 0; i < 6; i++) pieces.push({ id: `b_p${i}`, type: 'pawn', team: 'blue', x: i, y: bluePawn, hp: 5 });
+      }
+    }
+
+    function pieceAt(x, y) {
+      return pieces.find(p => p.x === x && p.y === y);
+    }
+
+    function coordNotation(x, y) {
+      const file = String.fromCharCode(97 + x);
+      const rank = config.rows - y;
+      return `${file}${rank}`;
+    }
+
+    // Tactical Roles Reference (PRD Section 3.B)
+    const PIECE_ROLES = {
+      king: {
+        name: 'Raja (Supreme Leader)',
+        desc: 'Pemimpin tertinggi, memegang kendali skill ultimate global dengan pemulihan 10 giliran.'
+      },
+      queen: {
+        name: 'Ratu (Backline Sorceress)',
+        desc: 'Penyihir garis belakang dengan jangkauan tak terbatas ke seluruh petak mata angin.'
+      },
+      rook: {
+        name: 'Benteng (Stone Colossus)',
+        desc: 'Penjaga garis pertahanan berat, pergerakan lurus ortogonal dengan daya tahan Armor tinggi.'
+      },
+      knight: {
+        name: 'Kuda (Rune Raider)',
+        desc: 'Kavaleri penembus barisan, melompat rintangan bentuk L untuk membongkar formasi lawan.'
+      },
+      pawn: {
+        name: 'Pion (Frontline Vanguard)',
+        desc: 'Prajurit tombak garda depan, bergerak maju 1-2 petak dan menyerang diagonal.'
+      }
+    };
+
+    function updateInspector(occupant) {
+      const inspName = document.querySelector('#insp-name');
+      const inspBadge = document.querySelector('#insp-badge');
+      const inspRole = document.querySelector('#insp-role');
+      if (!inspName || !inspRole) return;
+
+      if (!occupant) {
+        inspName.textContent = 'Inspeksi Bidak';
+        if (inspBadge) inspBadge.style.display = 'none';
+        inspRole.textContent = 'Arahkan kursor atau klik bidak untuk membaca peran taktis spesifik sesuai PRD.';
+        return;
+      }
+
+      const role = PIECE_ROLES[occupant.type] || { name: occupant.type, desc: 'Unit tempur di medan laga.' };
+      inspName.textContent = `${role.name} [HP: ${occupant.hp}]`;
+      if (inspBadge) {
+        inspBadge.style.display = 'inline-block';
+        inspBadge.className = `player-faction-badge ${occupant.team === 'blue' ? 'blue' : 'red'}`;
+        inspBadge.textContent = occupant.team === 'blue' ? 'Sekutu' : 'Musuh';
+      }
+      inspRole.textContent = role.desc;
+    }
+
+    // Visual FX & Combat Animation Helpers
+    function spawnFloatingText(x, y, text, type = 'damage') {
+      const tile = document.querySelector(`.tile[data-x="${x}"][data-y="${y}"]`);
+      if (!tile) return;
+      const floatEl = document.createElement('div');
+      floatEl.className = `floating-combat-text text-${type}`;
+      floatEl.textContent = text;
+      tile.appendChild(floatEl);
+      setTimeout(() => floatEl.remove(), 1200);
+    }
+
+    function spawnSpellFX(x, y) {
+      const tile = document.querySelector(`.tile[data-x="${x}"][data-y="${y}"]`);
+      if (!tile) return;
+      const fx = document.createElement('div');
+      fx.className = 'spell-flash-fx';
+      tile.appendChild(fx);
+      setTimeout(() => fx.remove(), 700);
+    }
+
+    function spawnSlashFX(x, y) {
+      const tile = document.querySelector(`.tile[data-x="${x}"][data-y="${y}"]`);
+      if (!tile) return;
+      const fx = document.createElement('div');
+      fx.className = 'slash-fx';
+      tile.appendChild(fx);
+      setTimeout(() => fx.remove(), 600);
+    }
+
+    function spawnRipple(x, y, color = 'rgba(212, 168, 83, 0.7)') {
+      const tile = document.querySelector(`.tile[data-x="${x}"][data-y="${y}"]`);
+      if (!tile) return;
+      const ripple = document.createElement('div');
+      ripple.className = 'tile-click-ripple';
+      ripple.style.borderColor = color;
+      tile.appendChild(ripple);
+      setTimeout(() => ripple.remove(), 600);
+    }
+
+    function triggerBoardShake() {
+      if (!boardCellsEl) return;
+      boardCellsEl.classList.remove('board-shake-anim');
+      void boardCellsEl.offsetWidth;
+      boardCellsEl.classList.add('board-shake-anim');
+      setTimeout(() => boardCellsEl.classList.remove('board-shake-anim'), 400);
+    }
+
+    // Move Rules
+    function computeValidMoves(piece) {
+      const moves = [];
+      const { x, y, type, team } = piece;
+
+      function inBounds(cx, cy) {
+        return cx >= 0 && cx < config.cols && cy >= 0 && cy < config.rows;
+      }
+
+      function addRay(dx, dy) {
+        for (let d = 1; d <= config.rows; d++) {
+          const nx = x + dx * d, ny = y + dy * d;
+          if (!inBounds(nx, ny)) break;
+          const occ = pieceAt(nx, ny);
+          if (!occ) {
+            moves.push({ x: nx, y: ny, isAttack: false });
+          } else {
+            if (occ.team !== team) moves.push({ x: nx, y: ny, isAttack: true });
+            break;
+          }
+        }
+      }
+
+      if (type === 'king') {
+        [[-1,-1],[-1,0],[-1,1],[0,-1],[0,1],[1,-1],[1,0],[1,1]].forEach(([dx, dy]) => {
+          const nx = x + dx, ny = y + dy;
+          if (inBounds(nx, ny)) {
+            const occ = pieceAt(nx, ny);
+            if (!occ) moves.push({ x: nx, y: ny, isAttack: false });
+            else if (occ.team !== team) moves.push({ x: nx, y: ny, isAttack: true });
+          }
+        });
+      } else if (type === 'queen') {
+        [[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]].forEach(([dx, dy]) => addRay(dx, dy));
+      } else if (type === 'rook') {
+        [[1,0],[-1,0],[0,1],[0,-1]].forEach(([dx, dy]) => addRay(dx, dy));
+      } else if (type === 'knight') {
+        [[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]].forEach(([dx, dy]) => {
+          const nx = x + dx, ny = y + dy;
+          if (inBounds(nx, ny)) {
+            const occ = pieceAt(nx, ny);
+            if (!occ) moves.push({ x: nx, y: ny, isAttack: false });
+            else if (occ.team !== team) moves.push({ x: nx, y: ny, isAttack: true });
+          }
+        });
+      } else if (type === 'pawn') {
+        const dir = team === 'blue' ? -1 : 1;
+        const startRow = team === 'blue' ? config.rows - 2 : 1;
+        if (inBounds(x, y + dir) && !pieceAt(x, y + dir)) {
+          moves.push({ x: x, y: y + dir, isAttack: false });
+          if (y === startRow && !pieceAt(x, y + dir * 2)) {
+            moves.push({ x: x, y: y + dir * 2, isAttack: false });
+          }
+        }
+        [-1, 1].forEach(dx => {
+          const nx = x + dx, ny = y + dir;
+          if (inBounds(nx, ny)) {
+            const occ = pieceAt(nx, ny);
+            if (occ && occ.team !== team) moves.push({ x: nx, y: ny, isAttack: true });
+          }
+        });
+      }
+
+      return moves;
+    }
+
+    // --- 4 KING DECKS & TCG ARTWORK ENGINE ---
+    const KINGS_DECKS = {"ironfury": [{"name": "Axe Bash", "mana": 3, "effect": "4 Physical Damage dan mendorong musuh 1 petak ke belakang.", "type": "attack", "catName": "Serangan", "kingId": "ironfury"}, {"name": "Inferno Strike", "mana": 4, "effect": "3 Fire Damage per giliran selama 2 giliran pada petak target.", "type": "attack", "catName": "Serangan", "kingId": "ironfury"}, {"name": "Blade Dance", "mana": 4, "effect": "2 Damage AoE ke seluruh musuh di 4 petak sekitar unit.", "type": "attack", "catName": "Serangan", "kingId": "ironfury"}, {"name": "Crushing Blow", "mana": 3, "effect": "Menghancurkan 2 poin Shield/Armor musuh dan memberikan 3 Physical Damage.", "type": "attack", "catName": "Serangan", "kingId": "ironfury"}, {"name": "Dual Cleave", "mana": 3, "effect": "3 Damage ke 2 petak bersebelahan di depan unit.", "type": "attack", "catName": "Serangan", "kingId": "ironfury"}, {"name": "Heavy Slam", "mana": 4, "effect": "5 Physical Damage dan mengurangi movement musuh 1 petak.", "type": "attack", "catName": "Serangan", "kingId": "ironfury"}, {"name": "Flame Cannon", "mana": 5, "effect": "5 Fire Damage pada area 2x1 petak.", "type": "attack", "catName": "Serangan", "kingId": "ironfury"}, {"name": "Blood Blade", "mana": 2, "effect": "Korbankan 1 HP untuk memberikan 4 Physical Damage.", "type": "attack", "catName": "Serangan", "kingId": "ironfury"}, {"name": "Shield Charge", "mana": 3, "effect": "2 Physical Damage + mendorong musuh 2 petak.", "type": "attack", "catName": "Serangan", "kingId": "ironfury"}, {"name": "Overpower", "mana": 4, "effect": "5 Physical Damage mengabaikan 50% Armor.", "type": "attack", "catName": "Serangan", "kingId": "ironfury"}, {"name": "Iron Skin", "mana": 2, "effect": "Mengurangi semua damage yang diterima unit sebesar 50% selama 1 giliran.", "type": "defense", "catName": "Pertahanan", "kingId": "ironfury"}, {"name": "Stone Armor", "mana": 2, "effect": "+3 Armor permanen tapi mengurangi movement 1 petak.", "type": "defense", "catName": "Pertahanan", "kingId": "ironfury"}, {"name": "Runic Barrier", "mana": 3, "effect": "Menyerap 4 Magic Damage berikutnya yang diterima.", "type": "defense", "catName": "Pertahanan", "kingId": "ironfury"}, {"name": "Barkskin", "mana": 1, "effect": "+2 Armor sementara selama 2 giliran.", "type": "defense", "catName": "Pertahanan", "kingId": "ironfury"}, {"name": "Resilient Wall", "mana": 3, "effect": "Unit mendapatkan kebal knockback dan stun selama 2 giliran.", "type": "defense", "catName": "Pertahanan", "kingId": "ironfury"}, {"name": "Defensive Stance", "mana": 1, "effect": "+3 Shield tapi unit tidak dapat menyerang di giliran ini.", "type": "defense", "catName": "Pertahanan", "kingId": "ironfury"}, {"name": "Chalice of Renewal", "mana": 5, "effect": "Menyembuhkan seluruh unit sekutu sebesar +3 HP.", "type": "defense", "catName": "Pertahanan", "kingId": "ironfury"}, {"name": "Immortal Stand", "mana": 7, "effect": "Raja tidak dapat menerima damage selama 1 giliran penuh.", "type": "defense", "catName": "Pertahanan", "kingId": "ironfury"}, {"name": "Rune Dash", "mana": 1, "effect": "+1 Petak Jarak Tempuh Ekstra pada giliran ini.", "type": "tactical", "catName": "Pergerakan", "kingId": "ironfury"}, {"name": "Leapfrog", "mana": 2, "effect": "Unit Pion melompati 1 bidak di depannya untuk maju 2 petak.", "type": "tactical", "catName": "Pergerakan", "kingId": "ironfury"}, {"name": "Swift Leap", "mana": 2, "effect": "Melompati 1 petak kosong atau obstacle secara langsung.", "type": "tactical", "catName": "Pergerakan", "kingId": "ironfury"}, {"name": "Gale Thrust", "mana": 2, "effect": "Mendorong bidak sekutu atau musuh sejauh 2 petak lurus.", "type": "tactical", "catName": "Pergerakan", "kingId": "ironfury"}, {"name": "Charge Order", "mana": 3, "effect": "Seluruh Pion maju 1 petak secara bersamaan.", "type": "tactical", "catName": "Pergerakan", "kingId": "ironfury"}, {"name": "Reposition", "mana": 1, "effect": "Mengeser 1 unit sekutu 1 petak ke samping.", "type": "tactical", "catName": "Pergerakan", "kingId": "ironfury"}, {"name": "Magnetic Pull", "mana": 3, "effect": "Menarik 2 musuh terdekat untuk saling berdempetan.", "type": "tactical", "catName": "Pergerakan", "kingId": "ironfury"}, {"name": "Pawn Promotion Order", "mana": 5, "effect": "Memajukan Pion ke baris paling ujung musuh secara instan.", "type": "tactical", "catName": "Pergerakan", "kingId": "ironfury"}, {"name": "Molten Rune", "mana": 3, "effect": "Mengubah 1 petak batu menjadi Lava (2 Damage/giliran, bertahan 3 giliran).", "type": "arena", "catName": "Elemen & Arena", "kingId": "ironfury"}, {"name": "Blood Sacrifice", "mana": 0, "effect": "Korbankan 3 HP Raja \u2192 Dapatkan +2 Mana instan & tarik +2 kartu.", "type": "arena", "catName": "Elemen & Arena", "kingId": "ironfury"}, {"name": "Acid Rain", "mana": 4, "effect": "Area 2x2: Mengurangi Armor musuh sebesar 2 poin selama 2 giliran.", "type": "arena", "catName": "Elemen & Arena", "kingId": "ironfury"}, {"name": "Earthquake", "mana": 6, "effect": "Mengguncang papan: 2 Damage ke seluruh bidak dan menghancurkan wall.", "type": "arena", "catName": "Elemen & Arena", "kingId": "ironfury"}, {"name": "Overload Mana", "mana": 1, "effect": "+3 Mana giliran ini, tapi -2 Mana di giliran berikutnya.", "type": "arena", "catName": "Elemen & Arena", "kingId": "ironfury"}, {"name": "Corrupt Rune", "mana": 3, "effect": "Mengubah rune biru musuh menjadi rune merah milik sendiri.", "type": "arena", "catName": "Elemen & Arena", "kingId": "ironfury"}, {"name": "Eruption", "mana": 5, "effect": "Petak lava meledak memberikan 5 Damage AoE di sekitarnya.", "type": "arena", "catName": "Elemen & Arena", "kingId": "ironfury"}, {"name": "Supernova", "mana": 9, "effect": "10 Damage AoE ke seluruh papan tetapi menghancurkan 2 unit sendiri.", "type": "arena", "catName": "Elemen & Arena", "kingId": "ironfury"}, {"name": "Chain Reaction", "mana": 5, "effect": "Meledakkan seluruh obstacle/wall di papan (3 Damage per wall).", "type": "arena", "catName": "Elemen & Arena", "kingId": "ironfury"}], "royal-aegis": [{"name": "Executioner Decree", "mana": 6, "effect": "10 Damage fatal jika HP musuh di bawah 30%.", "type": "attack", "catName": "Serangan", "kingId": "royal-aegis"}, {"name": "Shield Breaker", "mana": 2, "effect": "Menghancurkan seluruh Shield musuh tanpa memberikan HP damage.", "type": "attack", "catName": "Serangan", "kingId": "royal-aegis"}, {"name": "Reap", "mana": 5, "effect": "4 Damage ke seluruh musuh di baris depan.", "type": "attack", "catName": "Serangan", "kingId": "royal-aegis"}, {"name": "Crossbow Bolt", "mana": 2, "effect": "3 Ranged Damage pada jangkauan lurus 4 petak.", "type": "attack", "catName": "Serangan", "kingId": "royal-aegis"}, {"name": "Disarming Strike", "mana": 3, "effect": "3 Damage dan mengunci skill musuh 1 giliran.", "type": "attack", "catName": "Serangan", "kingId": "royal-aegis"}, {"name": "Dark Nova", "mana": 7, "effect": "6 Dark Damage AoE area 3x3 petak.", "type": "attack", "catName": "Serangan", "kingId": "royal-aegis"}, {"name": "Shatter Blow", "mana": 4, "effect": "4 Damage dan menghancurkan obstacle batu musuh.", "type": "attack", "catName": "Serangan", "kingId": "royal-aegis"}, {"name": "Final Retribution", "mana": 8, "effect": "12 Damage ke 1 target jika Raja dalam kondisi kritis.", "type": "attack", "catName": "Serangan", "kingId": "royal-aegis"}, {"name": "Shield of Balin", "mana": 3, "effect": "+5 Poin Shield untuk unit Pion atau Benteng.", "type": "defense", "catName": "Pertahanan", "kingId": "royal-aegis"}, {"name": "Arcane Ward", "mana": 5, "effect": "Membentangkan barrier di 3 petak yang memblokir serangan jarak jauh 1 giliran.", "type": "defense", "catName": "Pertahanan", "kingId": "royal-aegis"}, {"name": "Divine Grace", "mana": 4, "effect": "+5 HP instan untuk Raja + 2 Armor tambahan.", "type": "defense", "catName": "Pertahanan", "kingId": "royal-aegis"}, {"name": "Guardian Angel", "mana": 5, "effect": "Mencegah unit mati sekali dan menyisakan 1 HP.", "type": "defense", "catName": "Pertahanan", "kingId": "royal-aegis"}, {"name": "Life Link", "mana": 3, "effect": "Menghubungkan 2 unit sekutu untuk membagi damage 50%.", "type": "defense", "catName": "Pertahanan", "kingId": "royal-aegis"}, {"name": "Vanguard Shield", "mana": 2, "effect": "+4 Shield untuk unit baris paling depan.", "type": "defense", "catName": "Pertahanan", "kingId": "royal-aegis"}, {"name": "Elixir of Life", "mana": 4, "effect": "Menyembuhkan +6 HP untuk 1 unit target.", "type": "defense", "catName": "Pertahanan", "kingId": "royal-aegis"}, {"name": "Fortify Position", "mana": 2, "effect": "+2 Shield ke seluruh unit yang tidak bergerak.", "type": "defense", "catName": "Pertahanan", "kingId": "royal-aegis"}, {"name": "Aegis Dome", "mana": 5, "effect": "Membuat kubah pelindung area 2x2 bebas dari damage AoE.", "type": "defense", "catName": "Pertahanan", "kingId": "royal-aegis"}, {"name": "Protective Veil", "mana": 3, "effect": "Unit tidak dapat ditarget serangan fisik selama 1 giliran.", "type": "defense", "catName": "Pertahanan", "kingId": "royal-aegis"}, {"name": "Bastion of Light", "mana": 6, "effect": "+8 Shield untuk Raja dan +3 Shield untuk unit sekitarnya.", "type": "defense", "catName": "Pertahanan", "kingId": "royal-aegis"}, {"name": "Shadow Switch", "mana": 2, "effect": "Memukar posisi unit Pion/Benteng dengan Raja/Ratu secara instan.", "type": "tactical", "catName": "Pergerakan", "kingId": "royal-aegis"}, {"name": "Gravity Pull", "mana": 2, "effect": "Menarik semua bidak di baris yang sama sejauh 1 petak mendekati unit.", "type": "tactical", "catName": "Pergerakan", "kingId": "royal-aegis"}, {"name": "Hookshot", "mana": 2, "effect": "Menarik musuh sejauh 2 petak mendekati unit caster.", "type": "tactical", "catName": "Pergerakan", "kingId": "royal-aegis"}, {"name": "Escape Hatch", "mana": 3, "effect": "Mengembalikan unit sekutu ke baris paling belakang.", "type": "tactical", "catName": "Pergerakan", "kingId": "royal-aegis"}, {"name": "Distraction", "mana": 2, "effect": "Memutar arah pandang musuh 180 derajat.", "type": "tactical", "catName": "Pergerakan", "kingId": "royal-aegis"}, {"name": "Flank Order", "mana": 3, "effect": "Unit Kuda dapat bergerak 2 kali dalam 1 giliran.", "type": "tactical", "catName": "Pergerakan", "kingId": "royal-aegis"}, {"name": "Forced March", "mana": 4, "effect": "+1 Movement ke seluruh unit sekutu giliran ini.", "type": "tactical", "catName": "Pergerakan", "kingId": "royal-aegis"}, {"name": "Grand Maneuver", "mana": 7, "effect": "Seluruh unit sekutu dapat bergerak kembali di giliran ini.", "type": "tactical", "catName": "Pergerakan", "kingId": "royal-aegis"}, {"name": "Mind Glitch", "mana": 5, "effect": "Mengendalikan 1 Pion musuh untuk menyerang rekannya sendiri.", "type": "arena", "catName": "Elemen & Arena", "kingId": "royal-aegis"}, {"name": "Stone Wall", "mana": 2, "effect": "Memunculkan Tembok Batu (HP: 6) di 1 petak kosong.", "type": "arena", "catName": "Elemen & Arena", "kingId": "royal-aegis"}, {"name": "Poison Cloud", "mana": 3, "effect": "Menciptakan awan racun 2x2 (1 Damage per giliran selama 3 giliran).", "type": "arena", "catName": "Elemen & Arena", "kingId": "royal-aegis"}, {"name": "Static Field", "mana": 2, "effect": "Memberikan 1 Damage ke seluruh musuh yang berada di dekat ubin rune.", "type": "arena", "catName": "Elemen & Arena", "kingId": "royal-aegis"}, {"name": "Vortex Trap", "mana": 3, "effect": "Membuat pusaran di 1 petak yang menarik musuh jika mendekat.", "type": "arena", "catName": "Elemen & Arena", "kingId": "royal-aegis"}, {"name": "Ice Wall", "mana": 3, "effect": "Membuat tembok es (HP: 4) yang membekukan musuh saat dihancurkan.", "type": "arena", "catName": "Elemen & Arena", "kingId": "royal-aegis"}, {"name": "Fog of War", "mana": 3, "effect": "Menutup 6 petak dengan kabut; musuh tidak dapat membidik zona ini.", "type": "arena", "catName": "Elemen & Arena", "kingId": "royal-aegis"}, {"name": "Chaos Surge", "mana": 3, "effect": "Efek acak: bisa menyembuhkan 5 HP atau memberikan 5 Damage.", "type": "arena", "catName": "Elemen & Arena", "kingId": "royal-aegis"}], "nights-edge": [{"name": "Shadow Mend", "mana": 1, "effect": "Mengorbankan 2 HP sendiri untuk memberikan 5 Dark Damage instan ke musuh.", "type": "attack", "catName": "Serangan", "kingId": "nights-edge"}, {"name": "Backstab", "mana": 5, "effect": "8 Physical Damage jika dipakai dari petak belakang musuh.", "type": "attack", "catName": "Serangan", "kingId": "nights-edge"}, {"name": "Piercing Thrust", "mana": 2, "effect": "3 Physical Damage menembus 2 bidak sejajar.", "type": "attack", "catName": "Serangan", "kingId": "nights-edge"}, {"name": "Viper Bite", "mana": 2, "effect": "2 Damage instan + 1 Poison Damage selama 3 giliran.", "type": "attack", "catName": "Serangan", "kingId": "nights-edge"}, {"name": "Whirlwind", "mana": 5, "effect": "3 Damage ke seluruh 8 petak di sekeliling unit.", "type": "attack", "catName": "Serangan", "kingId": "nights-edge"}, {"name": "Shadow Spike", "mana": 3, "effect": "4 Dark Damage dari bawah petak musuh.", "type": "attack", "catName": "Serangan", "kingId": "nights-edge"}, {"name": "Lethal Precision", "mana": 4, "effect": "6 Physical Damage jika unit tidak bergerak giliran ini.", "type": "attack", "catName": "Serangan", "kingId": "nights-edge"}, {"name": "Guillotine", "mana": 6, "effect": "8 Damage ke musuh yang terperangkap debuff.", "type": "attack", "catName": "Serangan", "kingId": "nights-edge"}, {"name": "Ambush", "mana": 3, "effect": "5 Physical Damage jika dilancarkan dari rumput/zona gelap.", "type": "attack", "catName": "Serangan", "kingId": "nights-edge"}, {"name": "Runestoned Restoration", "mana": 1, "effect": "+3 HP instan + regenerasi +1 HP/giliran selama 2 giliran.", "type": "defense", "catName": "Pertahanan", "kingId": "nights-edge"}, {"name": "Mirror Shield", "mana": 3, "effect": "Memantulkan 50% damage serangan fisik kembali ke penyerang.", "type": "defense", "catName": "Pertahanan", "kingId": "nights-edge"}, {"name": "Purify", "mana": 1, "effect": "Menghapus seluruh efek debuff dan racun dari 1 unit.", "type": "defense", "catName": "Pertahanan", "kingId": "nights-edge"}, {"name": "Reflective Barrier", "mana": 4, "effect": "Memantulkan serangan sihir musuh kembali ke pengguna.", "type": "defense", "catName": "Pertahanan", "kingId": "nights-edge"}, {"name": "Vitality Surge", "mana": 2, "effect": "Meningkatkan max HP unit sebesar +3 poin.", "type": "defense", "catName": "Pertahanan", "kingId": "nights-edge"}, {"name": "Cleanse Field", "mana": 3, "effect": "Menghapus semua zona hazard (lava/racun) di papan.", "type": "defense", "catName": "Pertahanan", "kingId": "nights-edge"}, {"name": "Iron Will", "mana": 2, "effect": "Unit kebal dari efek instan-kill selama 2 giliran.", "type": "defense", "catName": "Pertahanan", "kingId": "nights-edge"}, {"name": "Natures Emissary", "mana": 4, "effect": "+4 HP dan +2 Shield pada unit monster/pet.", "type": "defense", "catName": "Pertahanan", "kingId": "nights-edge"}, {"name": "Vanish into Smoke", "mana": 3, "effect": "Efek Invisibility selama 1 giliran dari target sihir/serangan.", "type": "tactical", "catName": "Pergerakan", "kingId": "nights-edge"}, {"name": "Phantom Decoy", "mana": 3, "effect": "Memunculkan bayangan palsu (1 HP) untuk memancing serangan musuh.", "type": "tactical", "catName": "Pergerakan", "kingId": "nights-edge"}, {"name": "Tactical Retreat", "mana": 1, "effect": "Langkah mundur diagonal 2 petak tanpa memicu attack.", "type": "tactical", "catName": "Pergerakan", "kingId": "nights-edge"}, {"name": "Blink Step", "mana": 3, "effect": "Teleportasi instan ke petak kosong mana pun dalam radius 2 petak.", "type": "tactical", "catName": "Pergerakan", "kingId": "nights-edge"}, {"name": "Dimension Door", "mana": 5, "effect": "Teleportasi Raja ke petak mana pun di wilayah sendiri.", "type": "tactical", "catName": "Pergerakan", "kingId": "nights-edge"}, {"name": "Shadow Step", "mana": 3, "effect": "Pindah instan ke belakang musuh target.", "type": "tactical", "catName": "Pergerakan", "kingId": "nights-edge"}, {"name": "Sprint", "mana": 1, "effect": "+2 Petak jarak tempuh untuk unit Kuda/Assassin.", "type": "tactical", "catName": "Pergerakan", "kingId": "nights-edge"}, {"name": "Vault", "mana": 2, "effect": "Melompati unit musuh dan mendarat di belakangnya.", "type": "tactical", "catName": "Pergerakan", "kingId": "nights-edge"}, {"name": "Sidestep", "mana": 1, "effect": "Menghindar 1 petak ke samping saat diserang.", "type": "tactical", "catName": "Pergerakan", "kingId": "nights-edge"}, {"name": "Backflip", "mana": 2, "effect": "Mundur 2 petak setelah melakukan serangan fisik.", "type": "tactical", "catName": "Pergerakan", "kingId": "nights-edge"}, {"name": "Overclock Step", "mana": 2, "effect": "+3 Movement tapi menerima 1 Damage di akhir giliran.", "type": "tactical", "catName": "Pergerakan", "kingId": "nights-edge"}, {"name": "Frozen Tomb", "mana": 4, "effect": "Freeze 1 petak target selama 1 giliran (Bidak terperangkap).", "type": "arena", "catName": "Elemen & Arena", "kingId": "nights-edge"}, {"name": "Doom Counter", "mana": 4, "effect": "Kutukan 3 giliran; musuh meledak memberikan 8 AoE Damage jika tak hancur.", "type": "arena", "catName": "Elemen & Arena", "kingId": "nights-edge"}, {"name": "Mana Burn", "mana": 4, "effect": "Menghancurkan 3 Mana milik musuh pada giliran berikutnya.", "type": "arena", "catName": "Elemen & Arena", "kingId": "nights-edge"}, {"name": "Gravity Well", "mana": 4, "effect": "Menyerap seluruh pergerakan musuh di radius 2 petak.", "type": "arena", "catName": "Elemen & Arena", "kingId": "nights-edge"}, {"name": "Wild Glitch", "mana": 2, "effect": "Mengacak seluruh efek kartu di tangan menjadi kartu acak.", "type": "arena", "catName": "Elemen & Arena", "kingId": "nights-edge"}, {"name": "Necrotic Curse", "mana": 4, "effect": "Unit musuh tidak dapat disembuhkan selama 3 giliran.", "type": "arena", "catName": "Elemen & Arena", "kingId": "nights-edge"}, {"name": "Solar Flare", "mana": 5, "effect": "4 Damage + membuang 1 kartu acak dari tangan musuh.", "type": "arena", "catName": "Elemen & Arena", "kingId": "nights-edge"}], "elemental-weaver": [{"name": "Starbolt", "mana": 3, "effect": "3 Magic Damage dan efek Stun selama 1 giliran pada jangkauan 3 petak.", "type": "attack", "catName": "Serangan", "kingId": "elemental-weaver"}, {"name": "Snipe Shot", "mana": 4, "effect": "4 Ranged Damage lurus menembus barisan bidak.", "type": "attack", "catName": "Serangan", "kingId": "elemental-weaver"}, {"name": "Void Slash", "mana": 5, "effect": "6 Pure Damage menembus efek Shield dan Armor.", "type": "attack", "catName": "Serangan", "kingId": "elemental-weaver"}, {"name": "Soul Strike", "mana": 3, "effect": "3 Magic Damage dan menyerap 2 HP untuk caster.", "type": "attack", "catName": "Serangan", "kingId": "elemental-weaver"}, {"name": "Thunder Strike", "mana": 4, "effect": "4 Magic Damage + 50% peluang Stun.", "type": "attack", "catName": "Serangan", "kingId": "elemental-weaver"}, {"name": "Explosive Shot", "mana": 5, "effect": "4 Ranged Damage + 2 Splash Damage ke petak sekitar.", "type": "attack", "catName": "Serangan", "kingId": "elemental-weaver"}, {"name": "Venomous Sweep", "mana": 3, "effect": "2 Damage + efek Poison area 1x3 petak.", "type": "attack", "catName": "Serangan", "kingId": "elemental-weaver"}, {"name": "Arcane Beam", "mana": 6, "effect": "7 Magic Damage lurus sepanjang papan.", "type": "attack", "catName": "Serangan", "kingId": "elemental-weaver"}, {"name": "Forest Bloom", "mana": 3, "effect": "Area 2x2: menyembuhkan +4 HP sekutu dan menghapus debuff.", "type": "defense", "catName": "Pertahanan", "kingId": "elemental-weaver"}, {"name": "Sanctuary", "mana": 4, "effect": "Zona 5 petak pola salib; unit tidak dapat ditarget kartu musuh 1 giliran.", "type": "defense", "catName": "Pertahanan", "kingId": "elemental-weaver"}, {"name": "Holy Aura", "mana": 3, "effect": "+2 HP per giliran untuk seluruh unit sekutu selama 2 giliran.", "type": "defense", "catName": "Pertahanan", "kingId": "elemental-weaver"}, {"name": "Healing Totem", "mana": 3, "effect": "Memanggil totem di petak yang menyembuhkan +2 HP area 1 petak.", "type": "defense", "catName": "Pertahanan", "kingId": "elemental-weaver"}, {"name": "Phoenix Blessing", "mana": 6, "effect": "Memberikan efek hidup kembali dengan 3 HP saat tereliminasi.", "type": "defense", "catName": "Pertahanan", "kingId": "elemental-weaver"}, {"name": "Light of Hope", "mana": 4, "effect": "Menyembuhkan Raja sebesar +4 HP dan memberi +1 Mana.", "type": "defense", "catName": "Pertahanan", "kingId": "elemental-weaver"}, {"name": "Absorb Magic", "mana": 3, "effect": "Mengubah damage sihir yang diterima menjadi mana (+2 Mana).", "type": "defense", "catName": "Pertahanan", "kingId": "elemental-weaver"}, {"name": "Soul Barrier", "mana": 4, "effect": "+6 Shield berbasis jumlah unit sekutu yang hidup.", "type": "defense", "catName": "Pertahanan", "kingId": "elemental-weaver"}, {"name": "Windwalk", "mana": 2, "effect": "Bidak dapat menembus bidak lain saat bergerak giliran ini.", "type": "tactical", "catName": "Pergerakan", "kingId": "elemental-weaver"}, {"name": "Mass Teleport", "mana": 6, "effect": "Memindahkan 3 unit sekutu ke posisi baru secara acak.", "type": "tactical", "catName": "Pergerakan", "kingId": "elemental-weaver"}, {"name": "Portal Gun", "mana": 4, "effect": "Membuat 2 portal terhubung di papan selama 2 giliran.", "type": "tactical", "catName": "Pergerakan", "kingId": "elemental-weaver"}, {"name": "Phase Shift", "mana": 4, "effect": "Unit masuk ke dimensi lain (kebal & tidak bisa bergerak 1 giliran).", "type": "tactical", "catName": "Pergerakan", "kingId": "elemental-weaver"}, {"name": "Tactical Swap", "mana": 3, "effect": "Memukar posisi 2 unit musuh secara acak.", "type": "tactical", "catName": "Pergerakan", "kingId": "elemental-weaver"}, {"name": "Shadow Form", "mana": 4, "effect": "Bidak tidak terhalang medan dan kebal trap 2 giliran.", "type": "tactical", "catName": "Pergerakan", "kingId": "elemental-weaver"}, {"name": "Spatial Recall", "mana": 3, "effect": "Mengembalikan unit ke posisi awal giliran sebelumnya.", "type": "tactical", "catName": "Pergerakan", "kingId": "elemental-weaver"}, {"name": "Sky Fall", "mana": 4, "effect": "Melompat tinggi dan mendarat di petak manapun dalam radius 3 petak.", "type": "tactical", "catName": "Pergerakan", "kingId": "elemental-weaver"}, {"name": "Glitch Portal", "mana": 2, "effect": "Memindahkan 1 bidak target ke petak kosong secara acak.", "type": "arena", "catName": "Elemen & Arena", "kingId": "elemental-weaver"}, {"name": "Chain Lightning", "mana": 4, "effect": "3 Magic Damage pada target + 2 Magic Damage pada 2 musuh terdekat.", "type": "arena", "catName": "Elemen & Arena", "kingId": "elemental-weaver"}, {"name": "Temporal Rift", "mana": 7, "effect": "Mengembalikan posisi seluruh bidak ke kondisi 1 giliran sebelumnya.", "type": "arena", "catName": "Elemen & Arena", "kingId": "elemental-weaver"}, {"name": "Blizzard", "mana": 5, "effect": "Membuat 4 petak membeku dan memberi 2 Damage AoE.", "type": "arena", "catName": "Elemen & Arena", "kingId": "elemental-weaver"}, {"name": "Time Stop", "mana": 8, "effect": "Hentikan giliran musuh (musuh kehilangan 1 giliran berikutnya).", "type": "arena", "catName": "Elemen & Arena", "kingId": "elemental-weaver"}, {"name": "Lightning Rod", "mana": 3, "effect": "Menancapkan petir di petak; menyambar musuh terdekat setiap giliran.", "type": "arena", "catName": "Elemen & Arena", "kingId": "elemental-weaver"}, {"name": "Energy Drain", "mana": 3, "effect": "Mencuri 2 Mana musuh dan menembakkannya ke caster.", "type": "arena", "catName": "Elemen & Arena", "kingId": "elemental-weaver"}, {"name": "Spatial Distortion", "mana": 4, "effect": "Menukar wilayah rune biru dan rune merah di 4 petak.", "type": "arena", "catName": "Elemen & Arena", "kingId": "elemental-weaver"}, {"name": "Rune Resonance", "mana": 2, "effect": "+2 Mana jika Raja berdiri di atas petak rune aktif.", "type": "arena", "catName": "Elemen & Arena", "kingId": "elemental-weaver"}, {"name": "Absolute Zero", "mana": 6, "effect": "Membekukan seluruh Pion di papan selama 1 giliran.", "type": "arena", "catName": "Elemen & Arena", "kingId": "elemental-weaver"}, {"name": "Reality Rewrite", "mana": 10, "effect": "Mereset HP seluruh Raja kembali seperti saat awal game.", "type": "arena", "catName": "Elemen & Arena", "kingId": "elemental-weaver"}]};
+
+    const TCG_ART_ICONS = {
+      attack: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M14.5 17.5L3 6V3h3l11.5 11.5m-3-1l3 3m2-6l3 3"/>
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9.5 17.5L21 6V3h-3L6.5 14.5m3-1l-3 3m-2-6l-3 3"/>
+      </svg>`,
+      defense: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 8v8m-4-4h8"/>
+      </svg>`,
+      tactical: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+      </svg>`,
+      arena: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+        <circle cx="12" cy="12" r="9" stroke-width="1.8"/>
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 3v18m-9-9h18"/>
+      </svg>`
+    };
+
+    let activeDeck = KINGS_DECKS[currentSelectedKingId] || KINGS_DECKS['ironfury'] || [];
+    let currentHand = activeDeck.slice(0, 4);
+
+    // Render Board
+    function renderBoard() {
+      if (!boardCellsEl) return;
+      boardCellsEl.innerHTML = '';
+      boardCellsEl.className = `board-canvas grid-${config.cols}x${config.rows}`;
+
+      if (coordsLeftEl) {
+        coordsLeftEl.innerHTML = '';
+        for (let r = config.rows; r >= 1; r--) {
+          const span = document.createElement('span');
+          span.textContent = r;
+          coordsLeftEl.appendChild(span);
+        }
+      }
+
+      const validMoves = selectedPiece ? computeValidMoves(selectedPiece) : [];
+
+      for (let y = 0; y < config.rows; y++) {
+        for (let x = 0; x < config.cols; x++) {
+          const tile = document.createElement('div');
+          const isLight = (x + y) % 2 === 0;
+          tile.className = `tile ${isLight ? 'light' : 'dark'}`;
+          tile.dataset.x = x;
+          tile.dataset.y = y;
+
+          const occupant = pieceAt(x, y);
+
+          if (selectedPiece && selectedPiece.x === x && selectedPiece.y === y) {
+            tile.classList.add('selected');
+          }
+
+          const targetMove = validMoves.find(m => m.x === x && m.y === y);
+          if (targetMove) {
+            if (targetMove.isAttack) tile.classList.add('valid-attack');
+            else tile.classList.add('valid-dest');
+          }
+
+          // Card Targeting Highlights
+          if (selectedCard) {
+            if (selectedCard.type === 'attack') {
+              if (occupant && occupant.team === 'red') {
+                tile.classList.add('valid-card-target');
+              }
+            } else if (selectedCard.type === 'defense') {
+              if (occupant && occupant.team === 'blue') {
+                tile.classList.add('valid-card-target-blue');
+              }
+            } else if (selectedCard.type === 'tactical') {
+              if (!occupant || occupant.team === 'blue') {
+                tile.classList.add('valid-card-target-arena');
+              }
+            } else if (selectedCard.type === 'arena') {
+              tile.classList.add('valid-card-target-arena');
+            }
+          }
+
+          if (occupant) {
+            const wrapper = document.createElement('div');
+            wrapper.style.width = '100%';
+            wrapper.style.height = '100%';
+            wrapper.style.display = 'grid';
+            wrapper.style.placeItems = 'center';
+            wrapper.style.position = 'relative';
+
+            let svgMarkup = PIECE_SVGS[occupant.type] || '';
+            svgMarkup = svgMarkup.replace('class="piece-svg"', `class="piece-svg team-${occupant.team}"`);
+            wrapper.innerHTML = svgMarkup + `<span class="piece-hp-tag">${occupant.hp}</span>`;
+            tile.appendChild(wrapper);
+          }
+
+          tile.addEventListener('click', () => onTileClick(x, y));
+          boardCellsEl.appendChild(tile);
+        }
+      }
+    }
+
+    // On Tile Click
+    function onTileClick(x, y) {
+      const occupant = pieceAt(x, y);
+      if (occupant) updateInspector(occupant);
+
+      // Card Cast Mode
+      if (selectedCard) {
+        castTacticalCard(selectedCard, x, y, occupant);
+        return;
+      }
+
+      // Piece Selection
+      if (!selectedPiece) {
+        if (occupant && occupant.team === 'blue') {
+          selectedPiece = occupant;
+          spawnRipple(x, y, 'var(--gold-accent)');
+          renderBoard();
+        }
+        return;
+      }
+
+      // Switch selection to another friendly piece
+      if (occupant && occupant.team === 'blue') {
+        selectedPiece = occupant;
+        spawnRipple(x, y, 'var(--gold-accent)');
+        renderBoard();
+        return;
+      }
+
+      // Execute Move / Attack
+      const validMoves = computeValidMoves(selectedPiece);
+      const move = validMoves.find(m => m.x === x && m.y === y);
+
+      if (move) {
+        const fromPos = coordNotation(selectedPiece.x, selectedPiece.y);
+        const toPos = coordNotation(x, y);
+
+        if (occupant && occupant.team === 'red') {
+          pieces = pieces.filter(p => p !== occupant);
+          logMove(`${fromPos}x${toPos}`, true);
+          spawnSlashFX(x, y);
+          spawnFloatingText(x, y, 'CAPTURED!', 'damage');
+          triggerBoardShake();
+        } else {
+          logMove(`${fromPos}-${toPos}`, false);
+          spawnRipple(x, y, 'var(--blue-team)');
+        }
+
+        selectedPiece.x = x;
+        selectedPiece.y = y;
+        selectedPiece = null;
+        renderBoard();
+      } else {
+        selectedPiece = null;
+        renderBoard();
+      }
+    }
+
+    // Cast Tactical Card
+    function castTacticalCard(card, x, y, targetPiece) {
+      if (playerMana < card.mana) {
+        appendCustomLog(`Mana tidak cukup untuk [${card.name}]! Butuh ${card.mana} Mana.`);
+        selectedCard = null;
+        renderHandCards();
+        renderBoard();
+        return;
+      }
+
+      // 1. Attack Spells
+      if (card.type === 'attack') {
+        if (!targetPiece || targetPiece.team !== 'red') {
+          appendCustomLog(`[${card.name}] harus ditargetkan ke bidak musuh!`);
+          return;
+        }
+        playerMana -= card.mana;
+        document.querySelector('#player-mana-val').textContent = `${playerMana} / 10`;
+
+        const dmgMatch = card.effect.match(/(\d+)\s*(Physical|Fire|Magic|Damage|damage)/i);
+        const dmg = dmgMatch ? parseInt(dmgMatch[1]) : 4;
+        targetPiece.hp = Math.max(0, targetPiece.hp - dmg);
+
+        spawnSlashFX(x, y);
+        spawnFloatingText(x, y, `-${dmg} HP`, 'damage');
+        triggerBoardShake();
+
+        if (targetPiece.hp <= 0) {
+          pieces = pieces.filter(p => p !== targetPiece);
+          appendCustomLog(`[Serangan] [${card.name}] mengeliminasi musuh di ${coordNotation(x, y)}!`);
+        } else {
+          appendCustomLog(`[Serangan] [${card.name}] menghantam musuh di ${coordNotation(x, y)} (-${dmg} HP)!`);
+        }
+      } 
+      // 2. Defense Spells
+      else if (card.type === 'defense') {
+        if (!targetPiece || targetPiece.team !== 'blue') {
+          appendCustomLog(`[${card.name}] harus ditargetkan ke bidak sekutu!`);
+          return;
+        }
+        playerMana -= card.mana;
+        document.querySelector('#player-mana-val').textContent = `${playerMana} / 10`;
+
+        const valMatch = card.effect.match(/(\d+)\s*(Shield|Armor|HP|Poin)/i);
+        const val = valMatch ? parseInt(valMatch[1]) : 3;
+        targetPiece.hp += val;
+
+        spawnSpellFX(x, y);
+        spawnFloatingText(x, y, `+${val} PERISAI`, 'shield');
+        appendCustomLog(`[Pertahanan] [${card.name}] memperkuat unit di ${coordNotation(x, y)} (+${val} Shield/HP)!`);
+      } 
+      // 3. Tactical Spells
+      else if (card.type === 'tactical') {
+        playerMana -= card.mana;
+        document.querySelector('#player-mana-val').textContent = `${playerMana} / 10`;
+
+        if (!targetPiece) {
+          const blueUnits = pieces.filter(p => p.team === 'blue');
+          if (blueUnits.length > 0) {
+            const mover = blueUnits[0];
+            mover.x = x;
+            mover.y = y;
+            spawnSpellFX(x, y);
+            spawnFloatingText(x, y, 'TELEPORT', 'magic');
+            appendCustomLog(`[Taktikal] [${card.name}] memindahkan bidak ke ${coordNotation(x, y)}!`);
+          }
+        } else {
+          spawnSpellFX(x, y);
+          spawnFloatingText(x, y, 'TAKTIK AKTIF', 'magic');
+          appendCustomLog(`[Taktikal] Merapal [${card.name}] di ${coordNotation(x, y)}!`);
+        }
+      } 
+      // 4. Arena & Elemental Spells
+      else {
+        playerMana -= card.mana;
+        document.querySelector('#player-mana-val').textContent = `${playerMana} / 10`;
+
+        pieces.filter(p => p.team === 'red' && Math.abs(p.x - x) <= 1 && Math.abs(p.y - y) <= 1).forEach(rp => {
+          rp.hp = Math.max(0, rp.hp - 3);
+          spawnFloatingText(rp.x, rp.y, '-3 AOE', 'magic');
+          spawnSpellFX(rp.x, rp.y);
+        });
+        pieces = pieces.filter(p => p.hp > 0);
+        triggerBoardShake();
+        appendCustomLog(`[Elemen] Badai mantra [${card.name}] meledak di petak ${coordNotation(x, y)}!`);
+      }
+
+      // Discard used card & Draw replacement from King's deck
+      currentHand = currentHand.filter(c => c.name !== card.name);
+      if (activeDeck && activeDeck.length > 0) {
+        const remaining = activeDeck.filter(cd => !currentHand.some(h => h.name === cd.name));
+        if (remaining.length > 0) {
+          const nextCard = remaining[Math.floor(Math.random() * remaining.length)];
+          currentHand.push(nextCard);
+        }
+      }
+
+      selectedCard = null;
+      renderHandCards();
+      renderBoard();
+    }
+
+    // Render Hand Cards (Physical Mini TCG Cards)
+    const KING_NAMES = {
+      ironfury: "Raja Ironfury",
+      "royal-aegis": "Raja Royal Aegis",
+      "nights-edge": "Raja Night's Edge",
+      "elemental-weaver": "Ratu Elemental Weaver"
+    };
+
+    const ART_GRAPHICS = {
+      attack: `<svg class="tcg-art-graphic" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M14.5 17.5L3 6V3h3l11.5 11.5m-3-1l3 3m2-6l3 3"/>
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9.5 17.5L21 6V3h-3L6.5 14.5m3-1l-3 3m-2-6l-3 3"/>
+      </svg>`,
+      defense: `<svg class="tcg-art-graphic" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 8v8m-4-4h8"/>
+      </svg>`,
+      tactical: `<svg class="tcg-art-graphic" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+      </svg>`,
+      arena: `<svg class="tcg-art-graphic" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+        <circle cx="12" cy="12" r="9" stroke-width="1.8"/>
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 3a9 9 0 0 1 9 9m-9 9a9 9 0 0 1-9-9"/>
+        <circle cx="12" cy="12" r="3" stroke-width="1.8"/>
+      </svg>`
+    };
+
+    // Render Hand Cards (Physical TCG Cards matching Card Vault)
+    function renderHandCards() {
+      if (!cardDockGridEl) return;
+      cardDockGridEl.innerHTML = '';
+
+      currentHand.forEach((card, idx) => {
+        const isSelected = (selectedCard && selectedCard.name === card.name);
+        const cardEl = document.createElement('article');
+        cardEl.className = `tcg-card type-${card.type} ${isSelected ? 'selected' : ''}`;
+
+        const kingName = KING_NAMES[card.kingId] || (equippedKing ? equippedKing.name : 'Raja Ironfury');
+        const catName = card.catName || (
+          card.type === 'attack' ? 'Serangan' :
+          card.type === 'defense' ? 'Pertahanan' :
+          card.type === 'tactical' ? 'Pergerakan' : 'Elemen & Arena'
+        );
+        const artGraphic = ART_GRAPHICS[card.type] || ART_GRAPHICS.attack;
+        const localNum = card.localIndex || (idx + 1);
+
+        cardEl.innerHTML = `
+          <div class="tcg-card-inner">
+            <!-- 1. Header: Mana Gem, Title, Category Badge -->
+            <div class="tcg-header">
+              <div class="tcg-mana-gem" title="${card.mana} Mana Cost">${card.mana}</div>
+              <div class="tcg-title" title="${card.name}">${card.name}</div>
+              <span class="tcg-type-badge">${catName.split(' ')[0]}</span>
+            </div>
+
+            <!-- 2. Clean Art Frame Window -->
+            <div class="tcg-art-window">
+              ${artGraphic}
+            </div>
+
+            <!-- 3. Subtype Ribbon with King Ownership -->
+            <div class="tcg-ribbon">
+              <span class="king-owner">${kingName}</span>
+              <span>${catName}</span>
+            </div>
+
+            <!-- 4. Rules Box -->
+            <div class="tcg-rules-box">
+              <p>${card.effect}</p>
+            </div>
+
+            <!-- 5. Collector Footer -->
+            <div class="tcg-footer">
+              <span>#${String(localNum).padStart(2, '0')} / 35 Deck</span>
+              <span>${isSelected ? '✦ PILIH SASARAN' : 'SIAP'}</span>
+            </div>
+          </div>
+        `;
+
+        cardEl.addEventListener('click', (e) => {
+          e.stopPropagation();
+          if (selectedCard && selectedCard.name === card.name) {
+            selectedCard = null;
+          } else {
+            selectedCard = card;
+          }
+          renderHandCards();
+          renderBoard();
+        });
+
+        cardDockGridEl.appendChild(cardEl);
+      });
+
+      const handCountEl = document.querySelector('#hand-count-text');
+      if (handCountEl) handCountEl.textContent = `(${currentHand.length} / 5 Cards)`;
+    }
+
+    // Log History
+    function logMove(moveStr, isCapture = false) {
+      if (!moveTableBody) return;
+      const row = document.createElement('div');
+      row.className = 'move-row';
+      row.innerHTML = `
+        <span class="move-idx">${turnCount}.</span>
+        <span class="move-action ${isCapture ? 'capture' : ''}">${moveStr}</span>
+        <span class="move-action">...</span>
+      `;
+      moveTableBody.appendChild(row);
+      moveTableBody.scrollTop = moveTableBody.scrollHeight;
+    }
+
+    function appendCustomLog(text) {
+      if (!moveTableBody) return;
+      const row = document.createElement('div');
+      row.className = 'move-row';
+      row.innerHTML = `
+        <span class="move-idx">#</span>
+        <span class="move-action spell" style="grid-column: 2 / -1;">${text}</span>
+      `;
+      moveTableBody.appendChild(row);
+      moveTableBody.scrollTop = moveTableBody.scrollHeight;
+    }
+
+    // End Turn & Bot Move Simulation
+    if (btnEndTurn) {
+      btnEndTurn.addEventListener('click', () => {
+        if (!isPlayerTurn) return;
+        isPlayerTurn = false;
+        if (turnDot) turnDot.className = 'active-turn-dot red';
+        if (turnName) turnName.textContent = 'Crimson Archon Thinking...';
+        btnEndTurn.textContent = 'WAITING FOR OPPONENT...';
+        btnEndTurn.style.opacity = '0.7';
+        if (playerClock) playerClock.classList.remove('active-turn');
+        if (opponentClock) opponentClock.classList.add('active-turn');
+
+        setTimeout(() => {
+          const redArmy = pieces.filter(p => p.team === 'red');
+          for (const rp of redArmy) {
+            const moves = computeValidMoves(rp);
+            if (moves.length > 0) {
+              const chosen = moves[Math.floor(Math.random() * moves.length)];
+              const target = pieceAt(chosen.x, chosen.y);
+              const fromPos = coordNotation(rp.x, rp.y);
+              const toPos = coordNotation(chosen.x, chosen.y);
+
+              if (target && target.team === 'blue') {
+                pieces = pieces.filter(p => p !== target);
+              }
+              rp.x = chosen.x;
+              rp.y = chosen.y;
+
+              const lastRow = moveTableBody ? moveTableBody.lastElementChild : null;
+              if (lastRow) {
+                const span = lastRow.querySelectorAll('.move-action')[1];
+                if (span && span.textContent === '...') {
+                  span.textContent = target ? `${fromPos}x${toPos}` : `${fromPos}-${toPos}`;
+                  if (target) span.className = 'move-action capture';
+                }
+              }
+              break;
+            }
+          }
+
+          isPlayerTurn = true;
+          turnCount++;
+          playerMana = 10;
+          ultCooldown = Math.max(0, ultCooldown - 1);
+
+          const manaEl = document.querySelector('#player-mana-val');
+          if (manaEl) manaEl.textContent = '10 / 10';
+          const ultValEl = document.querySelector('#player-ult-val');
+          if (ultValEl) ultValEl.textContent = ultCooldown === 0 ? 'READY!' : `${ultCooldown} Turns`;
+          if (roundNum) roundNum.textContent = `Round ${turnCount}`;
+
+          if (turnDot) turnDot.className = 'active-turn-dot';
+          if (turnName) turnName.textContent = 'Blue Turn';
+          btnEndTurn.textContent = 'END TURN';
+          btnEndTurn.style.opacity = '1';
+          if (opponentClock) opponentClock.classList.remove('active-turn');
+          if (playerClock) playerClock.classList.add('active-turn');
+
+          updateUltButton();
+          renderBoard();
+        }, 850);
+      });
+    }
+
+    // Board Dimension Switcher
+    document.querySelectorAll('#size-toggle button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#size-toggle button').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const s = btn.dataset.size;
+        if (s === '8x10') config = { cols: 8, rows: 10 };
+        else if (s === '8x8') config = { cols: 8, rows: 8 };
+        else if (s === '6x10') config = { cols: 6, rows: 10 };
+
+        if (coordsTopEl && coordsBottomEl) {
+          coordsTopEl.className = `files-coord cols-${config.cols}`;
+          coordsBottomEl.className = `files-coord cols-${config.cols}`;
+          const letters = ['a','b','c','d','e','f','g','h'].slice(0, config.cols);
+          coordsTopEl.innerHTML = letters.map(l => `<span>${l}</span>`).join('');
+          coordsBottomEl.innerHTML = letters.map(l => `<span>${l}</span>`).join('');
+        }
+
+        initArmy(config.cols, config.rows);
+        renderBoard();
+        appendCustomLog(`Ukuran arena disesuaikan: ${config.cols}x${config.rows}`);
+      });
+    });
+
+    // Theme Switcher (Classic Olive vs Obsidian Slate)
+    document.querySelectorAll('#theme-toggle button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#theme-toggle button').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        if (btn.dataset.theme === 'obsidian') {
+          document.body.classList.add('theme-obsidian');
+        } else {
+          document.body.classList.remove('theme-obsidian');
+        }
+      });
+    });
+
+    // Ritual Modal DOM
+    const ritualModal = document.querySelector('#ritual-modal');
+    const btnOpenRitual = document.querySelector('#btn-ritual-modal');
+    const navOpenRitual = document.querySelector('#nav-open-ritual');
+    const modalCloseBtn = document.querySelector('#modal-close-btn');
+    const modalConfirmBtn = document.querySelector('#modal-confirm-btn');
+    const activeRitualName = document.querySelector('#active-ritual-name');
+    const ritualCardsRow = document.querySelector('#ritual-cards-row');
+    const modalKingTabs = document.querySelectorAll('.modal-king-tab');
+
+    function renderModalUltCards() {
+      const king = KINGS_CATALOG.find(k => k.id === currentSelectedKingId);
+      if (!king || !ritualCardsRow) return;
+
+      ritualCardsRow.innerHTML = king.ultimates.map((ult, idx) => {
+        const isSelected = (idx === currentSelectedUltIdx);
+        return `
+          <div class="ultimate-tcg-card ${isSelected ? 'selected' : ''}" onclick="selectModalUlt(${idx})">
+            <div class="ult-card-top">
+              <span class="ult-choice-tag">✦ PILIHAN RITUAL #${idx + 1}</span>
+              <span class="ult-cooldown-badge">⏱️ ${ult.cooldown}</span>
+            </div>
+            <div class="ult-art-frame">
+              ${ult.iconSvg}
+            </div>
+            <div class="ult-info-block">
+              <div class="ult-card-name">${ult.name}</div>
+              <div class="ult-card-subtitle">${ult.title} · ${ult.tag}</div>
+              <div class="ult-card-desc">
+                <strong>Efek Aktif (CD 10):</strong> ${ult.desc}
+              </div>
+              <div class="ult-card-passive">
+                ${ult.passive}
+              </div>
+            </div>
+            <button class="ult-select-btn" type="button">
+              <span>${isSelected ? '✔ Terpasang Sebagai Ulti' : 'Pilih Kartu Ini'}</span>
+            </button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    window.selectModalUlt = function(idx) {
+      currentSelectedUltIdx = idx;
+      renderModalUltCards();
+    };
+
+    modalKingTabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        modalKingTabs.forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        currentSelectedKingId = tab.dataset.king;
+        currentSelectedUltIdx = 0;
+        renderModalUltCards();
+      });
+    });
+
+    function openRitualModal() {
+      renderModalUltCards();
+      if (ritualModal) ritualModal.classList.add('open');
+    }
+
+    function closeRitualModal() {
+      if (ritualModal) ritualModal.classList.remove('open');
+    }
+
+    const btnChallengeBot = document.querySelector('#btn-challenge-bot');
+    if (btnChallengeBot) btnChallengeBot.addEventListener('click', openRitualModal);
+    if (btnOpenRitual) btnOpenRitual.addEventListener('click', openRitualModal);
+    if (navOpenRitual) navOpenRitual.addEventListener('click', openRitualModal);
+    if (modalCloseBtn) modalCloseBtn.addEventListener('click', closeRitualModal);
+    if (ritualModal) ritualModal.addEventListener('click', (e) => { if (e.target === ritualModal) closeRitualModal(); });
+
+    if (modalConfirmBtn) {
+      modalConfirmBtn.addEventListener('click', () => {
+        equippedKing = KINGS_CATALOG.find(k => k.id === currentSelectedKingId) || KINGS_CATALOG[0];
+        equippedUlt = equippedKing.ultimates[currentSelectedUltIdx] || equippedKing.ultimates[0];
+
+        activeRitual = equippedUlt.name;
+        if (activeRitualName) activeRitualName.textContent = `Active: ${equippedUlt.name}`;
+        
+        const playerRoleText = document.querySelector('.player-hud .hud-role');
+        if (playerRoleText) {
+          playerRoleText.textContent = `${equippedKing.name.toUpperCase()} (${equippedKing.title.split('·')[0].trim()})`;
+        }
+        
+        const playerKingUltStatus = document.querySelector('#player-king-ult-status');
+        if (playerKingUltStatus) {
+          playerKingUltStatus.textContent = `King Ult: ${equippedUlt.name} (${ultCooldown === 0 ? 'Ready' : ultCooldown + ' Turns'})`;
+        }
+
+        updateUltButton();
+        appendCustomLog(`[Ritual Pra-Pertandingan] ${equippedKing.name} mengukuhkan kartu ultimate: [${equippedUlt.name}]!`);
+        
+        // Update Active Deck & Re-deal Hand from chosen King
+        activeDeck = KINGS_DECKS[equippedKing.id] || [];
+        currentHand = activeDeck.slice(0, 4);
+        selectedCard = null;
+        renderHandCards();
+        renderBoard();
+        closeRitualModal();
+      });
+    }
+
+    function updateUltButton() {
+      if (!btnKingUlt) return;
+      const ultTitle = equippedUlt ? equippedUlt.name : 'Royal Cataclysm';
+      if (ultCooldown === 0) {
+        btnKingUlt.classList.add('ready');
+        btnKingUlt.disabled = false;
+        btnKingUlt.innerHTML = `<span>✦</span><span>ULTI: ${ultTitle.split(' ')[0]} (SIAP)</span>`;
+      } else {
+        btnKingUlt.classList.remove('ready');
+        btnKingUlt.disabled = true;
+        btnKingUlt.innerHTML = `<span>✦</span><span>ULTI: ${ultTitle.split(' ')[0]} (${ultCooldown}T)</span>`;
+      }
+    }
+
+    // King Ultimate Activation (PRD Section 3.B: Global Ultimate with 10-turn cooldown)
+    if (btnKingUlt) {
+      btnKingUlt.addEventListener('click', () => {
+        if (ultCooldown > 0) {
+          appendCustomLog(`King Ultimate belum siap! Butuh ${ultCooldown} giliran lagi.`);
+          return;
+        }
+        ultCooldown = 10;
+        updateUltButton();
+        triggerBoardShake();
+
+        const ultId = equippedUlt ? equippedUlt.id : 'ult-iron-1';
+
+        if (ultId === 'ult-iron-1') {
+          pieces.filter(p => p.team === 'red').forEach(rp => {
+            rp.hp = Math.max(0, rp.hp - 6);
+            spawnFloatingText(rp.x, rp.y, '-6 METEOR FIRE', 'magic');
+            spawnSpellFX(rp.x, rp.y);
+          });
+          appendCustomLog(`✦ RAJA IRONFURY MELEPAS [Cataclysmic Meteor]! Hujan batu magma membakar armada musuh (-6 HP)!`);
+        } else if (ultId === 'ult-iron-2') {
+          pieces.filter(p => p.team === 'blue').forEach(bp => {
+            bp.hp = Math.min(bp.maxHp || 20, bp.hp + 4);
+            spawnFloatingText(bp.x, bp.y, '+3 BERSERK & +4 HP', 'physical');
+            spawnSpellFX(bp.x, bp.y);
+          });
+          appendCustomLog(`✦ RAJA IRONFURY MELEPAS [Berserk Warcry]! Seluruh armada memperoleh +3 Serangan & Regenerasi!`);
+        } else if (ultId === 'ult-iron-3') {
+          const enemyNonKings = pieces.filter(p => p.team === 'red' && p.type !== 'king').sort((a,b) => a.hp - b.hp);
+          if (enemyNonKings.length > 0) {
+            const victim = enemyNonKings[0];
+            victim.hp = 0;
+            spawnFloatingText(victim.x, victim.y, 'FATAL GUILLOTINE', 'physical');
+            spawnSpellFX(victim.x, victim.y);
+          }
+          appendCustomLog(`✦ RAJA IRONFURY MELEPAS [Guillotine Decree]! Bidak garis musuh dieksekusi instan!`);
+        } else if (ultId === 'ult-aegis-1') {
+          pieces.filter(p => p.team === 'blue').forEach(bp => {
+            bp.hp += 8;
+            spawnFloatingText(bp.x, bp.y, '+8 SANCTUARY SHIELD', 'magic');
+            spawnSpellFX(bp.x, bp.y);
+          });
+          appendCustomLog(`✦ RAJA ROYAL AEGIS MELEPAS [Sovereign Aegis Sanctuary]! +8 Kubah Pelindung untuk seluruh armada!`);
+        } else if (ultId === 'ult-aegis-2') {
+          pieces.filter(p => p.team === 'blue').forEach(bp => {
+            bp.hp = Math.min(bp.maxHp || 20, bp.hp + 6);
+            spawnFloatingText(bp.x, bp.y, '+6 BULWARK REPAIR', 'magic');
+            spawnSpellFX(bp.x, bp.y);
+          });
+          appendCustomLog(`✦ RAJA ROYAL AEGIS MELEPAS [Fortress Bulwark]! Tembok pertahanan abadi dipulihkan!`);
+        } else if (ultId === 'ult-aegis-3') {
+          pieces.filter(p => p.team === 'red').forEach(rp => {
+            rp.hp = Math.max(0, rp.hp - 5);
+            spawnFloatingText(rp.x, rp.y, '-5 RETRIBUTION', 'magic');
+            spawnSpellFX(rp.x, rp.y);
+          });
+          appendCustomLog(`✦ RAJA ROYAL AEGIS MELEPAS [Retribution Judgment]! Hukuman suci memusnahkan barisan musuh!`);
+        } else if (ultId === 'ult-night-1') {
+          pieces.filter(p => p.team === 'red').forEach(rp => {
+            spawnFloatingText(rp.x, rp.y, 'BLINDED (ECLIPSE)', 'magic');
+            spawnSpellFX(rp.x, rp.y);
+          });
+          appendCustomLog(`✦ RAJA NIGHT'S EDGE MELEPAS [Eclipse Shadow Realm]! Musuh dibutakan oleh kabut kegelapan!`);
+        } else if (ultId === 'ult-night-2') {
+          pieces.filter(p => p.team === 'red').slice(0, 5).forEach(rp => {
+            rp.hp = Math.max(0, rp.hp - 4);
+            spawnFloatingText(rp.x, rp.y, '-4 PHANTOM KNIVES', 'physical');
+            spawnSpellFX(rp.x, rp.y);
+          });
+          appendCustomLog(`✦ RAJA NIGHT'S EDGE MELEPAS [Thousand Phantom Knives]! Badai belati menembus 5 bidak lawan!`);
+        } else if (ultId === 'ult-night-3') {
+          appendCustomLog(`✦ RAJA NIGHT'S EDGE MELEPAS [Void Swap Dominance]! Memanipulasi pertukaran raga ruang hampa!`);
+        } else if (ultId === 'ult-weaver-1') {
+          pieces.filter(p => p.team === 'red').forEach(rp => {
+            rp.hp = Math.max(0, rp.hp - 4);
+            spawnFloatingText(rp.x, rp.y, 'FREEZE & SHOCK', 'magic');
+            spawnSpellFX(rp.x, rp.y);
+          });
+          appendCustomLog(`✦ RATU ELEMENTAL WEAVER MELEPAS [Tri-Elemental Catastrophe]! Pembekuan dan sengatan petir global!`);
+        } else if (ultId === 'ult-weaver-2') {
+          playerMana = 10;
+          const manaEl = document.querySelector('#player-mana-val');
+          if (manaEl) manaEl.textContent = '10 / 10';
+          appendCustomLog(`✦ RATU ELEMENTAL WEAVER MELEPAS [Chrono Glyph Warp]! Poros waktu diputar: Mana dipulihkan penuh!`);
+        } else {
+          pieces.filter(p => p.team === 'red').forEach(rp => {
+            rp.hp = Math.max(0, rp.hp - 5);
+            spawnFloatingText(rp.x, rp.y, '-5 SINGULARITY', 'magic');
+            spawnSpellFX(rp.x, rp.y);
+          });
+          appendCustomLog(`✦ RATU ELEMENTAL WEAVER MELEPAS [Leyline Singularity]! Pusaran gravitasi meremukkan formasi musuh!`);
+        }
+
+        pieces = pieces.filter(p => p.hp > 0);
+        renderBoard();
+      });
+    }
+
+    // Launch Game Preview Engine
+    initArmy(config.cols, config.rows);
+    renderHandCards();
+    updateUltButton();
+    updateInspector(null);
+    renderBoard();
+  </script>
+</body>
+</html>

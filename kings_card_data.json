@@ -1,0 +1,1326 @@
+{
+  "kings": [
+    {
+      "id": "ironfury",
+      "name": "Raja Ironfury",
+      "title": "The Molten Warlord \u00b7 Faksi Bara Api",
+      "desc": "Pemimpin tempur tanpa tanding yang memusatkan kekuatan pada tebasan fisik brutal, penghancuran armor musuh, dan kobaran api lahar yang membakar arena.",
+      "ultimate": {
+        "name": "Molten Execution",
+        "mana": "Ultimate",
+        "desc": "Memberikan 12 Fire Damage instan dan menghancurkan 3 Armor musuh secara global."
+      },
+      "color": "#e11d48",
+      "themeClass": "king-ironfury",
+      "ultimates": [
+        {
+          "id": "ult-iron-1",
+          "name": "Cataclysmic Meteor",
+          "title": "Hujan Meteor Magma",
+          "type": "Offensive Global AoE",
+          "cooldown": "10 Giliran",
+          "tag": "AoE Fire & Lava",
+          "desc": "Menghujani area 3x3 musuh dengan pecahan meteor pijar, memberikan 6 Fire Damage seketika dan mengubah petak menjadi Lava Membara selama 3 giliran.",
+          "passive": "Pasif: Semua kartu Serangan faksi bara api mendapatkan +1 Fire Damage ekstra.",
+          "iconSvg": "<svg viewBox=\"0 0 240 180\" class=\"full-ult-art\" xmlns=\"http://www.w3.org/2000/svg\">\n  <defs>\n    <radialGradient id=\"meteorGlow\" cx=\"50%\" cy=\"50%\" r=\"50%\">\n      <stop offset=\"0%\" stop-color=\"#fef08a\"/><stop offset=\"35%\" stop-color=\"#f97316\"/><stop offset=\"70%\" stop-color=\"#dc2626\"/><stop offset=\"100%\" stop-color=\"#450a0a\" stop-opacity=\"0\"/>\n    </radialGradient>\n    <linearGradient id=\"meteorTail\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\">\n      <stop offset=\"0%\" stop-color=\"#fef08a\" stop-opacity=\"0\"/><stop offset=\"40%\" stop-color=\"#ea580c\" stop-opacity=\"0.8\"/><stop offset=\"100%\" stop-color=\"#fef08a\"/>\n    </linearGradient>\n  </defs>\n  <rect width=\"240\" height=\"180\" fill=\"#090a10\"/>\n  <circle cx=\"30\" cy=\"25\" r=\"1.5\" fill=\"#fef08a\" opacity=\"0.6\"/>\n  <circle cx=\"75\" cy=\"18\" r=\"1\" fill=\"#ffffff\" opacity=\"0.8\"/>\n  <circle cx=\"210\" cy=\"35\" r=\"1.5\" fill=\"#fef08a\" opacity=\"0.5\"/>\n  <path d=\"M0 150 Q 60 140 120 152 Q 180 142 240 150 V 180 H 0 Z\" fill=\"#1c0f0f\"/>\n  <path d=\"M20 162 Q 80 156 140 165 Q 200 158 230 162\" stroke=\"#ea580c\" stroke-width=\"3\" stroke-linecap=\"round\" fill=\"none\" class=\"anim-core-glow\"/>\n  <g class=\"anim-meteor-streak\">\n    <polygon points=\"30,10 165,125 145,140 15,20\" fill=\"url(#meteorTail)\" opacity=\"0.85\"/>\n    <polygon points=\"55,5 160,118 150,130 40,12\" fill=\"#fef08a\" opacity=\"0.6\"/>\n    <circle cx=\"85\" cy=\"55\" r=\"3\" fill=\"#f97316\" class=\"anim-ember-fast\"/>\n    <circle cx=\"115\" cy=\"85\" r=\"3.5\" fill=\"#fef08a\" class=\"anim-ember-mid\"/>\n    <circle cx=\"155\" cy=\"125\" r=\"34\" fill=\"url(#meteorGlow)\"/>\n    <path d=\"M135 110 Q 155 96 172 112 Q 185 128 170 144 Q 150 156 136 140 Q 126 126 135 110 Z\" fill=\"#291515\" stroke=\"#f97316\" stroke-width=\"3\"/>\n    <path d=\"M142 118 Q 155 125 165 120 M146 135 Q 160 132 168 138\" stroke=\"#fef08a\" stroke-width=\"3\" stroke-linecap=\"round\" fill=\"none\" class=\"anim-core-glow\"/>\n    <circle cx=\"155\" cy=\"126\" r=\"6\" fill=\"#fef08a\" class=\"anim-core-glow\"/>\n  </g>\n  <ellipse cx=\"160\" cy=\"162\" rx=\"48\" ry=\"12\" fill=\"#f97316\" opacity=\"0.6\" class=\"anim-shockwave\"/>\n</svg>"
+        },
+        {
+          "id": "ult-iron-2",
+          "name": "Berserk Warcry",
+          "title": "Gempita Amarah Perang",
+          "type": "Global Army Buff",
+          "cooldown": "10 Giliran",
+          "tag": "Damage + Lifesteal",
+          "desc": "Seluruh bidak sekutu memperoleh +3 Attack Damage, kekebalan penuh dari efek Stun, serta 50% Lifesteal pemulihan darah selama 2 giliran berturut-turut.",
+          "passive": "Pasif: Ketika bidak sekutu mengeliminasi musuh, pulihkan 3 Mana seketika.",
+          "iconSvg": "<svg viewBox=\"0 0 240 180\" class=\"full-ult-art\" xmlns=\"http://www.w3.org/2000/svg\">\n  <defs>\n    <radialGradient id=\"warcryBlast\" cx=\"50%\" cy=\"50%\" r=\"50%\">\n      <stop offset=\"0%\" stop-color=\"#fef08a\"/><stop offset=\"40%\" stop-color=\"#ea580c\"/><stop offset=\"80%\" stop-color=\"#991b1b\"/><stop offset=\"100%\" stop-color=\"#000000\" stop-opacity=\"0\"/>\n    </radialGradient>\n  </defs>\n  <rect width=\"240\" height=\"180\" fill=\"#090a10\"/>\n  <circle cx=\"120\" cy=\"90\" r=\"75\" stroke=\"#f97316\" stroke-width=\"3\" fill=\"none\" class=\"anim-shockwave\"/>\n  <circle cx=\"120\" cy=\"90\" r=\"54\" stroke=\"#fef08a\" stroke-width=\"2\" stroke-dasharray=\"8 6\" fill=\"none\" class=\"anim-halo-spin\"/>\n  <circle cx=\"120\" cy=\"90\" r=\"48\" fill=\"url(#warcryBlast)\" opacity=\"0.5\" class=\"anim-core-glow\"/>\n  <g class=\"anim-greatsword\" transform-origin=\"120px 90px\">\n    <line x1=\"45\" y1=\"25\" x2=\"195\" y2=\"155\" stroke=\"#fef08a\" stroke-width=\"8\" stroke-linecap=\"round\"/>\n    <line x1=\"45\" y1=\"25\" x2=\"195\" y2=\"155\" stroke=\"#ea580c\" stroke-width=\"4\" stroke-linecap=\"round\"/>\n    <line x1=\"58\" y1=\"52\" x2=\"40\" y2=\"34\" stroke=\"#d97706\" stroke-width=\"7\" stroke-linecap=\"round\"/>\n    <line x1=\"195\" y1=\"25\" x2=\"45\" y2=\"155\" stroke=\"#fef08a\" stroke-width=\"8\" stroke-linecap=\"round\"/>\n    <line x1=\"195\" y1=\"25\" x2=\"45\" y2=\"155\" stroke=\"#ea580c\" stroke-width=\"4\" stroke-linecap=\"round\"/>\n    <line x1=\"182\" y1=\"52\" x2=\"200\" y2=\"34\" stroke=\"#d97706\" stroke-width=\"7\" stroke-linecap=\"round\"/>\n    <circle cx=\"120\" cy=\"90\" r=\"14\" fill=\"#ffffff\" class=\"anim-core-glow\"/>\n    <circle cx=\"120\" cy=\"90\" r=\"26\" stroke=\"#fef08a\" stroke-width=\"3\" fill=\"none\"/>\n  </g>\n</svg>"
+        },
+        {
+          "id": "ult-iron-3",
+          "name": "Guillotine Decree",
+          "title": "Titah Penggalan Mutlak",
+          "type": "Single Execution",
+          "cooldown": "10 Giliran",
+          "tag": "Instant Kill & Splash",
+          "desc": "Mengeksekusi mati seketika 1 unit musuh non-Raja dengan sisa HP di bawah 50%, serta memicu gelombang kejut 4 splash damage ke 4 petak sekitarnya.",
+          "passive": "Pasif: Serangan pion membongkar 1 Armor musuh pada setiap tebasan.",
+          "iconSvg": "<svg viewBox=\"0 0 240 180\" class=\"full-ult-art\" xmlns=\"http://www.w3.org/2000/svg\">\n  <defs>\n    <linearGradient id=\"bladeGrad\" x1=\"0%\" y1=\"0%\" x2=\"0%\" y2=\"100%\">\n      <stop offset=\"0%\" stop-color=\"#71717a\"/><stop offset=\"60%\" stop-color=\"#e4e4e7\"/><stop offset=\"100%\" stop-color=\"#ffffff\"/>\n    </linearGradient>\n  </defs>\n  <rect width=\"240\" height=\"180\" fill=\"#090a10\"/>\n  <rect x=\"55\" y=\"15\" width=\"16\" height=\"150\" fill=\"#18181b\" stroke=\"#3f3f46\" stroke-width=\"2.5\"/>\n  <rect x=\"169\" y=\"15\" width=\"16\" height=\"150\" fill=\"#18181b\" stroke=\"#3f3f46\" stroke-width=\"2.5\"/>\n  <rect x=\"45\" y=\"15\" width=\"150\" height=\"18\" fill=\"#27272a\" stroke=\"#52525b\" stroke-width=\"2\"/>\n  <circle cx=\"120\" cy=\"24\" r=\"5\" fill=\"#f59e0b\"/>\n  <path d=\"M30 110 Q 120 70 210 115\" stroke=\"#ef4444\" stroke-width=\"4.5\" stroke-linecap=\"round\" fill=\"none\" opacity=\"0.8\" class=\"anim-core-glow\"/>\n  <path d=\"M40 120 Q 120 85 200 125\" stroke=\"#fca5a5\" stroke-width=\"2\" stroke-linecap=\"round\" fill=\"none\"/>\n  <g class=\"anim-cape-wave\" transform-origin=\"120px 40px\">\n    <path d=\"M71 42 H 169 V 75 L 71 125 Z\" fill=\"url(#bladeGrad)\" stroke=\"#fef08a\" stroke-width=\"3\" stroke-linejoin=\"round\"/>\n    <line x1=\"75\" y1=\"122\" x2=\"165\" y2=\"76\" stroke=\"#fef08a\" stroke-width=\"4\" stroke-linecap=\"round\" class=\"anim-core-glow\"/>\n    <circle cx=\"120\" cy=\"58\" r=\"7\" fill=\"#dc2626\"/>\n  </g>\n</svg>"
+        }
+      ]
+    },
+    {
+      "id": "royal-aegis",
+      "name": "Raja Royal Aegis",
+      "title": "The Sapphire Bastion \u00b7 Faksi Safir Suci",
+      "desc": "Penguasa pertahanan mutlak yang memperkokoh formasi benteng dan pion dengan perisai pelindung kuno, pemulihan luka, dan zona sakral kebal serangan.",
+      "ultimate": {
+        "name": "Crownward Bastion",
+        "mana": "Ultimate",
+        "desc": "Memberikan +10 Shield untuk Raja dan +4 Shield untuk seluruh sekutu di medan perang."
+      },
+      "color": "#0284c7",
+      "themeClass": "king-aegis",
+      "ultimates": [
+        {
+          "id": "ult-aegis-1",
+          "name": "Sovereign Aegis Sanctuary",
+          "title": "Kubah Suci Safir",
+          "type": "Defensive Global Shield",
+          "cooldown": "10 Giliran",
+          "tag": "Shield & Kebal",
+          "desc": "Memberikan +8 Shield ke seluruh armada sekutu di arena, dan membuat Raja kebal dari segala jenis kerusakan fisik & sihir selama 1 giliran penuh.",
+          "passive": "Pasif: Seluruh pion sekutu memulai laga dengan +2 Shield permanen.",
+          "iconSvg": "<svg viewBox=\"0 0 240 180\" class=\"full-ult-art\" xmlns=\"http://www.w3.org/2000/svg\">\n  <defs>\n    <radialGradient id=\"sanctGlow\" cx=\"50%\" cy=\"50%\" r=\"50%\">\n      <stop offset=\"0%\" stop-color=\"#bae6fd\"/><stop offset=\"50%\" stop-color=\"#0284c7\"/><stop offset=\"100%\" stop-color=\"#082f49\" stop-opacity=\"0\"/>\n    </radialGradient>\n  </defs>\n  <rect width=\"240\" height=\"180\" fill=\"#060d17\"/>\n  <circle cx=\"120\" cy=\"95\" r=\"75\" fill=\"url(#sanctGlow)\" class=\"anim-aura-breathe\"/>\n  <path d=\"M35 155 Q 120 30 205 155 Z\" fill=\"#0284c7\" fill-opacity=\"0.25\" stroke=\"#38bdf8\" stroke-width=\"3\" class=\"anim-shield-pulse\"/>\n  <path d=\"M60 155 Q 120 60 180 155\" stroke=\"#bae6fd\" stroke-width=\"2\" stroke-dasharray=\"6 4\" fill=\"none\"/>\n  <g class=\"anim-character-breathe\">\n    <path d=\"M95 65 H 145 C145 65 148 115 120 138 C92 115 95 65 95 65 Z\" fill=\"#0c4a6e\" stroke=\"#bae6fd\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/>\n    <path d=\"M120 74 V 125 M105 92 H 135\" stroke=\"#ffffff\" stroke-width=\"3.5\" stroke-linecap=\"round\"/>\n    <circle cx=\"120\" cy=\"92\" r=\"5\" fill=\"#fef08a\" class=\"anim-core-glow\"/>\n  </g>\n</svg>"
+        },
+        {
+          "id": "ult-aegis-2",
+          "name": "Fortress Bulwark",
+          "title": "Benteng Abadi Bastion",
+          "type": "Sustain & Retaliation",
+          "cooldown": "10 Giliran",
+          "tag": "Heal + Armor + Reflect",
+          "desc": "Memulihkan 6 HP seluruh sekutu, memperkuat unit Benteng dengan +5 Armor permanen, dan memantulkan 50% damage fisik kembali ke penyerang.",
+          "passive": "Pasif: Benteng sekutu memblokir serangan musuh yang menembus garis belakang.",
+          "iconSvg": "<svg viewBox=\"0 0 240 180\" class=\"full-ult-art\" xmlns=\"http://www.w3.org/2000/svg\">\n  <rect width=\"240\" height=\"180\" fill=\"#060d17\"/>\n  <g class=\"anim-character-breathe\">\n    <path d=\"M40 160 V 85 L 60 70 V 82 L 85 70 V 82 L 110 70 V 82 L 135 70 V 82 L 155 70 V 82 L 180 70 V 82 L 200 70 V 160 Z\" fill=\"#1e293b\" stroke=\"#38bdf8\" stroke-width=\"3\"/>\n    <path d=\"M100 160 V 125 C 100 112 140 112 140 125 V 160\" fill=\"#0284c7\" stroke=\"#bae6fd\" stroke-width=\"3\"/>\n    <circle cx=\"120\" cy=\"98\" r=\"8\" fill=\"#e0f2fe\" class=\"anim-core-glow\"/>\n    <line x1=\"60\" y1=\"160\" x2=\"60\" y2=\"105\" stroke=\"#38bdf8\" stroke-width=\"2\"/>\n    <line x1=\"180\" y1=\"160\" x2=\"180\" y2=\"105\" stroke=\"#38bdf8\" stroke-width=\"2\"/>\n  </g>\n  <circle cx=\"120\" cy=\"50\" r=\"28\" stroke=\"#38bdf8\" stroke-width=\"2\" stroke-dasharray=\"6 4\" class=\"anim-halo-spin\"/>\n</svg>"
+        },
+        {
+          "id": "ult-aegis-3",
+          "name": "Retribution Judgment",
+          "title": "Hukuman Pembalasan Suci",
+          "type": "Purify & Counter Burst",
+          "cooldown": "10 Giliran",
+          "tag": "Cleanse + Burst",
+          "desc": "Menghapus seluruh efek racun dan debuff sekutu, lalu memancarkan badai suci yang menghantam seluruh musuh sebanding total Shield sekutu aktif.",
+          "passive": "Pasif: Setiap kali Shield sekutu pecah, musuh terdekat menerima 2 Magic Damage.",
+          "iconSvg": "<svg viewBox=\"0 0 240 180\" class=\"full-ult-art\" xmlns=\"http://www.w3.org/2000/svg\">\n  <rect width=\"240\" height=\"180\" fill=\"#060d17\"/>\n  <g class=\"anim-halo-spin\" transform-origin=\"120px 85px\">\n    <line x1=\"120\" y1=\"15\" x2=\"120\" y2=\"35\" stroke=\"#fef08a\" stroke-width=\"4\" stroke-linecap=\"round\"/>\n    <line x1=\"120\" y1=\"135\" x2=\"120\" y2=\"155\" stroke=\"#fef08a\" stroke-width=\"4\" stroke-linecap=\"round\"/>\n    <line x1=\"50\" y1=\"85\" x2=\"70\" y2=\"85\" stroke=\"#fef08a\" stroke-width=\"4\" stroke-linecap=\"round\"/>\n    <line x1=\"170\" y1=\"85\" x2=\"190\" y2=\"85\" stroke=\"#fef08a\" stroke-width=\"4\" stroke-linecap=\"round\"/>\n    <circle cx=\"120\" cy=\"85\" r=\"50\" stroke=\"#bae6fd\" stroke-width=\"2\" stroke-dasharray=\"8 6\"/>\n  </g>\n  <g class=\"anim-greatsword\" transform-origin=\"120px 30px\">\n    <path d=\"M120 25 V 135 M100 50 H 140 M114 135 L 120 148 L 126 135\" stroke=\"#38bdf8\" stroke-width=\"6\" stroke-linecap=\"round\"/>\n    <path d=\"M120 25 V 135\" stroke=\"#ffffff\" stroke-width=\"2.5\" stroke-linecap=\"round\"/>\n    <circle cx=\"120\" cy=\"50\" r=\"6\" fill=\"#fef08a\" class=\"anim-core-glow\"/>\n  </g>\n</svg>"
+        }
+      ]
+    },
+    {
+      "id": "nights-edge",
+      "name": "Raja Night's Edge",
+      "title": "The Shadow Sovereign \u00b7 Faksi Bayangan Malam",
+      "desc": "Ahli taktik infiltrasi senyap yang mengeksekusi musuh dari balik bayangan, memanipulasi posisi bidak musuh, dan meracuni barisan depan lawan.",
+      "ultimate": {
+        "name": "Deathmark Covenant",
+        "mana": "Ultimate",
+        "desc": "Menandai 1 target musuh; serangan berikutnya langsung mengeksekusi fatal jika HP musuh di bawah 50%."
+      },
+      "color": "#d97706",
+      "themeClass": "king-shadow",
+      "ultimates": [
+        {
+          "id": "ult-night-1",
+          "name": "Eclipse Shadow Realm",
+          "title": "Alam Gerhana Bayangan",
+          "type": "Global Debuff & Stealth",
+          "cooldown": "10 Giliran",
+          "tag": "Kebutaan & Stealth",
+          "desc": "Membutakan seluruh armada musuh (Jarak serang -2 petak, akurasi berkurang 50%) selama 2 giliran, serta memberikan efek Stealth pada Ratu & Kuda sekutu.",
+          "passive": "Pasif: Kuda sekutu tidak dapat ditarget mantra sihir musuh di giliran 1-3.",
+          "iconSvg": "<svg viewBox=\"0 0 240 180\" class=\"full-ult-art\" xmlns=\"http://www.w3.org/2000/svg\">\n  <rect width=\"240\" height=\"180\" fill=\"#050308\"/>\n  <circle cx=\"120\" cy=\"85\" r=\"70\" fill=\"#3b0764\" class=\"anim-aura-breathe\"/>\n  <circle cx=\"120\" cy=\"85\" r=\"55\" stroke=\"#c084fc\" stroke-width=\"3\" stroke-dasharray=\"10 8\" class=\"anim-halo-spin\"/>\n  <circle cx=\"120\" cy=\"85\" r=\"44\" fill=\"#050308\"/>\n  <path d=\"M120 41 C95 41 76 60 76 85 C76 110 95 129 120 129 C108 116 102 101 102 85 C102 69 108 54 120 41 Z\" fill=\"#a855f7\" class=\"anim-core-glow\"/>\n</svg>"
+        },
+        {
+          "id": "ult-night-2",
+          "name": "Thousand Phantom Knives",
+          "title": "Ribuan Belati Ilusi",
+          "type": "Multi-Target Pure Damage",
+          "cooldown": "10 Giliran",
+          "tag": "Pure Damage & Bleed",
+          "desc": "Melepaskan badai belati menembus 5 bidak musuh acak dengan 4 Dark Damage tembus perisai (Pure Damage) serta memberi status Bleed 2 damage per giliran.",
+          "passive": "Pasif: Serangan dari posisi belakang musuh selalu memberikan damage kritis x1.5.",
+          "iconSvg": "<svg viewBox=\"0 0 240 180\" class=\"full-ult-art\" xmlns=\"http://www.w3.org/2000/svg\">\n  <rect width=\"240\" height=\"180\" fill=\"#050308\"/>\n  <g class=\"anim-daggers-float\">\n    <path d=\"M45 45 L 85 125\" stroke=\"#e9d5ff\" stroke-width=\"5\" stroke-linecap=\"round\"/>\n    <path d=\"M80 30 L 105 130\" stroke=\"#c084fc\" stroke-width=\"5\" stroke-linecap=\"round\"/>\n    <path d=\"M120 20 L 120 135\" stroke=\"#e9d5ff\" stroke-width=\"6\" stroke-linecap=\"round\"/>\n    <path d=\"M160 30 L 135 130\" stroke=\"#c084fc\" stroke-width=\"5\" stroke-linecap=\"round\"/>\n    <path d=\"M195 45 L 155 125\" stroke=\"#e9d5ff\" stroke-width=\"5\" stroke-linecap=\"round\"/>\n    <circle cx=\"120\" cy=\"75\" r=\"16\" fill=\"#7e22ce\" opacity=\"0.6\" class=\"anim-core-glow\"/>\n  </g>\n</svg>"
+        },
+        {
+          "id": "ult-night-3",
+          "name": "Void Swap Dominance",
+          "title": "Tukar Raga Bayangan",
+          "type": "Tactical Disruption",
+          "cooldown": "10 Giliran",
+          "tag": "Teleport + Silence",
+          "desc": "Menukar posisi 1 bidak sekutu mana pun dengan bidak kunci musuh, kemudian mengunci bidak lawan tersebut dengan efek Immobilize & Silence selama 2 giliran.",
+          "passive": "Pasif: Bidak sekutu dapat melompati bidak lain satu kali setiap putaran.",
+          "iconSvg": "<svg viewBox=\"0 0 240 180\" class=\"full-ult-art\" xmlns=\"http://www.w3.org/2000/svg\">\n  <rect width=\"240\" height=\"180\" fill=\"#050308\"/>\n  <circle cx=\"75\" cy=\"90\" r=\"40\" stroke=\"#a855f7\" stroke-width=\"3\" stroke-dasharray=\"8 6\" class=\"anim-halo-spin\"/>\n  <circle cx=\"165\" cy=\"90\" r=\"40\" stroke=\"#c084fc\" stroke-width=\"3\" stroke-dasharray=\"8 6\" class=\"anim-ring-spin\"/>\n  <path d=\"M75 90 Q 120 50 165 90 Q 120 130 75 90\" stroke=\"#e9d5ff\" stroke-width=\"4\" fill=\"none\" class=\"anim-core-glow\"/>\n  <circle cx=\"75\" cy=\"90\" r=\"10\" fill=\"#f0abfc\" class=\"anim-core-glow\"/>\n  <circle cx=\"165\" cy=\"90\" r=\"10\" fill=\"#f0abfc\" class=\"anim-core-glow\"/>\n</svg>"
+        }
+      ]
+    },
+    {
+      "id": "elemental-weaver",
+      "name": "Raja Elemental Weaver",
+      "title": "The Arcane Sorcerer \u00b7 Faksi Rune Mistik",
+      "desc": "Penyihir agung pengendali elemen kosmik dan glitch realitas, mampu memanggil petir Starbolt, membekukan papan, serta memutarbalikkan ruang dan waktu.",
+      "ultimate": {
+        "name": "Astral Rewriting",
+        "mana": "Ultimate",
+        "desc": "Mereset seluruh rintangan hazard di arena dan melepaskan 10 Pure Magic Damage AoE ke seluruh papan."
+      },
+      "color": "#059669",
+      "themeClass": "king-arcane",
+      "ultimates": [
+        {
+          "id": "ult-weaver-1",
+          "name": "Tri-Elemental Catastrophe",
+          "title": "Bencana Tiga Badai",
+          "type": "Global Elemental Control",
+          "cooldown": "10 Giliran",
+          "tag": "Freeze + Shock + Burn",
+          "desc": "Membekukan (Freeze) 2 unit musuh terkuat selama 1 giliran, menyengat seluruh musuh dengan 3 Lightning Damage, dan membakar 2 Mana lawan.",
+          "passive": "Pasif: Setiap mantra elemen yang digunakan meningkatkan Magic Power sebesar +1.",
+          "iconSvg": "<svg viewBox=\"0 0 240 180\" class=\"full-ult-art\" xmlns=\"http://www.w3.org/2000/svg\">\n  <rect width=\"240\" height=\"180\" fill=\"#021c1a\"/>\n  <g class=\"anim-halo-spin\" transform-origin=\"120px 85px\">\n    <circle cx=\"120\" cy=\"40\" r=\"16\" fill=\"#38bdf8\"/>\n    <circle cx=\"80\" cy=\"115\" r=\"16\" fill=\"#f59e0b\"/>\n    <circle cx=\"160\" cy=\"115\" r=\"16\" fill=\"#a855f7\"/>\n  </g>\n  <circle cx=\"120\" cy=\"85\" r=\"26\" fill=\"#5eead4\" class=\"anim-core-glow\"/>\n  <path d=\"M120 60 V 110 M95 85 H 145\" stroke=\"#ffffff\" stroke-width=\"3.5\"/>\n</svg>"
+        },
+        {
+          "id": "ult-weaver-2",
+          "name": "Chrono Glyph Warp",
+          "title": "Manipulasi Poros Waktu",
+          "type": "Time Manipulation",
+          "cooldown": "10 Giliran",
+          "tag": "Extra Turn + Mana",
+          "desc": "Memutar balik poros waktu untuk memberikan giliran ekstra instan (Extra Turn) bagi armada sekutu dan memulihkan 6 Mana seketika.",
+          "passive": "Pasif: Kapasitas Mana maksimal pemain meningkat dari 10 menjadi 12.",
+          "iconSvg": "<svg viewBox=\"0 0 240 180\" class=\"full-ult-art\" xmlns=\"http://www.w3.org/2000/svg\">\n  <rect width=\"240\" height=\"180\" fill=\"#021c1a\"/>\n  <circle cx=\"120\" cy=\"90\" r=\"65\" stroke=\"#2dd4bf\" stroke-width=\"3\" stroke-dasharray=\"10 6\" class=\"anim-halo-spin\"/>\n  <g class=\"anim-character-breathe\">\n    <path d=\"M90 40 H 150 V 55 L 128 85 L 150 115 V 130 H 90 V 115 L 112 85 L 90 55 Z\" fill=\"#134e4a\" stroke=\"#5eead4\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/>\n    <circle cx=\"120\" cy=\"85\" r=\"5\" fill=\"#fef08a\" class=\"anim-core-glow\"/>\n  </g>\n</svg>"
+        },
+        {
+          "id": "ult-weaver-3",
+          "name": "Leyline Singularity",
+          "title": "Singularitas Gravitasi Rune",
+          "type": "Spatial Vortex & Burst",
+          "cooldown": "10 Giliran",
+          "tag": "Pull 4x4 + 5 Magic Dmg",
+          "desc": "Menciptakan lubang gravitasi rune di area 4x4, menyedot seluruh bidak musuh ke satu petak pusat, memberikan 5 Magic Damage, dan melumpuhkan pergerakan mereka.",
+          "passive": "Pasif: Petak tengah arena memancarkan aura pemulihan 2 HP per giliran bagi sekutu.",
+          "iconSvg": "<svg viewBox=\"0 0 240 180\" class=\"full-ult-art\" xmlns=\"http://www.w3.org/2000/svg\">\n  <rect width=\"240\" height=\"180\" fill=\"#021c1a\"/>\n  <circle cx=\"120\" cy=\"85\" r=\"72\" fill=\"#042f2e\" class=\"anim-aura-breathe\"/>\n  <g class=\"anim-ring-spin\" transform-origin=\"120px 85px\">\n    <circle cx=\"120\" cy=\"85\" r=\"58\" stroke=\"#2dd4bf\" stroke-width=\"3\" stroke-dasharray=\"12 8\"/>\n    <circle cx=\"120\" cy=\"85\" r=\"38\" stroke=\"#5eead4\" stroke-width=\"3.5\" stroke-dasharray=\"6 6\"/>\n  </g>\n  <circle cx=\"120\" cy=\"85\" r=\"18\" fill=\"#000000\" stroke=\"#2dd4bf\" stroke-width=\"4.5\" class=\"anim-core-glow\"/>\n</svg>"
+        }
+      ]
+    }
+  ],
+  "decks": {
+    "ironfury": [
+      {
+        "name": "Axe Bash",
+        "mana": 3,
+        "effect": "4 Physical Damage dan mendorong musuh 1 petak ke belakang.",
+        "type": "attack",
+        "catName": "Serangan",
+        "kingId": "ironfury"
+      },
+      {
+        "name": "Inferno Strike",
+        "mana": 4,
+        "effect": "3 Fire Damage per giliran selama 2 giliran pada petak target.",
+        "type": "attack",
+        "catName": "Serangan",
+        "kingId": "ironfury"
+      },
+      {
+        "name": "Blade Dance",
+        "mana": 4,
+        "effect": "2 Damage AoE ke seluruh musuh di 4 petak sekitar unit.",
+        "type": "attack",
+        "catName": "Serangan",
+        "kingId": "ironfury"
+      },
+      {
+        "name": "Crushing Blow",
+        "mana": 3,
+        "effect": "Menghancurkan 2 poin Shield/Armor musuh dan memberikan 3 Physical Damage.",
+        "type": "attack",
+        "catName": "Serangan",
+        "kingId": "ironfury"
+      },
+      {
+        "name": "Dual Cleave",
+        "mana": 3,
+        "effect": "3 Damage ke 2 petak bersebelahan di depan unit.",
+        "type": "attack",
+        "catName": "Serangan",
+        "kingId": "ironfury"
+      },
+      {
+        "name": "Heavy Slam",
+        "mana": 4,
+        "effect": "5 Physical Damage dan mengurangi movement musuh 1 petak.",
+        "type": "attack",
+        "catName": "Serangan",
+        "kingId": "ironfury"
+      },
+      {
+        "name": "Flame Cannon",
+        "mana": 5,
+        "effect": "5 Fire Damage pada area 2x1 petak.",
+        "type": "attack",
+        "catName": "Serangan",
+        "kingId": "ironfury"
+      },
+      {
+        "name": "Blood Blade",
+        "mana": 2,
+        "effect": "Korbankan 1 HP untuk memberikan 4 Physical Damage.",
+        "type": "attack",
+        "catName": "Serangan",
+        "kingId": "ironfury"
+      },
+      {
+        "name": "Shield Charge",
+        "mana": 3,
+        "effect": "2 Physical Damage + mendorong musuh 2 petak.",
+        "type": "attack",
+        "catName": "Serangan",
+        "kingId": "ironfury"
+      },
+      {
+        "name": "Overpower",
+        "mana": 4,
+        "effect": "5 Physical Damage mengabaikan 50% Armor.",
+        "type": "attack",
+        "catName": "Serangan",
+        "kingId": "ironfury"
+      },
+      {
+        "name": "Iron Skin",
+        "mana": 2,
+        "effect": "Mengurangi semua damage yang diterima unit sebesar 50% selama 1 giliran.",
+        "type": "defense",
+        "catName": "Pertahanan",
+        "kingId": "ironfury"
+      },
+      {
+        "name": "Stone Armor",
+        "mana": 2,
+        "effect": "+3 Armor permanen tapi mengurangi movement 1 petak.",
+        "type": "defense",
+        "catName": "Pertahanan",
+        "kingId": "ironfury"
+      },
+      {
+        "name": "Runic Barrier",
+        "mana": 3,
+        "effect": "Menyerap 4 Magic Damage berikutnya yang diterima.",
+        "type": "defense",
+        "catName": "Pertahanan",
+        "kingId": "ironfury"
+      },
+      {
+        "name": "Barkskin",
+        "mana": 1,
+        "effect": "+2 Armor sementara selama 2 giliran.",
+        "type": "defense",
+        "catName": "Pertahanan",
+        "kingId": "ironfury"
+      },
+      {
+        "name": "Resilient Wall",
+        "mana": 3,
+        "effect": "Unit mendapatkan kebal knockback dan stun selama 2 giliran.",
+        "type": "defense",
+        "catName": "Pertahanan",
+        "kingId": "ironfury"
+      },
+      {
+        "name": "Defensive Stance",
+        "mana": 1,
+        "effect": "+3 Shield tapi unit tidak dapat menyerang di giliran ini.",
+        "type": "defense",
+        "catName": "Pertahanan",
+        "kingId": "ironfury"
+      },
+      {
+        "name": "Chalice of Renewal",
+        "mana": 5,
+        "effect": "Menyembuhkan seluruh unit sekutu sebesar +3 HP.",
+        "type": "defense",
+        "catName": "Pertahanan",
+        "kingId": "ironfury"
+      },
+      {
+        "name": "Immortal Stand",
+        "mana": 7,
+        "effect": "Raja tidak dapat menerima damage selama 1 giliran penuh.",
+        "type": "defense",
+        "catName": "Pertahanan",
+        "kingId": "ironfury"
+      },
+      {
+        "name": "Rune Dash",
+        "mana": 1,
+        "effect": "+1 Petak Jarak Tempuh Ekstra pada giliran ini.",
+        "type": "tactical",
+        "catName": "Pergerakan",
+        "kingId": "ironfury"
+      },
+      {
+        "name": "Leapfrog",
+        "mana": 2,
+        "effect": "Unit Pion melompati 1 bidak di depannya untuk maju 2 petak.",
+        "type": "tactical",
+        "catName": "Pergerakan",
+        "kingId": "ironfury"
+      },
+      {
+        "name": "Swift Leap",
+        "mana": 2,
+        "effect": "Melompati 1 petak kosong atau obstacle secara langsung.",
+        "type": "tactical",
+        "catName": "Pergerakan",
+        "kingId": "ironfury"
+      },
+      {
+        "name": "Gale Thrust",
+        "mana": 2,
+        "effect": "Mendorong bidak sekutu atau musuh sejauh 2 petak lurus.",
+        "type": "tactical",
+        "catName": "Pergerakan",
+        "kingId": "ironfury"
+      },
+      {
+        "name": "Charge Order",
+        "mana": 3,
+        "effect": "Seluruh Pion maju 1 petak secara bersamaan.",
+        "type": "tactical",
+        "catName": "Pergerakan",
+        "kingId": "ironfury"
+      },
+      {
+        "name": "Reposition",
+        "mana": 1,
+        "effect": "Mengeser 1 unit sekutu 1 petak ke samping.",
+        "type": "tactical",
+        "catName": "Pergerakan",
+        "kingId": "ironfury"
+      },
+      {
+        "name": "Magnetic Pull",
+        "mana": 3,
+        "effect": "Menarik 2 musuh terdekat untuk saling berdempetan.",
+        "type": "tactical",
+        "catName": "Pergerakan",
+        "kingId": "ironfury"
+      },
+      {
+        "name": "Pawn Promotion Order",
+        "mana": 5,
+        "effect": "Memajukan Pion ke baris paling ujung musuh secara instan.",
+        "type": "tactical",
+        "catName": "Pergerakan",
+        "kingId": "ironfury"
+      },
+      {
+        "name": "Molten Rune",
+        "mana": 3,
+        "effect": "Mengubah 1 petak batu menjadi Lava (2 Damage/giliran, bertahan 3 giliran).",
+        "type": "arena",
+        "catName": "Elemen & Arena",
+        "kingId": "ironfury"
+      },
+      {
+        "name": "Blood Sacrifice",
+        "mana": 0,
+        "effect": "Korbankan 3 HP Raja \u2192 Dapatkan +2 Mana instan & tarik +2 kartu.",
+        "type": "arena",
+        "catName": "Elemen & Arena",
+        "kingId": "ironfury"
+      },
+      {
+        "name": "Acid Rain",
+        "mana": 4,
+        "effect": "Area 2x2: Mengurangi Armor musuh sebesar 2 poin selama 2 giliran.",
+        "type": "arena",
+        "catName": "Elemen & Arena",
+        "kingId": "ironfury"
+      },
+      {
+        "name": "Earthquake",
+        "mana": 6,
+        "effect": "Mengguncang papan: 2 Damage ke seluruh bidak dan menghancurkan wall.",
+        "type": "arena",
+        "catName": "Elemen & Arena",
+        "kingId": "ironfury"
+      },
+      {
+        "name": "Overload Mana",
+        "mana": 1,
+        "effect": "+3 Mana giliran ini, tapi -2 Mana di giliran berikutnya.",
+        "type": "arena",
+        "catName": "Elemen & Arena",
+        "kingId": "ironfury"
+      },
+      {
+        "name": "Corrupt Rune",
+        "mana": 3,
+        "effect": "Mengubah rune biru musuh menjadi rune merah milik sendiri.",
+        "type": "arena",
+        "catName": "Elemen & Arena",
+        "kingId": "ironfury"
+      },
+      {
+        "name": "Eruption",
+        "mana": 5,
+        "effect": "Petak lava meledak memberikan 5 Damage AoE di sekitarnya.",
+        "type": "arena",
+        "catName": "Elemen & Arena",
+        "kingId": "ironfury"
+      },
+      {
+        "name": "Supernova",
+        "mana": 9,
+        "effect": "10 Damage AoE ke seluruh papan tetapi menghancurkan 2 unit sendiri.",
+        "type": "arena",
+        "catName": "Elemen & Arena",
+        "kingId": "ironfury"
+      },
+      {
+        "name": "Chain Reaction",
+        "mana": 5,
+        "effect": "Meledakkan seluruh obstacle/wall di papan (3 Damage per wall).",
+        "type": "arena",
+        "catName": "Elemen & Arena",
+        "kingId": "ironfury"
+      }
+    ],
+    "royal-aegis": [
+      {
+        "name": "Executioner Decree",
+        "mana": 6,
+        "effect": "10 Damage fatal jika HP musuh di bawah 30%.",
+        "type": "attack",
+        "catName": "Serangan",
+        "kingId": "royal-aegis"
+      },
+      {
+        "name": "Shield Breaker",
+        "mana": 2,
+        "effect": "Menghancurkan seluruh Shield musuh tanpa memberikan HP damage.",
+        "type": "attack",
+        "catName": "Serangan",
+        "kingId": "royal-aegis"
+      },
+      {
+        "name": "Reap",
+        "mana": 5,
+        "effect": "4 Damage ke seluruh musuh di baris depan.",
+        "type": "attack",
+        "catName": "Serangan",
+        "kingId": "royal-aegis"
+      },
+      {
+        "name": "Crossbow Bolt",
+        "mana": 2,
+        "effect": "3 Ranged Damage pada jangkauan lurus 4 petak.",
+        "type": "attack",
+        "catName": "Serangan",
+        "kingId": "royal-aegis"
+      },
+      {
+        "name": "Disarming Strike",
+        "mana": 3,
+        "effect": "3 Damage dan mengunci skill musuh 1 giliran.",
+        "type": "attack",
+        "catName": "Serangan",
+        "kingId": "royal-aegis"
+      },
+      {
+        "name": "Dark Nova",
+        "mana": 7,
+        "effect": "6 Dark Damage AoE area 3x3 petak.",
+        "type": "attack",
+        "catName": "Serangan",
+        "kingId": "royal-aegis"
+      },
+      {
+        "name": "Shatter Blow",
+        "mana": 4,
+        "effect": "4 Damage dan menghancurkan obstacle batu musuh.",
+        "type": "attack",
+        "catName": "Serangan",
+        "kingId": "royal-aegis"
+      },
+      {
+        "name": "Final Retribution",
+        "mana": 8,
+        "effect": "12 Damage ke 1 target jika Raja dalam kondisi kritis.",
+        "type": "attack",
+        "catName": "Serangan",
+        "kingId": "royal-aegis"
+      },
+      {
+        "name": "Shield of Balin",
+        "mana": 3,
+        "effect": "+5 Poin Shield untuk unit Pion atau Benteng.",
+        "type": "defense",
+        "catName": "Pertahanan",
+        "kingId": "royal-aegis"
+      },
+      {
+        "name": "Arcane Ward",
+        "mana": 5,
+        "effect": "Membentangkan barrier di 3 petak yang memblokir serangan jarak jauh 1 giliran.",
+        "type": "defense",
+        "catName": "Pertahanan",
+        "kingId": "royal-aegis"
+      },
+      {
+        "name": "Divine Grace",
+        "mana": 4,
+        "effect": "+5 HP instan untuk Raja + 2 Armor tambahan.",
+        "type": "defense",
+        "catName": "Pertahanan",
+        "kingId": "royal-aegis"
+      },
+      {
+        "name": "Guardian Angel",
+        "mana": 5,
+        "effect": "Mencegah unit mati sekali dan menyisakan 1 HP.",
+        "type": "defense",
+        "catName": "Pertahanan",
+        "kingId": "royal-aegis"
+      },
+      {
+        "name": "Life Link",
+        "mana": 3,
+        "effect": "Menghubungkan 2 unit sekutu untuk membagi damage 50%.",
+        "type": "defense",
+        "catName": "Pertahanan",
+        "kingId": "royal-aegis"
+      },
+      {
+        "name": "Vanguard Shield",
+        "mana": 2,
+        "effect": "+4 Shield untuk unit baris paling depan.",
+        "type": "defense",
+        "catName": "Pertahanan",
+        "kingId": "royal-aegis"
+      },
+      {
+        "name": "Elixir of Life",
+        "mana": 4,
+        "effect": "Menyembuhkan +6 HP untuk 1 unit target.",
+        "type": "defense",
+        "catName": "Pertahanan",
+        "kingId": "royal-aegis"
+      },
+      {
+        "name": "Fortify Position",
+        "mana": 2,
+        "effect": "+2 Shield ke seluruh unit yang tidak bergerak.",
+        "type": "defense",
+        "catName": "Pertahanan",
+        "kingId": "royal-aegis"
+      },
+      {
+        "name": "Aegis Dome",
+        "mana": 5,
+        "effect": "Membuat kubah pelindung area 2x2 bebas dari damage AoE.",
+        "type": "defense",
+        "catName": "Pertahanan",
+        "kingId": "royal-aegis"
+      },
+      {
+        "name": "Protective Veil",
+        "mana": 3,
+        "effect": "Unit tidak dapat ditarget serangan fisik selama 1 giliran.",
+        "type": "defense",
+        "catName": "Pertahanan",
+        "kingId": "royal-aegis"
+      },
+      {
+        "name": "Bastion of Light",
+        "mana": 6,
+        "effect": "+8 Shield untuk Raja dan +3 Shield untuk unit sekitarnya.",
+        "type": "defense",
+        "catName": "Pertahanan",
+        "kingId": "royal-aegis"
+      },
+      {
+        "name": "Shadow Switch",
+        "mana": 2,
+        "effect": "Memukar posisi unit Pion/Benteng dengan Raja/Ratu secara instan.",
+        "type": "tactical",
+        "catName": "Pergerakan",
+        "kingId": "royal-aegis"
+      },
+      {
+        "name": "Gravity Pull",
+        "mana": 2,
+        "effect": "Menarik semua bidak di baris yang sama sejauh 1 petak mendekati unit.",
+        "type": "tactical",
+        "catName": "Pergerakan",
+        "kingId": "royal-aegis"
+      },
+      {
+        "name": "Hookshot",
+        "mana": 2,
+        "effect": "Menarik musuh sejauh 2 petak mendekati unit caster.",
+        "type": "tactical",
+        "catName": "Pergerakan",
+        "kingId": "royal-aegis"
+      },
+      {
+        "name": "Escape Hatch",
+        "mana": 3,
+        "effect": "Mengembalikan unit sekutu ke baris paling belakang.",
+        "type": "tactical",
+        "catName": "Pergerakan",
+        "kingId": "royal-aegis"
+      },
+      {
+        "name": "Distraction",
+        "mana": 2,
+        "effect": "Memutar arah pandang musuh 180 derajat.",
+        "type": "tactical",
+        "catName": "Pergerakan",
+        "kingId": "royal-aegis"
+      },
+      {
+        "name": "Flank Order",
+        "mana": 3,
+        "effect": "Unit Kuda dapat bergerak 2 kali dalam 1 giliran.",
+        "type": "tactical",
+        "catName": "Pergerakan",
+        "kingId": "royal-aegis"
+      },
+      {
+        "name": "Forced March",
+        "mana": 4,
+        "effect": "+1 Movement ke seluruh unit sekutu giliran ini.",
+        "type": "tactical",
+        "catName": "Pergerakan",
+        "kingId": "royal-aegis"
+      },
+      {
+        "name": "Grand Maneuver",
+        "mana": 7,
+        "effect": "Seluruh unit sekutu dapat bergerak kembali di giliran ini.",
+        "type": "tactical",
+        "catName": "Pergerakan",
+        "kingId": "royal-aegis"
+      },
+      {
+        "name": "Mind Glitch",
+        "mana": 5,
+        "effect": "Mengendalikan 1 Pion musuh untuk menyerang rekannya sendiri.",
+        "type": "arena",
+        "catName": "Elemen & Arena",
+        "kingId": "royal-aegis"
+      },
+      {
+        "name": "Stone Wall",
+        "mana": 2,
+        "effect": "Memunculkan Tembok Batu (HP: 6) di 1 petak kosong.",
+        "type": "arena",
+        "catName": "Elemen & Arena",
+        "kingId": "royal-aegis"
+      },
+      {
+        "name": "Poison Cloud",
+        "mana": 3,
+        "effect": "Menciptakan awan racun 2x2 (1 Damage per giliran selama 3 giliran).",
+        "type": "arena",
+        "catName": "Elemen & Arena",
+        "kingId": "royal-aegis"
+      },
+      {
+        "name": "Static Field",
+        "mana": 2,
+        "effect": "Memberikan 1 Damage ke seluruh musuh yang berada di dekat ubin rune.",
+        "type": "arena",
+        "catName": "Elemen & Arena",
+        "kingId": "royal-aegis"
+      },
+      {
+        "name": "Vortex Trap",
+        "mana": 3,
+        "effect": "Membuat pusaran di 1 petak yang menarik musuh jika mendekat.",
+        "type": "arena",
+        "catName": "Elemen & Arena",
+        "kingId": "royal-aegis"
+      },
+      {
+        "name": "Ice Wall",
+        "mana": 3,
+        "effect": "Membuat tembok es (HP: 4) yang membekukan musuh saat dihancurkan.",
+        "type": "arena",
+        "catName": "Elemen & Arena",
+        "kingId": "royal-aegis"
+      },
+      {
+        "name": "Fog of War",
+        "mana": 3,
+        "effect": "Menutup 6 petak dengan kabut; musuh tidak dapat membidik zona ini.",
+        "type": "arena",
+        "catName": "Elemen & Arena",
+        "kingId": "royal-aegis"
+      },
+      {
+        "name": "Chaos Surge",
+        "mana": 3,
+        "effect": "Efek acak: bisa menyembuhkan 5 HP atau memberikan 5 Damage.",
+        "type": "arena",
+        "catName": "Elemen & Arena",
+        "kingId": "royal-aegis"
+      }
+    ],
+    "nights-edge": [
+      {
+        "name": "Shadow Mend",
+        "mana": 1,
+        "effect": "Mengorbankan 2 HP sendiri untuk memberikan 5 Dark Damage instan ke musuh.",
+        "type": "attack",
+        "catName": "Serangan",
+        "kingId": "nights-edge"
+      },
+      {
+        "name": "Backstab",
+        "mana": 5,
+        "effect": "8 Physical Damage jika dipakai dari petak belakang musuh.",
+        "type": "attack",
+        "catName": "Serangan",
+        "kingId": "nights-edge"
+      },
+      {
+        "name": "Piercing Thrust",
+        "mana": 2,
+        "effect": "3 Physical Damage menembus 2 bidak sejajar.",
+        "type": "attack",
+        "catName": "Serangan",
+        "kingId": "nights-edge"
+      },
+      {
+        "name": "Viper Bite",
+        "mana": 2,
+        "effect": "2 Damage instan + 1 Poison Damage selama 3 giliran.",
+        "type": "attack",
+        "catName": "Serangan",
+        "kingId": "nights-edge"
+      },
+      {
+        "name": "Whirlwind",
+        "mana": 5,
+        "effect": "3 Damage ke seluruh 8 petak di sekeliling unit.",
+        "type": "attack",
+        "catName": "Serangan",
+        "kingId": "nights-edge"
+      },
+      {
+        "name": "Shadow Spike",
+        "mana": 3,
+        "effect": "4 Dark Damage dari bawah petak musuh.",
+        "type": "attack",
+        "catName": "Serangan",
+        "kingId": "nights-edge"
+      },
+      {
+        "name": "Lethal Precision",
+        "mana": 4,
+        "effect": "6 Physical Damage jika unit tidak bergerak giliran ini.",
+        "type": "attack",
+        "catName": "Serangan",
+        "kingId": "nights-edge"
+      },
+      {
+        "name": "Guillotine",
+        "mana": 6,
+        "effect": "8 Damage ke musuh yang terperangkap debuff.",
+        "type": "attack",
+        "catName": "Serangan",
+        "kingId": "nights-edge"
+      },
+      {
+        "name": "Ambush",
+        "mana": 3,
+        "effect": "5 Physical Damage jika dilancarkan dari rumput/zona gelap.",
+        "type": "attack",
+        "catName": "Serangan",
+        "kingId": "nights-edge"
+      },
+      {
+        "name": "Runestoned Restoration",
+        "mana": 1,
+        "effect": "+3 HP instan + regenerasi +1 HP/giliran selama 2 giliran.",
+        "type": "defense",
+        "catName": "Pertahanan",
+        "kingId": "nights-edge"
+      },
+      {
+        "name": "Mirror Shield",
+        "mana": 3,
+        "effect": "Memantulkan 50% damage serangan fisik kembali ke penyerang.",
+        "type": "defense",
+        "catName": "Pertahanan",
+        "kingId": "nights-edge"
+      },
+      {
+        "name": "Purify",
+        "mana": 1,
+        "effect": "Menghapus seluruh efek debuff dan racun dari 1 unit.",
+        "type": "defense",
+        "catName": "Pertahanan",
+        "kingId": "nights-edge"
+      },
+      {
+        "name": "Reflective Barrier",
+        "mana": 4,
+        "effect": "Memantulkan serangan sihir musuh kembali ke pengguna.",
+        "type": "defense",
+        "catName": "Pertahanan",
+        "kingId": "nights-edge"
+      },
+      {
+        "name": "Vitality Surge",
+        "mana": 2,
+        "effect": "Meningkatkan max HP unit sebesar +3 poin.",
+        "type": "defense",
+        "catName": "Pertahanan",
+        "kingId": "nights-edge"
+      },
+      {
+        "name": "Cleanse Field",
+        "mana": 3,
+        "effect": "Menghapus semua zona hazard (lava/racun) di papan.",
+        "type": "defense",
+        "catName": "Pertahanan",
+        "kingId": "nights-edge"
+      },
+      {
+        "name": "Iron Will",
+        "mana": 2,
+        "effect": "Unit kebal dari efek instan-kill selama 2 giliran.",
+        "type": "defense",
+        "catName": "Pertahanan",
+        "kingId": "nights-edge"
+      },
+      {
+        "name": "Natures Emissary",
+        "mana": 4,
+        "effect": "+4 HP dan +2 Shield pada unit monster/pet.",
+        "type": "defense",
+        "catName": "Pertahanan",
+        "kingId": "nights-edge"
+      },
+      {
+        "name": "Vanish into Smoke",
+        "mana": 3,
+        "effect": "Efek Invisibility selama 1 giliran dari target sihir/serangan.",
+        "type": "tactical",
+        "catName": "Pergerakan",
+        "kingId": "nights-edge"
+      },
+      {
+        "name": "Phantom Decoy",
+        "mana": 3,
+        "effect": "Memunculkan bayangan palsu (1 HP) untuk memancing serangan musuh.",
+        "type": "tactical",
+        "catName": "Pergerakan",
+        "kingId": "nights-edge"
+      },
+      {
+        "name": "Tactical Retreat",
+        "mana": 1,
+        "effect": "Langkah mundur diagonal 2 petak tanpa memicu attack.",
+        "type": "tactical",
+        "catName": "Pergerakan",
+        "kingId": "nights-edge"
+      },
+      {
+        "name": "Blink Step",
+        "mana": 3,
+        "effect": "Teleportasi instan ke petak kosong mana pun dalam radius 2 petak.",
+        "type": "tactical",
+        "catName": "Pergerakan",
+        "kingId": "nights-edge"
+      },
+      {
+        "name": "Dimension Door",
+        "mana": 5,
+        "effect": "Teleportasi Raja ke petak mana pun di wilayah sendiri.",
+        "type": "tactical",
+        "catName": "Pergerakan",
+        "kingId": "nights-edge"
+      },
+      {
+        "name": "Shadow Step",
+        "mana": 3,
+        "effect": "Pindah instan ke belakang musuh target.",
+        "type": "tactical",
+        "catName": "Pergerakan",
+        "kingId": "nights-edge"
+      },
+      {
+        "name": "Sprint",
+        "mana": 1,
+        "effect": "+2 Petak jarak tempuh untuk unit Kuda/Assassin.",
+        "type": "tactical",
+        "catName": "Pergerakan",
+        "kingId": "nights-edge"
+      },
+      {
+        "name": "Vault",
+        "mana": 2,
+        "effect": "Melompati unit musuh dan mendarat di belakangnya.",
+        "type": "tactical",
+        "catName": "Pergerakan",
+        "kingId": "nights-edge"
+      },
+      {
+        "name": "Sidestep",
+        "mana": 1,
+        "effect": "Menghindar 1 petak ke samping saat diserang.",
+        "type": "tactical",
+        "catName": "Pergerakan",
+        "kingId": "nights-edge"
+      },
+      {
+        "name": "Backflip",
+        "mana": 2,
+        "effect": "Mundur 2 petak setelah melakukan serangan fisik.",
+        "type": "tactical",
+        "catName": "Pergerakan",
+        "kingId": "nights-edge"
+      },
+      {
+        "name": "Overclock Step",
+        "mana": 2,
+        "effect": "+3 Movement tapi menerima 1 Damage di akhir giliran.",
+        "type": "tactical",
+        "catName": "Pergerakan",
+        "kingId": "nights-edge"
+      },
+      {
+        "name": "Frozen Tomb",
+        "mana": 4,
+        "effect": "Freeze 1 petak target selama 1 giliran (Bidak terperangkap).",
+        "type": "arena",
+        "catName": "Elemen & Arena",
+        "kingId": "nights-edge"
+      },
+      {
+        "name": "Doom Counter",
+        "mana": 4,
+        "effect": "Kutukan 3 giliran; musuh meledak memberikan 8 AoE Damage jika tak hancur.",
+        "type": "arena",
+        "catName": "Elemen & Arena",
+        "kingId": "nights-edge"
+      },
+      {
+        "name": "Mana Burn",
+        "mana": 4,
+        "effect": "Menghancurkan 3 Mana milik musuh pada giliran berikutnya.",
+        "type": "arena",
+        "catName": "Elemen & Arena",
+        "kingId": "nights-edge"
+      },
+      {
+        "name": "Gravity Well",
+        "mana": 4,
+        "effect": "Menyerap seluruh pergerakan musuh di radius 2 petak.",
+        "type": "arena",
+        "catName": "Elemen & Arena",
+        "kingId": "nights-edge"
+      },
+      {
+        "name": "Wild Glitch",
+        "mana": 2,
+        "effect": "Mengacak seluruh efek kartu di tangan menjadi kartu acak.",
+        "type": "arena",
+        "catName": "Elemen & Arena",
+        "kingId": "nights-edge"
+      },
+      {
+        "name": "Necrotic Curse",
+        "mana": 4,
+        "effect": "Unit musuh tidak dapat disembuhkan selama 3 giliran.",
+        "type": "arena",
+        "catName": "Elemen & Arena",
+        "kingId": "nights-edge"
+      },
+      {
+        "name": "Solar Flare",
+        "mana": 5,
+        "effect": "4 Damage + membuang 1 kartu acak dari tangan musuh.",
+        "type": "arena",
+        "catName": "Elemen & Arena",
+        "kingId": "nights-edge"
+      }
+    ],
+    "elemental-weaver": [
+      {
+        "name": "Starbolt",
+        "mana": 3,
+        "effect": "3 Magic Damage dan efek Stun selama 1 giliran pada jangkauan 3 petak.",
+        "type": "attack",
+        "catName": "Serangan",
+        "kingId": "elemental-weaver"
+      },
+      {
+        "name": "Snipe Shot",
+        "mana": 4,
+        "effect": "4 Ranged Damage lurus menembus barisan bidak.",
+        "type": "attack",
+        "catName": "Serangan",
+        "kingId": "elemental-weaver"
+      },
+      {
+        "name": "Void Slash",
+        "mana": 5,
+        "effect": "6 Pure Damage menembus efek Shield dan Armor.",
+        "type": "attack",
+        "catName": "Serangan",
+        "kingId": "elemental-weaver"
+      },
+      {
+        "name": "Soul Strike",
+        "mana": 3,
+        "effect": "3 Magic Damage dan menyerap 2 HP untuk caster.",
+        "type": "attack",
+        "catName": "Serangan",
+        "kingId": "elemental-weaver"
+      },
+      {
+        "name": "Thunder Strike",
+        "mana": 4,
+        "effect": "4 Magic Damage + 50% peluang Stun.",
+        "type": "attack",
+        "catName": "Serangan",
+        "kingId": "elemental-weaver"
+      },
+      {
+        "name": "Explosive Shot",
+        "mana": 5,
+        "effect": "4 Ranged Damage + 2 Splash Damage ke petak sekitar.",
+        "type": "attack",
+        "catName": "Serangan",
+        "kingId": "elemental-weaver"
+      },
+      {
+        "name": "Venomous Sweep",
+        "mana": 3,
+        "effect": "2 Damage + efek Poison area 1x3 petak.",
+        "type": "attack",
+        "catName": "Serangan",
+        "kingId": "elemental-weaver"
+      },
+      {
+        "name": "Arcane Beam",
+        "mana": 6,
+        "effect": "7 Magic Damage lurus sepanjang papan.",
+        "type": "attack",
+        "catName": "Serangan",
+        "kingId": "elemental-weaver"
+      },
+      {
+        "name": "Forest Bloom",
+        "mana": 3,
+        "effect": "Area 2x2: menyembuhkan +4 HP sekutu dan menghapus debuff.",
+        "type": "defense",
+        "catName": "Pertahanan",
+        "kingId": "elemental-weaver"
+      },
+      {
+        "name": "Sanctuary",
+        "mana": 4,
+        "effect": "Zona 5 petak pola salib; unit tidak dapat ditarget kartu musuh 1 giliran.",
+        "type": "defense",
+        "catName": "Pertahanan",
+        "kingId": "elemental-weaver"
+      },
+      {
+        "name": "Holy Aura",
+        "mana": 3,
+        "effect": "+2 HP per giliran untuk seluruh unit sekutu selama 2 giliran.",
+        "type": "defense",
+        "catName": "Pertahanan",
+        "kingId": "elemental-weaver"
+      },
+      {
+        "name": "Healing Totem",
+        "mana": 3,
+        "effect": "Memanggil totem di petak yang menyembuhkan +2 HP area 1 petak.",
+        "type": "defense",
+        "catName": "Pertahanan",
+        "kingId": "elemental-weaver"
+      },
+      {
+        "name": "Phoenix Blessing",
+        "mana": 6,
+        "effect": "Memberikan efek hidup kembali dengan 3 HP saat tereliminasi.",
+        "type": "defense",
+        "catName": "Pertahanan",
+        "kingId": "elemental-weaver"
+      },
+      {
+        "name": "Light of Hope",
+        "mana": 4,
+        "effect": "Menyembuhkan Raja sebesar +4 HP dan memberi +1 Mana.",
+        "type": "defense",
+        "catName": "Pertahanan",
+        "kingId": "elemental-weaver"
+      },
+      {
+        "name": "Absorb Magic",
+        "mana": 3,
+        "effect": "Mengubah damage sihir yang diterima menjadi mana (+2 Mana).",
+        "type": "defense",
+        "catName": "Pertahanan",
+        "kingId": "elemental-weaver"
+      },
+      {
+        "name": "Soul Barrier",
+        "mana": 4,
+        "effect": "+6 Shield berbasis jumlah unit sekutu yang hidup.",
+        "type": "defense",
+        "catName": "Pertahanan",
+        "kingId": "elemental-weaver"
+      },
+      {
+        "name": "Windwalk",
+        "mana": 2,
+        "effect": "Bidak dapat menembus bidak lain saat bergerak giliran ini.",
+        "type": "tactical",
+        "catName": "Pergerakan",
+        "kingId": "elemental-weaver"
+      },
+      {
+        "name": "Mass Teleport",
+        "mana": 6,
+        "effect": "Memindahkan 3 unit sekutu ke posisi baru secara acak.",
+        "type": "tactical",
+        "catName": "Pergerakan",
+        "kingId": "elemental-weaver"
+      },
+      {
+        "name": "Portal Gun",
+        "mana": 4,
+        "effect": "Membuat 2 portal terhubung di papan selama 2 giliran.",
+        "type": "tactical",
+        "catName": "Pergerakan",
+        "kingId": "elemental-weaver"
+      },
+      {
+        "name": "Phase Shift",
+        "mana": 4,
+        "effect": "Unit masuk ke dimensi lain (kebal & tidak bisa bergerak 1 giliran).",
+        "type": "tactical",
+        "catName": "Pergerakan",
+        "kingId": "elemental-weaver"
+      },
+      {
+        "name": "Tactical Swap",
+        "mana": 3,
+        "effect": "Memukar posisi 2 unit musuh secara acak.",
+        "type": "tactical",
+        "catName": "Pergerakan",
+        "kingId": "elemental-weaver"
+      },
+      {
+        "name": "Shadow Form",
+        "mana": 4,
+        "effect": "Bidak tidak terhalang medan dan kebal trap 2 giliran.",
+        "type": "tactical",
+        "catName": "Pergerakan",
+        "kingId": "elemental-weaver"
+      },
+      {
+        "name": "Spatial Recall",
+        "mana": 3,
+        "effect": "Mengembalikan unit ke posisi awal giliran sebelumnya.",
+        "type": "tactical",
+        "catName": "Pergerakan",
+        "kingId": "elemental-weaver"
+      },
+      {
+        "name": "Sky Fall",
+        "mana": 4,
+        "effect": "Melompat tinggi dan mendarat di petak manapun dalam radius 3 petak.",
+        "type": "tactical",
+        "catName": "Pergerakan",
+        "kingId": "elemental-weaver"
+      },
+      {
+        "name": "Glitch Portal",
+        "mana": 2,
+        "effect": "Memindahkan 1 bidak target ke petak kosong secara acak.",
+        "type": "arena",
+        "catName": "Elemen & Arena",
+        "kingId": "elemental-weaver"
+      },
+      {
+        "name": "Chain Lightning",
+        "mana": 4,
+        "effect": "3 Magic Damage pada target + 2 Magic Damage pada 2 musuh terdekat.",
+        "type": "arena",
+        "catName": "Elemen & Arena",
+        "kingId": "elemental-weaver"
+      },
+      {
+        "name": "Temporal Rift",
+        "mana": 7,
+        "effect": "Mengembalikan posisi seluruh bidak ke kondisi 1 giliran sebelumnya.",
+        "type": "arena",
+        "catName": "Elemen & Arena",
+        "kingId": "elemental-weaver"
+      },
+      {
+        "name": "Blizzard",
+        "mana": 5,
+        "effect": "Membuat 4 petak membeku dan memberi 2 Damage AoE.",
+        "type": "arena",
+        "catName": "Elemen & Arena",
+        "kingId": "elemental-weaver"
+      },
+      {
+        "name": "Time Stop",
+        "mana": 8,
+        "effect": "Hentikan giliran musuh (musuh kehilangan 1 giliran berikutnya).",
+        "type": "arena",
+        "catName": "Elemen & Arena",
+        "kingId": "elemental-weaver"
+      },
+      {
+        "name": "Lightning Rod",
+        "mana": 3,
+        "effect": "Menancapkan petir di petak; menyambar musuh terdekat setiap giliran.",
+        "type": "arena",
+        "catName": "Elemen & Arena",
+        "kingId": "elemental-weaver"
+      },
+      {
+        "name": "Energy Drain",
+        "mana": 3,
+        "effect": "Mencuri 2 Mana musuh dan menembakkannya ke caster.",
+        "type": "arena",
+        "catName": "Elemen & Arena",
+        "kingId": "elemental-weaver"
+      },
+      {
+        "name": "Spatial Distortion",
+        "mana": 4,
+        "effect": "Menukar wilayah rune biru dan rune merah di 4 petak.",
+        "type": "arena",
+        "catName": "Elemen & Arena",
+        "kingId": "elemental-weaver"
+      },
+      {
+        "name": "Rune Resonance",
+        "mana": 2,
+        "effect": "+2 Mana jika Raja berdiri di atas petak rune aktif.",
+        "type": "arena",
+        "catName": "Elemen & Arena",
+        "kingId": "elemental-weaver"
+      },
+      {
+        "name": "Absolute Zero",
+        "mana": 6,
+        "effect": "Membekukan seluruh Pion di papan selama 1 giliran.",
+        "type": "arena",
+        "catName": "Elemen & Arena",
+        "kingId": "elemental-weaver"
+      },
+      {
+        "name": "Reality Rewrite",
+        "mana": 10,
+        "effect": "Mereset HP seluruh Raja kembali seperti saat awal game.",
+        "type": "arena",
+        "catName": "Elemen & Arena",
+        "kingId": "elemental-weaver"
+      }
+    ]
+  }
+}

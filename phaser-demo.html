@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Crown of Glyphs — Phaser Demo</title>
+  </head>
+  <body>
+    <main id="game-shell">
+      <header>
+        <div>
+          <span class="eyebrow">Vite + Phaser 3 prototype</span>
+          <h1>Crown of Glyphs</h1>
+        </div>
+        <a href="index.html">Card Vault</a>
+      </header>
+      <section class="hud">
+        <div><span class="label">Turn</span><strong id="turn">1</strong></div>
+        <div><span class="label">Mana</span><strong id="mana">10 / 10</strong></div>
+        <div id="status">Select a blue piece to see its movement.</div>
+        <button id="reset" type="button">Reset board</button>
+      </section>
+      <div id="phaser-game" aria-label="Playable Crown of Glyphs board"></div>
+      <p class="help">Click a blue piece, then click a highlighted tile. The board uses the artwork as its visual base and Phaser handles the interaction layer.</p>
+    </main>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

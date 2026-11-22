@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dark Rune Chess Prototype</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: radial-gradient(circle at center, #141b29 0%, #07090e 100%);
+      color: #e2e8f0;
+      font-family: system-ui, sans-serif;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .hud {
+      position: absolute;
+      top: 20px;
+      text-align: center;
+      z-index: 10;
+    }
+    .hud h1 {
+      font-size: 1.2rem;
+      letter-spacing: 2px;
+      color: #38bdf8;
+      text-shadow: 0 0 10px rgba(56, 189, 248, 0.5);
+    }
+    .hud p { font-size: 0.85rem; color: #94a3b8; margin-top: 4px; }
+
+    /* Container 3D Perspective */
+    .scene {
+      perspective: 1100px;
+      margin-top: 40px;
+    }
+
+    .board {
+      display: grid;
+      grid-template-columns: repeat(8, 68px);
+      grid-template-rows: repeat(8, 68px);
+      gap: 4px;
+      padding: 12px;
+      background: #0b0e14;
+      border: 2px solid #1e293b;
+      border-radius: 8px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.9), 0 0 30px rgba(56, 189, 248, 0.15);
+      transform: rotateX(42deg);
+      transform-style: preserve-3d;
+    }
+
+    .tile {
+      width: 68px;
+      height: 68px;
+      border-radius: 4px;
+      position: relative;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      transform-style: preserve-3d;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Warna petak batu gelap & marmer */
+    .tile.dark {
+      background: linear-gradient(145deg, #0f131a, #161c26);
+      border: 1px solid #1e293b;
+    }
+    .tile.light {
+      background: linear-gradient(145deg, #1e2633, #273142);
+      border: 1px solid #334155;
+    }
+
+    .tile:hover {
+      border-color: #38bdf8;
+      box-shadow: inset 0 0 12px rgba(56, 189, 248, 0.4);
+    }
+
+    /* Indikator petak terpilih & langkah valid */
+    .tile.selected {
+      border-color: #38bdf8;
+      box-shadow: 0 0 15px rgba(56, 189, 248, 0.8), inset 0 0 15px rgba(56, 189, 248, 0.6);
+    }
+    .tile.valid-move::after {
+      content: "";
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: rgba(56, 189, 248, 0.7);
+      box-shadow: 0 0 12px #38bdf8;
+    }
+
+    /* Bidak 2.5D berdiri tegak melawan kemiringan papan */
+    .piece {
+      width: 82px;
+      height: 82px;
+      position: absolute;
+      bottom: 8px;
+      pointer-events: none;
+      transform: rotateX(-42deg) translateY(-10px);
+      transform-origin: bottom center;
+      transition: transform 0.25s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+    }
+
+    /* Placeholder visual (ganti tag <img> dengan aset WebP transparanmu) */
+    .piece-placeholder {
+      background: linear-gradient(180deg, #1e293b, #0f172a);
+      border: 1.5px solid #38bdf8;
+      color: #e0f2fe;
+      font-size: 0.65rem;
+      font-weight: bold;
+      text-align: center;
+      padding: 6px 4px;
+      border-radius: 6px;
+      box-shadow: 0 8px 15px rgba(0,0,0,0.8), 0 0 10px rgba(56, 189, 248, 0.4);
+      width: 64px;
+    }
+
+    /* Jika sudah pakai gambar WebP transparan, gunakan class ini */
+    .piece img {
+      width: 100%;
+      height: auto;
+      object-fit: contain;
+      filter: drop-shadow(0 8px 10px rgba(0,0,0,0.85));
+    }
+  </style>
+</head>
+<body>
+
+  <div class="hud">
+    <h1>RUNE CHESS ARENA</h1>
+    <p id="status">Klik bidak untuk memilih, lalu klik petak tujuan.</p>
+  </div>
+
+  <div class="scene">
+    <div class="board" id="board"></div>
+  </div>
+
+  <script>
+    const boardEl = document.getElementById('board');
+    const statusEl = document.getElementById('status');
+
+    // Data awal bidak (Ganti 'img' dengan path file .webp transparan kamu)
+    const initialPieces = {
+      '7-0': { name: 'Benteng', img: '' },
+      '7-1': { name: 'Kuda Infiltrator', img: '' },
+      '7-3': { name: 'Ratu Sorceress', img: '' },
+      '7-4': { name: 'Raja', img: '' },
+      '6-3': { name: 'Prajurit', img: '' },
+      '6-4': { name: 'Prajurit', img: '' },
+    };
+
+    let selectedPos = null;
+
+    function renderBoard() {
+      boardEl.innerHTML = '';
+      for (let row = 0; row < 8; row++) {
+        for (let col = 0; col < 8; col++) {
+          const pos = `${row}-${col}`;
+          const tile = document.createElement('div');
+          const isDark = (row + col) % 2 === 1;
+          tile.className = `tile ${isDark ? 'dark' : 'light'}`;
+          tile.dataset.pos = pos;
+
+          if (selectedPos === pos) {
+            tile.classList.add('selected');
+          }
+
+          // Contoh highlight langkah valid sederhana (1 petak di sekitar bidak terpilih)
+          if (selectedPos && !initialPieces[pos]) {
+            const [sRow, sCol] = selectedPos.split('-').map(Number);
+            if (Math.abs(sRow - row) <= 1 && Math.abs(sCol - col) <= 1) {
+              tile.classList.add('valid-move');
+            }
+          }
+
+          // Render bidak jika ada di koordinat ini
+          if (initialPieces[pos]) {
+            const pieceData = initialPieces[pos];
+            const pieceEl = document.createElement('div');
+            pieceEl.className = 'piece';
+
+            if (pieceData.img) {
+              pieceEl.innerHTML = `<img src="${pieceData.img}" alt="${pieceData.name}">`;
+            } else {
+              pieceEl.innerHTML = `<div class="piece-placeholder">${pieceData.name}</div>`;
+            }
+            tile.appendChild(pieceEl);
+          }
+
+          tile.addEventListener('click', () => handleTileClick(pos));
+          boardEl.appendChild(tile);
+        }
+      }
+    }
+
+    function handleTileClick(pos) {
+      // Pilih bidak
+      if (initialPieces[pos]) {
+        selectedPos = (selectedPos === pos) ? null : pos;
+        statusEl.textContent = selectedPos 
+          ? `Terpilih: ${initialPieces[pos].name} (${pos})` 
+          : 'Klik bidak untuk memilih.';
+        renderBoard();
+        return;
+      }
+
+      // Pindahkan bidak jika petak tujuan kosong & ada bidak terpilih
+      if (selectedPos && !initialPieces[pos]) {
+        initialPieces[pos] = initialPieces[selectedPos];
+        delete initialPieces[selectedPos];
+        statusEl.textContent = `${initialPieces[pos].name} bergerak ke ${pos}`;
+        selectedPos = null;
+        renderBoard();
+      }
+    }
+
+    renderBoard();
+  </script>
+</body>
+</html>

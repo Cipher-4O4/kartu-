@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Crown of Glyphs — Board Demo</title>
+  <style>
+    :root{--bg:#090b12;--panel:#151a26;--ink:#f2f0e9;--muted:#9ca4b4;--blue:#55a9ff;--red:#ff6e68;--gold:#e9bd68;--tile:clamp(28px,7vw,72px)}
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;color:var(--ink);font-family:Georgia,serif;background:radial-gradient(circle at 50% -20%,#26395c,#090b12 55%)}button{font:inherit;cursor:pointer}
+    .shell{width:min(1240px,calc(100% - 28px));margin:auto;padding:20px 0 42px}.topbar{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:18px}.eyebrow{color:var(--gold);font:10px monospace;letter-spacing:2px;text-transform:uppercase}.topbar h1{margin:5px 0 0;font-size:clamp(24px,4vw,40px)}.back{color:var(--gold);border:1px solid #e9bd6855;padding:9px 12px;border-radius:8px;text-decoration:none;font:11px monospace}
+    .layout{display:grid;grid-template-columns:minmax(0,1fr) 265px;gap:18px;align-items:start}.board-wrap{padding:clamp(10px,2vw,22px);border:1px solid #b88e4c66;border-radius:18px;background:linear-gradient(145deg,#27251f,#111521);box-shadow:0 20px 60px #0009}.board{display:grid;grid-template-columns:repeat(10,1fr);aspect-ratio:10/8;overflow:hidden;border:5px solid #272b37;border-radius:5px;background:#1a2030;box-shadow:inset 0 0 35px #000;touch-action:manipulation}.cell{position:relative;display:grid;place-items:center;min-width:0;border:1px solid #12172588;background:linear-gradient(145deg,#344056,#202a3b);transition:.15s}.cell:nth-child(10n+1),.cell:nth-child(10n+3),.cell:nth-child(10n+5),.cell:nth-child(10n+7),.cell:nth-child(10n+9){background:linear-gradient(145deg,#3b475c,#263247)}.cell.blue{background:linear-gradient(145deg,#1d4e79,#152c4b)}.cell.red{background:linear-gradient(145deg,#783b45,#482631)}.cell.neutral{background:linear-gradient(145deg,#55504a,#302e2c)}.cell.valid{box-shadow:inset 0 0 0 4px #f4cd6488;background-color:#6f5f36}.cell.valid:after{content:"";width:20%;aspect-ratio:1;border-radius:50%;background:#f4cd64bb;box-shadow:0 0 14px #f4cd64}.cell.selected{box-shadow:inset 0 0 0 4px var(--gold);z-index:2}.coord{position:absolute;left:4px;top:3px;color:#ffffff55;font:8px monospace}.piece{position:relative;z-index:1;width:84%;height:84%;border:0;background:transparent center/contain no-repeat;filter:drop-shadow(0 6px 4px #000b);transition:.15s transform}.piece:hover{transform:translateY(-3px) scale(1.05)}.piece.blue{filter:drop-shadow(0 0 5px #42a8ff) drop-shadow(0 6px 4px #000b)}.piece.red{filter:saturate(1.5) hue-rotate(300deg) drop-shadow(0 0 5px #ff5b56) drop-shadow(0 6px 4px #000b)}
+    .side{padding:18px;border:1px solid #ffffff18;border-radius:15px;background:#111722dd}.side h2{margin:0 0 10px;font-size:22px}.status{padding:11px;border:1px solid #ffffff16;border-radius:9px;background:#ffffff08;color:#dfe4ed;font:12px/1.5 monospace}.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}.stat{padding:10px;border-radius:8px;background:#ffffff08}.stat b{display:block;color:var(--gold);font:20px monospace}.stat span{color:var(--muted);font:10px monospace;text-transform:uppercase}.legend{display:grid;gap:8px;margin-top:18px;color:var(--muted);font:11px monospace}.legend span:before{content:"";display:inline-block;width:10px;height:10px;margin-right:8px;border-radius:3px;background:var(--blue)}.legend .neutral:before{background:#77706a}.legend .red:before{background:var(--red)}.action{width:100%;margin-top:16px;padding:11px;border:1px solid #e9bd6866;border-radius:8px;color:#16130d;background:var(--gold);font:bold 11px monospace}.hint{margin-top:14px;color:var(--muted);font:11px/1.6 monospace}
+    @media(max-width:850px){.layout{grid-template-columns:1fr}.side{display:grid;grid-template-columns:1fr 1fr;gap:12px}.side h2,.status,.hint{grid-column:1/-1}.stats{margin:0}.legend{margin:0}.action{margin:0}}
+    @media(max-width:520px){.shell{width:calc(100% - 16px);padding-top:12px}.topbar{align-items:flex-start}.topbar h1{font-size:24px}.back{font-size:9px;padding:8px}.board-wrap{padding:6px;border-radius:12px}.board{border-width:3px}.coord{font-size:6px;left:2px;top:1px}.side{display:block}.stats{margin:12px 0}.legend{margin-top:16px}.action{margin-top:16px}}
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar"><div><div class="eyebrow">Playable prototype · 10 × 8 board</div><h1>Crown of Glyphs</h1></div><a class="back" href="index.html">← CARD VAULT</a></header>
+    <div class="layout">
+      <section class="board-wrap"><div class="board" id="board" aria-label="10 by 8 tactical board"></div></section>
+      <aside class="side">
+        <h2>Movement Demo</h2>
+        <div class="status" id="status">Blue turn. Select a blue piece.</div>
+        <div class="stats"><div class="stat"><b id="turn">1</b><span>Turn</span></div><div class="stat"><b id="mana">10</b><span>Mana</span></div></div>
+        <div class="legend"><span>Blue territory</span><span class="neutral">Neutral zone</span><span class="red">Red territory</span></div>
+        <button class="action" id="reset">Reset board</button>
+        <div class="hint">Click a piece, then click a highlighted tile. This demo uses role-based movement: King, Queen, Rook, Knight, and Pawn.</div>
+      </aside>
+    </div>
+  </main>
+  <script>
+    const root='Desain Game/bidak/';
+    const art={king:root+'1794366478634.jpg',queen:root+'1794366491800.jpg',rook:root+'1794366496518.jpg',knight:root+'1794366500191.jpg',pawn:root+'1794366504305.jpg'};
+    const board=document.querySelector('#board'), status=document.querySelector('#status'), turnLabel=document.querySelector('#turn'), manaLabel=document.querySelector('#mana');
+    let turn=1, mana=10, selected=null;
+    const initial=[
+      {id:'bk',type:'king',team:'blue',x:1,y:7},{id:'bq',type:'queen',team:'blue',x:2,y:7},{id:'br',type:'rook',team:'blue',x:0,y:7},{id:'bn',type:'knight',team:'blue',x:3,y:7},{id:'bp1',type:'pawn',team:'blue',x:1,y:6},{id:'bp2',type:'pawn',team:'blue',x:2,y:6},
+      {id:'rk',type:'king',team:'red',x:8,y:0},{id:'rq',type:'queen',team:'red',x:7,y:0},{id:'rr',type:'rook',team:'red',x:9,y:0},{id:'rn',type:'knight',team:'red',x:6,y:0},{id:'rp1',type:'pawn',team:'red',x:7,y:1},{id:'rp2',type:'pawn',team:'red',x:8,y:1}
+    ];
+    let pieces=structuredClone(initial);
+    const inside=(x,y)=>x>=0&&x<10&&y>=0&&y<8;
+    const at=(x,y)=>pieces.find(p=>p.x===x&&p.y===y);
+    function pathMoves(p){const out=[];const dirs=[[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]];for(const [dx,dy] of dirs){for(let n=1;n<10;n++){const x=p.x+dx*n,y=p.y+dy*n;if(!inside(x,y))break;const q=at(x,y);if(q){if(q.team!==p.team)out.push([x,y]);break}out.push([x,y]);}}return out}
+    function moves(p){let out=[];if(p.type==='king')out=[...[-1,0,1].flatMap(dx=>[-1,0,1].map(dy=>[p.x+dx,p.y+dy]))].filter(([x,y])=>inside(x,y));if(p.type==='queen'||p.type==='rook')out=pathMoves(p).filter(([x,y])=>p.type==='queen'||x===p.x||y===p.y);if(p.type==='knight')out=[[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]].map(([dx,dy])=>[p.x+dx,p.y+dy]).filter(([x,y])=>inside(x,y));if(p.type==='pawn'){const dy=p.team==='blue'?-1:1;out=[[p.x,p.y+dy]];if(!at(p.x,p.y+dy)&&!at(p.x,p.y+dy*2)&&((p.team==='blue'&&p.y===6)||(p.team==='red'&&p.y===1)))out.push([p.x,p.y+dy*2]);const captures=[p.x-1,p.x+1].map(x=>[x,p.y+dy]).filter(([x,y])=>inside(x,y)&&at(x,y)&&at(x,y).team!==p.team);out=[...out,...captures];}return out.filter(([x,y])=>inside(x,y)&&(!at(x,y)||at(x,y).team!==p.team));}
+    function draw(){board.innerHTML='';for(let y=0;y<8;y++)for(let x=0;x<10;x++){const cell=document.createElement('button');cell.className='cell '+(x<4?'blue':x>5?'red':'neutral');cell.dataset.x=x;cell.dataset.y=y;cell.innerHTML=`<span class="coord">${String.fromCharCode(65+x)}${8-y}</span>`;if(selected&&moves(selected).some(([mx,my])=>mx===x&&my===y))cell.classList.add('valid');if(selected?.x===x&&selected?.y===y)cell.classList.add('selected');const p=at(x,y);if(p){const piece=document.createElement('span');piece.className=`piece ${p.team}`;piece.style.backgroundImage=`url("${art[p.type]}")`;piece.title=`${p.team} ${p.type}`;cell.append(piece)}cell.onclick=()=>clickCell(x,y);board.append(cell)}}
+    function clickCell(x,y){const target=at(x,y);if(!selected){if(target?.team==='blue'){selected=target;status.textContent=`${target.type.toUpperCase()} selected. Choose a highlighted tile.`}else status.textContent='Select one of your blue pieces.';draw();return}if(target?.team==='blue'){selected=target;status.textContent=`${target.type.toUpperCase()} selected. Choose a highlighted tile.`;draw();return}if(!moves(selected).some(([mx,my])=>mx===x&&my===y)){status.textContent='That tile is not reachable by this piece.';return}const captured=at(x,y);if(captured?.type==='king'){status.textContent='King captured. Demo victory! Press Reset to play again.';selected=null;draw();return}pieces=pieces.filter(p=>p!==captured);selected.x=x;selected.y=y;selected=null;mana=Math.max(0,mana-1);status.textContent=captured?'Enemy piece captured.':'Move completed.';draw();document.querySelector('#mana').textContent=mana;}
+    document.querySelector('#reset').onclick=()=>{pieces=structuredClone(initial);turn=1;mana=10;selected=null;turnLabel.textContent=turn;manaLabel.textContent=mana;status.textContent='Blue turn. Select a blue piece.';draw()};draw();
+  </script>
+</body>
+</html>
