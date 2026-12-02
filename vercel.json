@@ -1,5 +1,6 @@
 {
   "rewrites": [
+    { "source": "/", "destination": "/rules.html" },
     { "source": "/rules", "destination": "/rules.html" }
   ]
 }
