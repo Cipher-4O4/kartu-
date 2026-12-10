@@ -732,7 +732,7 @@
         <div class="spec-cell"><span class="spec-val">2</span><span class="spec-lbl">Pemain</span></div>
         <div class="spec-cell"><span class="spec-val">±30m</span><span class="spec-lbl">Durasi</span></div>
         <div class="spec-cell"><span class="spec-val">20 HP</span><span class="spec-lbl">Darah Raja</span></div>
-        <div class="spec-cell"><span class="spec-val">10</span><span class="spec-lbl">Mana / Turn</span></div>
+        <div class="spec-cell"><span class="spec-val">4 / 10</span><span class="spec-lbl">Mana Awal / Maksimum</span></div>
       </div>
     </div>
   </header>
@@ -801,7 +801,7 @@
       </div>
 
       <div class="inspector-box" id="zoneInspector">
-        <strong>Info Zona:</strong> Taruh <strong>19 Kartu Aksi</strong> tertutup di <strong>Slot Kiri</strong>, dan taruh <strong>Kartu Raja (Jurus Pamungkas)</strong> terbuka di <strong>Slot Kanan</strong>.
+        <strong>Info Zona:</strong> Taruh <strong>19 Kartu Aksi</strong> tertutup di <strong>Slot Kiri</strong>, dan taruh <strong>1 Kartu Raja</strong> terbuka di <strong>Slot Kanan</strong>. Kartu Raja tidak dikocok ke dek.
       </div>
     </div>
 
@@ -810,12 +810,12 @@
       <ul>
         <li><strong>Baris 1 &amp; 9 (Perwira):</strong> Benteng – Kuda – <strong>RAJA</strong> – Ratu – Kuda – Benteng.</li>
         <li><strong>Baris 2 &amp; 8 (Pion):</strong> 6 Pion berjajar penuh di depan Perwira.</li>
-        <li><strong>Dashboard &amp; Mana:</strong> Letakkan Token Kepala Raja di angka <strong>20 HP</strong>, dan siapkan penanda <strong>10 Mana</strong> di samping papan.</li>
+        <li><strong>Dashboard &amp; Mana:</strong> Letakkan Token Kepala Raja di angka <strong>20 HP</strong>. Mulai dengan <strong>4 Mana</strong>; tambahkan 2 Mana pada awal giliran berikutnya sampai maksimum <strong>10 Mana</strong>. Mana tersisa tetap disimpan.</li>
       </ul>
     </div>
 
     <div class="comp-grid">
-      <div class="comp-item"><strong>1. Isi Kotak Resmi</strong>1 Papan 6×9, 2×19 Kartu Aksi, 2 Kartu Raja, 2 Dashboard HP, 2 Kartu Mana, 2 Token Kepala Raja.</div>
+      <div class="comp-item"><strong>1. Isi Kotak Resmi</strong>1 Papan 6×9; tiap faksi memiliki 19 Kartu Aksi untuk dek dan 1 Kartu Raja terpisah (20 kartu fisik terkait Raja), serta 1 Dashboard HP dan 1 Token Kepala Raja per pemain.</div>
       <div class="comp-item"><strong>2. Bidak Gajah Tidak Dipakai</strong>Arena 6×9 hanya memakai 6 Perwira + 6 Pion per sisi. Bidak Gajah (Bishop) disimpan saja di kotak!</div>
     </div>
 
@@ -835,7 +835,7 @@
       <div class="phase-card">
         <div class="phase-num">Langkah 1</div>
         <h4>Isi Mana &amp; Tarik</h4>
-        <p>Stok <strong>Mana penuh kembali menjadi 10</strong>. Awal game pegang 4 kartu; setiap awal giliran berikutnya tarik <strong>1 kartu</strong>.</p>
+        <p>Mulai dengan <strong>4 Mana</strong>. Pada awal giliran Anda berikutnya, tambahkan <strong>2 Mana</strong> sampai maksimum <strong>10</strong>; sisa Mana tidak direset. Awal game pegang 4 kartu; setelah itu tarik <strong>1 kartu</strong> pada awal setiap giliran Anda.</p>
       </div>
       <div class="phase-card">
         <div class="phase-num">Langkah 2</div>
@@ -849,8 +849,13 @@
       </div>
     </div>
 
+    <div class="parchment-panel" style="margin-top: 12px;">
+      <h3>Cara Menghitung Mana</h3>
+      <p>Permainan dimulai dengan 4 Mana. Mana yang tidak dipakai tetap menjadi saldo Anda. Pada awal giliran berikutnya, tambahkan 2 Mana hingga batas 10. Contoh: jika Anda mengakhiri giliran dengan 3 Mana, giliran berikutnya dimulai dengan 5 Mana. Jika saldo sudah 9, giliran berikutnya menjadi 10, bukan 11. Bonus Mana yang tertulis hanya berlaku pada giliran itu akan hilang di akhir giliran.</p>
+    </div>
+
     <div class="comeback-banner">
-      <strong>Aturan Comeback (Anti-Jomplang):</strong> Jika darah Rajamu tersisa <strong>10 HP atau kurang</strong>, kamu berhak menarik <strong>2 kartu</strong> (bukan 1) di setiap awal giliran!
+      <strong>Aturan Comeback (Playtest):</strong> Jika HP Rajamu <strong>10 atau kurang</strong>, tarik <strong>2 kartu</strong> (bukan 1) pada awal giliranmu. Batas tangan 6 kartu tetap berlaku.
     </div>
 
     <div class="parchment-panel" style="margin-top: 12px;">
@@ -858,6 +863,8 @@
       <ul>
         <li><strong>Siapa Jalan Duluan:</strong> Tentukan dengan Suit / Tos Koin. Pada <strong>Ronde 1</strong>, kedua Raja kebal dari serangan langsung (susun formasi dulu).</li>
         <li><strong>Batas Kartu di Tangan:</strong> Maksimal memegang <strong>6 kartu</strong>. Jika berlebih di akhir giliran, buang sisanya.</li>
+        <li><strong>Errata Tusukan Bayangan:</strong> Untuk playtest ini, biaya kartu menjadi <strong>4 Mana</strong> (bukan 2 seperti cetakan). Efeknya hanya boleh mengalahkan bidak non-Raja yang bersebelahan secara diagonal atau lurus dengan bidak penyerang; Raja tidak bisa menjadi target kartu ini.</li>
+        <li><strong>Errata Hujan Panah Emas:</strong> Biaya tetap <strong>5 Mana</strong>. Pilih satu baris dan keluarkan maksimal <strong>2 Pion musuh</strong> dari baris itu. Abaikan Pion lain di baris tersebut.</li>
         <li><strong>Kartu Counter / Jebakan:</strong> Kartu bertipe balasan (yang merespons serangan lawan) boleh dibanting langsung saat <strong>giliran lawan</strong> jika Mana cukup!</li>
         <li><strong>Aturan Catur 6×9:</strong> Pion boleh maju 2 petak di langkah pertamanya dan bisa <strong>Promosi</strong> di baris paling ujung. <strong>Rokade &amp; En Passant TIDAK berlaku.</strong></li>
         <li><strong>Kondisi Seri (Stalemate):</strong> Jika seorang pemain tidak terkena Skak tapi seluruh bidaknya terkunci tidak bisa melangkah, pemenangnya adalah <strong>pemain dengan sisa HP Raja lebih tinggi</strong>!</li>
@@ -981,7 +988,7 @@
     </details>
     <details>
       <summary>Apakah sisa Mana bisa disimpan ke giliran berikutnya?</summary>
-      <p>Tidak. Di setiap awal giliranmu, stok Mana selalu disetel ulang menjadi tepat 10 Mana.</p>
+      <p>Bisa, sampai batas maksimum 10 Mana. Tambahkan 2 Mana pada awal giliranmu; bonus yang hanya berlaku untuk giliran itu tidak ikut disimpan.</p>
     </details>
   </section>
 
