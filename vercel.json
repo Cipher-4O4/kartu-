@@ -3,6 +3,6 @@
     { "source": "/", "destination": "/rules.html" },
     { "source": "/rules", "destination": "/rules.html" },
     { "source": "/cetak", "destination": "/cetak.html" },
-    { "source": "/kartu", "destination": "/kartu.html" }
+    { "source": "/kartu", "destination": "/kartu_catur_siap_print.html" }
   ]
 }
