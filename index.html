@@ -613,7 +613,7 @@
       </div>
     </section>
 
-    <!-- PAGE 4: ATURAN MANA BARU (10 AWAL, +2 PER GILIRAN) -->
+    <!-- PAGE 4: ATURAN MANA BARU & CARA BACA KARTU + DASHBOARD -->
     <section id="mana">
       <div class="panel">
         <div class="panel-bar bar-blue">Aturan Mana: Awal 10 Mana, +2 Tiap Giliran (Bisa Ditabung)</div>
@@ -624,6 +624,9 @@
               <li><strong>Sisa Mana Bisa Ditabung:</strong> Sisa Mana yang tidak terpakai tidak hangus! Kamu bisa menyimpannya untuk giliran berikutnya.</li>
               <li><strong>Tambah +2 Mana per Giliran:</strong> Di setiap awal giliran berikutnya, stok Manamu bertambah <strong>+2 Mana</strong> (kapasitas maksimal tetap <strong>10 Mana</strong>).</li>
             </ul>
+            <div class="callout callout-gold" style="margin-top:10px; margin-bottom:0;">
+              <strong>Dashboard HP &amp; Pelacak Mana Fisik:</strong> Taruh Token Kepala Raja di angka <strong>20</strong> pada Dashboard HP (geser mundur tiap kena Skak/Damage hingga simbol <strong>Tengkorak = 0 HP</strong>). Geser token Mana di Kartu Pelacak (0–10) sesuai biaya kartu yang dipakai, atau gunakan <a href="wasit.html" style="color:var(--navy);font-weight:800;">Mode Wasit Digital</a>.
+            </div>
           </div>
           <div>
             <table class="clean-tbl">
@@ -635,6 +638,26 @@
                 <tr><td>Pakai kartu berat biaya 5</td><td>7 - 5 = <strong>2 Mana</strong></td></tr>
               </tbody>
             </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-bar bar-navy">Cara Membaca Kartu Aksi (Contoh: Bantingan Kapak)</div>
+        <div class="panel-inner grid-2">
+          <div>
+            <ul>
+              <li><strong>1. Nama Kartu:</strong> Judul aksi/mantra yang dirapal di Fase Kartu.</li>
+              <li><strong>2. Biaya Mana (Pojok Kanan Atas):</strong> Angka di lingkaran biru yang harus dibayar dari stok Manamu (biaya 1–5 Mana).</li>
+              <li><strong>3. Ilustrasi:</strong> Gambar/ikon penanda tema efek kartu.</li>
+            </ul>
+          </div>
+          <div>
+            <ul>
+              <li><strong>4. Kategori &amp; Badge Efek:</strong> Menandai tipe kartu (<em>Serangan, Pertahanan, Gerakan, Taktik, Area</em>) dan kata kunci utamanya (mis. <em>TENDANG, SHIELD, STUN</em>).</li>
+              <li><strong>5. Teks Efek:</strong> Aturan lengkap yang langsung dijalankan saat kartu dibanting ke meja.</li>
+              <li><strong>6. Kode Koleksi (Bawah):</strong> Kode kartu (mis. <code>UNI-01</code>) untuk identifikasi deck.</li>
+            </ul>
           </div>
         </div>
       </div>
@@ -683,20 +706,44 @@
       </div>
 
       <div class="panel">
-        <div class="panel-bar bar-amber">Kamus Singkat &amp; Tanya Jawab (FAQ)</div>
+        <div class="panel-bar bar-amber">Kamus Istilah Kartu Lengkap (Glosarium)</div>
         <div class="panel-inner grid-2">
           <div>
             <ul>
-              <li><strong>Stun / Tidurkan:</strong> Rebahkan bidak di petaknya; tidak boleh melangkah 1 giliran, lalu berdirikan kembali.</li>
-              <li><strong>Shield (Perisai):</strong> Menyerap damage lebih dulu sebelum 20 HP asli Raja berkurang.</li>
-              <li><strong>Counter:</strong> Kartu jebakan yang boleh dibanting langsung saat giliran lawan.</li>
+              <li><strong>Shield (Perisai):</strong> Lapisan pelindung HP Raja yang selalu hancur lebih dulu sebelum 20 HP asli berkurang.</li>
+              <li><strong>Stun / Freeze (Tidurkan):</strong> Rebahkan bidak di petaknya; bidak dilarang bergerak pada 1 giliran berikutnya, lalu berdirikan kembali.</li>
+              <li><strong>Knockback (Dorongan):</strong> Dorong target mundur lurus sejauh petak di kartu. Jika terbentur bidak lain, dorongan berhenti.</li>
+              <li><strong>Swap (Tukar Posisi):</strong> Menukar posisi dua bidak seketika tanpa memedulikan rintangan jalur.</li>
+              <li><strong>Counter:</strong> Kartu jebakan/reaksi yang boleh dibanting langsung saat giliran lawan untuk membatalkan atau membalik efek.</li>
             </ul>
           </div>
           <div>
             <ul>
-              <li><strong>Dek 20 kartu habis?</strong> Kocok ulang tumpukan buangan jadi dek baru.</li>
-              <li><strong>Raja boleh memakan bidak?</strong> Boleh! Raja jalan 1 petak ke segala arah.</li>
-              <li><strong>Ingin hitung otomatis di meja?</strong> Gunakan <a href="wasit.html" style="color:var(--blue);font-weight:700;">Mode Wasit Digital</a>!</li>
+              <li><strong>AoE (Area of Effect):</strong> Serangan area/ledakan yang mengenai semua bidak di area tertentu (mis. 2×2 atau sebaris), bukan satu target saja.</li>
+              <li><strong>Invisibility:</strong> Bidak kebal target selama 1 giliran (tidak bisa diserang catur maupun ditarget kartu lawan).</li>
+              <li><strong>Dark / Pure Damage:</strong> Serangan penembus perisai yang langsung mengikis HP Raja tanpa ditahan Shield.</li>
+              <li><strong>Physical Damage:</strong> Serangan biasa atau Skak catur yang tertahan Shield terlebih dahulu sebelum mengurangi HP.</li>
+              <li><strong>Petak Gelap (Dark Tile):</strong> Petak berwarna hitam/gelap pada papan catur 6×9.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-bar bar-navy">Tanya Jawab di Meja (FAQ Resmi)</div>
+        <div class="panel-inner grid-2">
+          <div>
+            <ul>
+              <li><strong>T: Dek 20 kartu habis, apakah langsung kalah?</strong><br>J: Tidak. Kocok ulang tumpukan kartu buangan menjadi dek tertutup baru. Kartu tidak pernah habis.</li>
+              <li><strong>T: Sisa Mana bisa ditabung ke giliran berikutnya?</strong><br>J: Ya! Sisa Mana tetap tersimpan, lalu tiap awal giliran bertambah <strong>+2 Mana</strong> (maksimal 10 Mana).</li>
+              <li><strong>T: Apakah wajib memainkan kartu setiap giliran?</strong><br>J: Tidak. Fase Kartu bersifat opsional, tetapi menggerakkan 1 bidak di Fase Catur adalah wajib.</li>
+            </ul>
+          </div>
+          <div>
+            <ul>
+              <li><strong>T: Raja saya kena Skak, harus bagaimana?</strong><br>J: Sama seperti catur: geser Raja menghindar, tutup jalur serang, makan bidak penyerang, ATAU hancurkan penyerang memakai kartu sihir.</li>
+              <li><strong>T: Raja boleh memakan bidak lawan secara fisik?</strong><br>J: Boleh! Raja melangkah 1 petak ke segala arah dan bisa memakan bidak lawan selama tidak membuat dirinya masuk ke petak Skak.</li>
+              <li><strong>T: Ingin hitung HP, Mana, &amp; timer Ulti otomatis?</strong><br>J: Gunakan <a href="wasit.html" style="color:var(--blue);font-weight:700;">Mode Wasit Digital</a> di HP/laptop!</li>
             </ul>
           </div>
         </div>
