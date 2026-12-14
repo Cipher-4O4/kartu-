@@ -28,13 +28,14 @@
       --line: #dcd5c5;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; overflow-x: hidden; }
     body {
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
       background: var(--cream);
       color: var(--ink);
       line-height: 1.5;
       font-size: 14px;
+      overflow-x: hidden;
     }
     .top-hero {
       background: var(--navy);
@@ -316,7 +317,9 @@
     }
     @media (max-width: 580px) {
       .top-hero { padding: 20px 14px 18px; }
-      .btn-wasit { width: 100%; max-width: 340px; padding: 10px 14px; }
+      .top-hero p { font-size: 13px; }
+      .h-badge { padding: 6px 12px; min-width: 76px; }
+      .btn-wasit { width: 100%; max-width: 340px; padding: 10px 14px; font-size: 12.5px; }
       .subnav {
         justify-content: flex-start;
         flex-wrap: nowrap;
@@ -333,9 +336,17 @@
       .grid-4 { grid-template-columns: 1fr; }
       .slot-box { flex-direction: column; align-items: flex-start; gap: 8px; }
       .panel-inner { padding: 12px; font-size: 13px; }
+      .sasaran-row { align-items: flex-start; }
+      .mini-attack { max-width: 230px; margin: 10px auto; justify-items: center; }
+      .sim-tabs { justify-content: center; }
+      .skak-pills { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+      .skak-pill { text-align: center; }
+      .flow-box:last-child { grid-column: 1 / -1; }
       .clean-tbl th { white-space: nowrap; font-size: 10.5px; padding: 6px 8px; }
-      .clean-tbl td { font-size: 12px; padding: 6px 8px; }
-      .piece-tokens { justify-content: center; gap: 14px; }
+      .clean-tbl td { font-size: 12px; padding: 6px 8px; width: auto !important; }
+      .gloss-tbl tr { display: block; padding: 8px 10px; border-bottom: 1px solid #e5e7eb; }
+      .gloss-tbl td { display: block; border: none; padding: 2px 0; }
+      .piece-tokens { justify-content: center; gap: 12px; }
     }
   </style>
 </head>
@@ -824,7 +835,7 @@
     <div class="panel">
       <div class="panel-bar bar-navy">Kamus Istilah Kartu</div>
       <div class="panel-inner" style="padding:0; overflow-x:auto;">
-        <table class="clean-tbl">
+        <table class="clean-tbl gloss-tbl">
           <tbody>
             <tr><td style="width:190px;"><strong>AoE (Area of Effect)</strong></td><td>Serangan area/ledakan: mengenai semua bidak di area tertentu (mis. 2×2 atau 3×3), bukan satu target.</td></tr>
             <tr><td><strong>Invisibility</strong></td><td>Kebal target 1 giliran. Bidak dilarang diserang, dipukul catur, atau ditarget sihir lawan.</td></tr>
