@@ -2,533 +2,531 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Crown of Glyphs — Mode Wasit Digital</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wasit Digital — Crown of Glyphs</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #090a0e;
-      --stone: #13161f;
-      --stone-2: #1b1f2c;
-      --border: #2b3142;
-      --gold: #eab308;
-      --gold-dim: rgba(234, 179, 8, 0.35);
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --red: #ef4444;
-      --red-bg: rgba(239, 68, 68, 0.12);
-      --blue: #3b82f6;
-      --blue-bg: rgba(59, 130, 246, 0.12);
-      --green: #10b981;
+      --navy: #14213d;
+      --navy-dark: #0e172c;
+      --cream: #f6f2e9;
+      --white: #ffffff;
+      --gold: #d4a12a;
+      --gold-soft: #fef7e6;
+      --red: #b91c1c;
+      --red-soft: #fef2f2;
+      --blue: #1d4ed8;
+      --blue-soft: #eff6ff;
+      --green: #15803d;
+      --green-soft: #f0fdf4;
+      --purple: #6d28d9;
+      --ink: #1e293b;
+      --muted: #64748b;
+      --line: #dcd5c5;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      background: #06070a;
-      color: var(--text);
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      line-height: 1.4;
-      padding-bottom: 40px;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--cream);
+      color: var(--ink);
+      line-height: 1.45;
+      font-size: 14px;
+      padding-bottom: 84px;
     }
-    .app {
-      max-width: 820px;
-      margin: 0 auto;
-      min-height: 100vh;
-      background: var(--bg);
-      border-left: 1px solid #1d212e;
-      border-right: 1px solid #1d212e;
-    }
-
-    /* Top Bar */
     .topbar {
+      background: var(--navy);
+      color: var(--white);
+      border-bottom: 3px solid var(--gold);
+      padding: 10px 16px;
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      padding: 12px 16px;
-      background: #10121a;
-      border-bottom: 1.5px solid var(--gold-dim);
-      position: sticky;
-      top: 0;
-      z-index: 40;
-    }
-    .brand {
-      font-family: 'Cinzel', serif;
-      font-size: 15px;
-      font-weight: 900;
-      color: var(--gold);
-      letter-spacing: 0.6px;
-    }
-    .top-actions { display: flex; gap: 8px; }
-    .btn-sm {
-      text-decoration: none;
-      background: var(--stone-2);
-      border: 1px solid var(--border);
-      color: #e2e8f0;
-      font-size: 11.5px;
-      font-weight: 700;
-      padding: 6px 10px;
-      border-radius: 6px;
-      cursor: pointer;
-    }
-    .btn-sm:hover { border-color: var(--gold); color: #fff; }
-
-    /* Turn Banner */
-    .turn-banner {
-      margin: 12px 14px 10px;
-      padding: 12px 14px;
-      border-radius: 10px;
-      background: var(--stone);
-      border: 1.5px solid var(--gold-dim);
-      display: flex;
       justify-content: space-between;
-      align-items: center;
       gap: 10px;
       flex-wrap: wrap;
+      position: sticky;
+      top: 0;
+      z-index: 30;
     }
-    .turn-who {
-      font-family: 'Cinzel', serif;
-      font-size: 17px;
-      font-weight: 900;
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-title { font-weight: 900; font-size: 15px; color: var(--gold); letter-spacing: 0.4px; }
+    .brand-sub { font-size: 11px; color: #cbd5e1; font-weight: 600; }
+    .top-actions { display: flex; align-items: center; gap: 8px; }
+    .turn-pill {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid var(--gold);
+      color: var(--white);
+      padding: 5px 11px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 800;
     }
-    .turn-who.blue { color: #60a5fa; }
-    .turn-who.red { color: #f87171; }
-    .turn-sub { font-size: 12px; color: var(--muted); }
+    .btn-top {
+      background: transparent;
+      border: 1px solid #64748b;
+      color: #e2e8f0;
+      padding: 5px 11px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .btn-top:hover { border-color: var(--gold); color: var(--gold); }
 
-    .alert-strip {
-      margin: 0 14px 10px;
-      padding: 9px 12px;
+    .wrap { max-width: 980px; margin: 0 auto; padding: 14px 12px; }
+
+    .alert-bar {
+      display: none;
+      padding: 9px 13px;
       border-radius: 8px;
       font-size: 12.5px;
       font-weight: 700;
-      display: none;
+      margin-bottom: 10px;
+      border-left: 4px solid;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
     }
-    .alert-strip.show { display: block; }
-    .alert-comeback {
-      background: rgba(234, 179, 8, 0.14);
-      border: 1px solid var(--gold);
-      color: #fef08a;
-    }
-    .alert-rule {
-      background: rgba(168, 85, 247, 0.15);
-      border: 1px solid #a855f7;
-      color: #e9d5ff;
-    }
+    .alert-bar.show { display: flex; }
+    .alert-info { background: var(--gold-soft); border-color: var(--gold); color: #78350f; }
+    .alert-warn { background: var(--red-soft); border-color: var(--red); color: #7f1d1d; }
 
-    /* Arena Grid: 2 Players */
     .players-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      padding: 0 14px;
-    }
-    @media (max-width: 640px) {
-      .players-grid { grid-template-columns: 1fr; }
+      gap: 14px;
     }
 
     .p-card {
-      background: var(--stone);
-      border: 1.5px solid var(--border);
+      background: var(--white);
+      border: 2px solid var(--line);
       border-radius: 12px;
-      padding: 14px;
-      transition: 0.2s;
+      overflow: hidden;
+      transition: border-color 0.2s;
     }
-    .p-card.active-blue { border-color: var(--blue); box-shadow: 0 0 18px rgba(59, 130, 246, 0.2); }
-    .p-card.active-red { border-color: var(--red); box-shadow: 0 0 18px rgba(239, 68, 68, 0.2); }
+    .p-card.active-turn {
+      border-color: var(--gold);
+      box-shadow: 0 4px 14px rgba(20,33,61,0.1);
+    }
 
     .p-head {
+      padding: 10px 14px;
+      color: var(--white);
       display: flex;
-      justify-content: space-between;
       align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .head-blue { background: var(--blue); }
+    .head-red { background: var(--red); }
+    .p-name { font-weight: 900; font-size: 14px; text-transform: uppercase; letter-spacing: 0.4px; }
+    .active-tag {
+      display: none;
+      background: var(--gold);
+      color: var(--navy-dark);
+      font-size: 10.5px;
+      font-weight: 900;
+      padding: 2px 8px;
+      border-radius: 99px;
+      text-transform: uppercase;
+    }
+    .p-card.active-turn .active-tag { display: inline-block; }
+
+    .p-body { padding: 13px 14px; }
+
+    .raja-select {
+      width: 100%;
+      padding: 7px 10px;
+      border: 1.5px solid var(--line);
+      border-radius: 7px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--navy);
+      background: #faf8f4;
+      margin-bottom: 12px;
+    }
+
+    .stat-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 5px;
+    }
+    .stat-lbl { font-size: 11.5px; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: 0.4px; }
+    .stat-num { font-size: 22px; font-weight: 900; color: var(--navy); }
+    .shield-badge {
+      display: inline-block;
+      background: var(--blue-soft);
+      border: 1.5px solid #93c5fd;
+      color: var(--blue);
+      font-size: 12px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+
+    .bar-bg {
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 99px;
+      overflow: hidden;
       margin-bottom: 10px;
     }
-    .p-label {
-      font-family: 'Cinzel', serif;
-      font-size: 15px;
-      font-weight: 900;
-    }
-    .p-label.blue { color: #60a5fa; }
-    .p-label.red { color: #f87171; }
-    .king-select {
-      background: var(--stone-2);
-      border: 1px solid var(--border);
-      color: #fff;
-      font-size: 12px;
-      font-weight: 700;
-      padding: 5px 8px;
-      border-radius: 6px;
-    }
+    .bar-hp { height: 100%; background: var(--red); transition: width 0.25s; }
+    .bar-mana { height: 100%; background: var(--blue); transition: width 0.25s; }
 
-    /* Stat Bars */
-    .stat-row {
-      background: var(--stone-2);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 10px;
-      margin-bottom: 8px;
-    }
-    .stat-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 6px;
-    }
-    .stat-name { font-size: 12px; font-weight: 800; color: var(--muted); text-transform: uppercase; }
-    .stat-val { font-family: 'Cinzel', serif; font-size: 20px; font-weight: 900; color: #fff; }
-    .bar-track {
-      height: 8px;
-      background: #0b0d13;
-      border-radius: 999px;
-      overflow: hidden;
-      margin-bottom: 8px;
-    }
-    .bar-fill { height: 100%; transition: width 0.2s; }
-    .bar-hp { background: linear-gradient(90deg, #dc2626, #ef4444); }
-    .bar-mana { background: linear-gradient(90deg, #2563eb, #60a5fa); }
-
-    .btn-row {
-      display: flex;
-      gap: 5px;
-      flex-wrap: wrap;
-    }
-    .act-btn {
-      flex: 1;
-      min-width: 42px;
-      background: #10131c;
-      border: 1px solid #353c50;
-      color: #e2e8f0;
-      font-size: 11.5px;
+    .btn-group-lbl {
+      font-size: 10.5px;
       font-weight: 800;
-      padding: 7px 4px;
-      border-radius: 6px;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-bottom: 5px;
+    }
+    .btn-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .btn-act {
+      border: 1.5px solid var(--line);
+      background: #faf8f4;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 8px 4px;
+      border-radius: 7px;
       cursor: pointer;
       text-align: center;
     }
-    .act-btn:hover { border-color: var(--gold); color: #fff; }
-    .act-btn.dmg { background: rgba(153, 27, 27, 0.25); border-color: rgba(239, 68, 68, 0.45); color: #fecaca; }
-    .act-btn.mana { background: rgba(30, 58, 138, 0.3); border-color: rgba(59, 130, 246, 0.45); color: #bfdbfe; }
-    .act-btn.shield { background: rgba(234, 179, 8, 0.14); border-color: var(--gold-dim); color: #fef08a; }
+    .btn-act:active { transform: scale(0.97); }
+    .btn-dmg { background: var(--red-soft); border-color: #fca5a5; color: var(--red); }
+    .btn-pure { background: #faf5ff; border-color: #d8b4fe; color: var(--purple); }
+    .btn-shield { background: var(--blue-soft); border-color: #93c5fd; color: var(--blue); }
+    .btn-heal { background: var(--green-soft); border-color: #86efac; color: var(--green); }
+    .btn-mana { background: var(--blue-soft); border-color: #93c5fd; color: var(--navy); }
 
-    /* Ulti Box */
+    .mana-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 5px;
+      margin-bottom: 12px;
+    }
+
     .ulti-box {
-      margin-top: 8px;
-      padding: 10px;
+      background: var(--gold-soft);
+      border: 1.5px solid var(--gold);
       border-radius: 8px;
-      background: #0d1017;
-      border: 1px solid var(--gold-dim);
+      padding: 9px 11px;
       display: flex;
-      justify-content: space-between;
       align-items: center;
+      justify-content: space-between;
       gap: 8px;
     }
-    .ulti-info strong { display: block; font-size: 12.5px; color: var(--gold); }
-    .ulti-info span { font-size: 11px; color: var(--muted); }
+    .ulti-info strong { display: block; font-size: 12.5px; color: var(--navy); }
+    .ulti-info span { font-size: 11px; color: var(--muted); font-weight: 600; }
     .btn-ulti {
-      background: linear-gradient(135deg, #eab308, #b45309);
-      color: #111;
-      font-family: 'Cinzel', serif;
-      font-weight: 900;
-      font-size: 11.5px;
+      background: var(--navy);
+      color: var(--gold);
       border: none;
+      border-radius: 7px;
       padding: 8px 12px;
-      border-radius: 6px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 800;
       cursor: pointer;
-      white-space: nowrap;
+      flex-shrink: 0;
     }
     .btn-ulti:disabled {
-      background: #272b38;
-      color: #64748b;
+      background: #cbd5e1;
+      color: #475569;
       cursor: not-allowed;
     }
 
-    /* Main Controls */
-    .main-controls {
-      margin: 14px;
-      display: grid;
-      grid-template-columns: 2fr 1fr;
-      gap: 10px;
-    }
-    .btn-next-turn {
-      background: linear-gradient(135deg, #eab308, #ca8a04);
-      color: #111;
-      font-family: 'Cinzel', serif;
-      font-size: 15px;
-      font-weight: 900;
-      border: none;
-      padding: 14px;
+    .log-box {
+      background: var(--white);
+      border: 1px solid var(--line);
       border-radius: 10px;
+      padding: 10px 14px;
+      margin-top: 14px;
+      font-size: 12.5px;
+    }
+    .log-box strong { display: block; font-size: 11px; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+    .log-list { list-style: none; color: var(--ink); }
+    .log-list li { padding: 2px 0; border-bottom: 1px dashed #e2e8f0; }
+    .log-list li:last-child { border-bottom: none; }
+
+    .dock {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--navy);
+      border-top: 3px solid var(--gold);
+      padding: 10px 14px;
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      z-index: 35;
+    }
+    .btn-next {
+      flex: 1;
+      max-width: 340px;
+      background: var(--gold);
+      color: var(--navy-dark);
+      border: none;
+      border-radius: 8px;
+      padding: 11px 16px;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 900;
       cursor: pointer;
-      box-shadow: 0 4px 18px rgba(234, 179, 8, 0.25);
     }
     .btn-skakmat {
-      background: #7f1d1d;
-      color: #fff;
-      font-family: 'Cinzel', serif;
+      background: var(--red);
+      color: var(--white);
+      border: none;
+      border-radius: 8px;
+      padding: 11px 16px;
+      font-family: inherit;
       font-size: 13px;
-      font-weight: 900;
-      border: 1px solid #ef4444;
-      padding: 14px 10px;
-      border-radius: 10px;
+      font-weight: 800;
       cursor: pointer;
     }
 
-    /* Referee Log */
-    .log-box {
-      margin: 0 14px;
-      background: var(--stone);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px;
-    }
-    .log-box h3 {
-      font-family: 'Cinzel', serif;
-      font-size: 13px;
-      color: var(--gold);
-      margin-bottom: 8px;
-    }
-    .log-list {
-      max-height: 140px;
-      overflow-y: auto;
-      font-size: 12px;
-      color: #cbd5e1;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
-    /* Modals (Timer 5s / Ulti Alert / Win Screen) */
-    .modal-backdrop {
+    .modal-bg {
+      display: none;
       position: fixed;
       inset: 0;
-      background: rgba(5, 6, 10, 0.88);
-      backdrop-filter: blur(6px);
-      z-index: 100;
-      display: none;
+      background: rgba(14,23,44,0.75);
+      z-index: 50;
       align-items: center;
       justify-content: center;
-      padding: 20px;
+      padding: 16px;
     }
-    .modal-backdrop.open { display: flex; }
+    .modal-bg.open { display: flex; }
     .modal-card {
-      width: 100%;
+      background: var(--white);
+      border: 3px solid var(--gold);
+      border-radius: 12px;
       max-width: 380px;
-      background: var(--stone);
-      border: 2px solid var(--gold);
-      border-radius: 14px;
-      padding: 24px 20px;
+      width: 100%;
+      padding: 20px;
       text-align: center;
-      box-shadow: 0 12px 40px rgba(0,0,0,0.85);
     }
-    .modal-card h2 {
-      font-family: 'Cinzel', serif;
-      font-size: 20px;
-      color: var(--gold);
-      margin-bottom: 8px;
-    }
-    .modal-card p { font-size: 13.5px; color: #e2e8f0; margin-bottom: 16px; }
-    .big-timer {
-      font-family: 'Cinzel', serif;
-      font-size: 54px;
-      font-weight: 900;
-      color: #fde047;
-      margin: 10px 0 16px;
-    }
+    .modal-card h2 { font-size: 19px; color: var(--navy); margin-bottom: 6px; }
+    .modal-card p { font-size: 13.5px; color: var(--muted); margin-bottom: 14px; }
+    .big-timer { font-size: 54px; font-weight: 900; color: var(--red); line-height: 1.1; margin: 8px 0 14px; }
     .btn-modal {
-      background: var(--gold);
-      color: #111;
-      font-weight: 800;
-      font-size: 13.5px;
+      background: var(--navy);
+      color: var(--gold);
       border: none;
-      padding: 10px 20px;
       border-radius: 8px;
+      padding: 10px 18px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 800;
       cursor: pointer;
+    }
+
+    @media (max-width: 760px) {
+      .players-grid { grid-template-columns: 1fr; }
+      .btn-grid { grid-template-columns: repeat(4, 1fr); }
     }
   </style>
 </head>
 <body>
-  <div class="app">
-    <div class="topbar">
-      <div class="brand">WASIT DIGITAL • CROWN OF GLYPHS</div>
-      <div class="top-actions">
-        <a class="btn-sm" href="rules.html">Rules</a>
-        <button class="btn-sm" onclick="resetGame()">Reset</button>
-      </div>
-    </div>
 
-    <div class="turn-banner">
+  <header class="topbar">
+    <div class="brand">
       <div>
-        <div class="turn-who blue" id="turnWho">GILIRAN KUBU BIRU</div>
-        <div class="turn-sub" id="turnMeta">Ronde 1 • Awal Game (10 Mana)</div>
+        <div class="brand-title">CROWN OF GLYPHS — WASIT DIGITAL</div>
+        <div class="brand-sub">Penghitung HP, Shield, Mana &amp; Cooldown di Meja</div>
       </div>
-      <div style="font-size:12px; color:#eab308; font-weight:800;" id="turnInstruction">
-        Tarik 4 kartu awal, lalu mainkan kartu &amp; gerak catur!
-      </div>
+    </div>
+    <div class="top-actions">
+      <div class="turn-pill" id="roundPill">Ronde 1 • Giliran BIRU</div>
+      <a href="rules.html" class="btn-top">Panduan Rules</a>
+      <button class="btn-top" onclick="resetGame()">Reset</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="alert-bar alert-info" id="r1Alert">
+      <span>🛡️ <strong>Kekebalan Ronde 1:</strong> Raja kedua pemain kebal dari serangan langsung selama Ronde 1.</span>
     </div>
 
-    <div class="alert-strip alert-comeback" id="comebackAlert">
-      MODE COMEBACK AKTIF: HP Raja ≤ 10 — Pemain aktif berhak tarik 2 KARTU!
-    </div>
-    <div class="alert-strip alert-rule" id="bungkamAlert">
-      KUTUKAN BUNGKAM AKTIF! Jika lawan keceplosan bicara/ketawa:
-      <button class="btn-sm" style="margin-left:8px; background:#7f1d1d; border-color:#ef4444;" onclick="punishBungkam()">Hukum -3 HP</button>
+    <div class="alert-bar alert-warn" id="bungkamAlert">
+      <span>🤫 <strong>Kutukan Bungkam Aktif!</strong> Lawan dilarang bersuara selama 2 putaran.</span>
+      <button class="btn-act btn-dmg" style="padding:5px 10px;" onclick="punishBungkam()">Keceplosan (-3 HP)</button>
     </div>
 
     <div class="players-grid">
-      <!-- KUBU BIRU -->
-      <div class="p-card active-blue" id="card-blue">
-        <div class="p-head">
-          <span class="p-label blue">KUBU BIRU</span>
-          <select class="king-select" id="king-blue" onchange="updateUI()">
-            <option value="iron">Raja Ironfury (5 Detik)</option>
-            <option value="aegis" selected>Raja Royal Aegis (Merem)</option>
-            <option value="night">Raja Night's Edge (Bungkam)</option>
-            <option value="weaver">Raja Weaver (Tukar Kursi)</option>
+      <!-- PEMAIN BIRU -->
+      <section class="p-card active-turn" id="card-blue">
+        <div class="p-head head-blue">
+          <div class="p-name">Pemain Biru (Bawah)</div>
+          <span class="active-tag">Giliran Aktif</span>
+        </div>
+        <div class="p-body">
+          <select class="raja-select" id="raja-blue" onchange="updateUI()">
+            <option value="ironfury">Raja Ironfury — Intimidasi 5 Detik</option>
+            <option value="aegis" selected>Raja Royal Aegis — Tutup Mata</option>
+            <option value="night">Raja Night's Edge — Kutukan Bungkam</option>
+            <option value="weaver">Raja Elemental Weaver — Tukar Kursi</option>
           </select>
-        </div>
 
-        <div class="stat-row">
-          <div class="stat-top">
-            <span class="stat-name">Darah Raja (HP) &amp; Shield</span>
-            <span class="stat-val"><span id="hp-blue">20</span>/20 <small style="font-size:12px;color:#eab308;" id="sh-blue"></small></span>
+          <div class="stat-row">
+            <span class="stat-lbl">HP &amp; Perisai Raja</span>
+            <div>
+              <span class="stat-num" id="hp-blue">20</span><span style="color:var(--muted);font-weight:700;">/20</span>
+              <span class="shield-badge">🛡️ <span id="sh-blue">5</span></span>
+            </div>
           </div>
-          <div class="bar-track"><div class="bar-fill bar-hp" id="hpbar-blue" style="width:100%"></div></div>
-          <div class="btn-row">
-            <button class="act-btn dmg" onclick="hitKing('blue', 3, 'Skak Pion')">Pion -3</button>
-            <button class="act-btn dmg" onclick="hitKing('blue', 4, 'Skak Kuda')">Kuda -4</button>
-            <button class="act-btn dmg" onclick="hitKing('blue', 5, 'Skak Benteng')">Benteng -5</button>
-            <button class="act-btn dmg" onclick="hitKing('blue', 6, 'Skak Ratu')">Ratu -6</button>
+          <div class="bar-bg"><div class="bar-hp" id="hpbar-blue" style="width:100%"></div></div>
+
+          <div class="btn-group-lbl">Skak Catur &amp; Damage Kartu</div>
+          <div class="btn-grid">
+            <button class="btn-act btn-dmg" onclick="hitKing('blue', 1, 'Skak Pion', false)">Pion -1</button>
+            <button class="btn-act btn-dmg" onclick="hitKing('blue', 2, 'Skak Kuda', false)">Kuda -2</button>
+            <button class="btn-act btn-dmg" onclick="hitKing('blue', 2, 'Skak Ratu', false)">Ratu -2</button>
+            <button class="btn-act btn-dmg" onclick="hitKing('blue', 3, 'Skak Benteng', false)">Benteng -3</button>
+            <button class="btn-act btn-dmg" onclick="hitKing('blue', 3, 'Kartu -3', false)">Kartu -3</button>
+            <button class="btn-act btn-pure" onclick="hitKing('blue', 3, 'Pure -3', true)">Pure -3</button>
+            <button class="btn-act btn-shield" onclick="addShield('blue', 1)">+1 Shield</button>
+            <button class="btn-act btn-heal" onclick="healKing('blue', 2)">+2 Heal</button>
           </div>
-          <div class="btn-row" style="margin-top:5px;">
-            <button class="act-btn dmg" onclick="hitKing('blue', 1, 'Damage -1')">-1 HP</button>
-            <button class="act-btn" onclick="healKing('blue', 3)">+3 Heal</button>
-            <button class="act-btn shield" onclick="addShield('blue', 3)">+3 Shield</button>
+
+          <div class="stat-row">
+            <span class="stat-lbl">Pelacak Mana (+2/Giliran)</span>
+            <div><span class="stat-num" style="font-size:18px; color:var(--blue);" id="mana-blue">10</span><span style="color:var(--muted);font-weight:700;">/10</span></div>
+          </div>
+          <div class="bar-bg"><div class="bar-mana" id="manabar-blue" style="width:100%"></div></div>
+
+          <div class="mana-grid">
+            <button class="btn-act btn-mana" onclick="spendMana('blue', 1)">-1</button>
+            <button class="btn-act btn-mana" onclick="spendMana('blue', 2)">-2</button>
+            <button class="btn-act btn-mana" onclick="spendMana('blue', 3)">-3</button>
+            <button class="btn-act btn-mana" onclick="spendMana('blue', 4)">-4</button>
+            <button class="btn-act btn-mana" onclick="spendMana('blue', 5)">-5</button>
+            <button class="btn-act" onclick="addMana('blue', 1)">+1</button>
+          </div>
+
+          <div class="ulti-box">
+            <div class="ulti-info">
+              <strong>Jurus Ultimate Raja</strong>
+              <span id="cdtext-blue">Siap dipakai (Cooldown 10 giliran)</span>
+            </div>
+            <button class="btn-ulti" id="ultibtn-blue" onclick="triggerUlti('blue')">AKTIFKAN</button>
           </div>
         </div>
+      </section>
 
-        <div class="stat-row">
-          <div class="stat-top">
-            <span class="stat-name">Stok Mana (+2 / Giliran)</span>
-            <span class="stat-val" style="color:#60a5fa;"><span id="mana-blue">10</span>/10</span>
-          </div>
-          <div class="bar-track"><div class="bar-fill bar-mana" id="manabar-blue" style="width:100%"></div></div>
-          <div class="btn-row">
-            <button class="act-btn mana" onclick="spendMana('blue', 1)">-1</button>
-            <button class="act-btn mana" onclick="spendMana('blue', 2)">-2</button>
-            <button class="act-btn mana" onclick="spendMana('blue', 3)">-3</button>
-            <button class="act-btn mana" onclick="spendMana('blue', 4)">-4</button>
-            <button class="act-btn mana" onclick="spendMana('blue', 5)">-5</button>
-            <button class="act-btn" onclick="addMana('blue', 1)">+1</button>
-          </div>
+      <!-- PEMAIN MERAH -->
+      <section class="p-card" id="card-red">
+        <div class="p-head head-red">
+          <div class="p-name">Pemain Merah (Atas)</div>
+          <span class="active-tag">Giliran Aktif</span>
         </div>
-
-        <div class="ulti-box">
-          <div class="ulti-info">
-            <strong id="ultiname-blue">Tutup Mata (Blind Chess)</strong>
-            <span id="ulticd-blue">Siap dipakai!</span>
-          </div>
-          <button class="btn-ulti" id="ultibtn-blue" onclick="triggerUlti('blue')">AKTIFKAN</button>
-        </div>
-      </div>
-
-      <!-- KUBU MERAH -->
-      <div class="p-card" id="card-red">
-        <div class="p-head">
-          <span class="p-label red">KUBU MERAH</span>
-          <select class="king-select" id="king-red" onchange="updateUI()">
-            <option value="iron" selected>Raja Ironfury (5 Detik)</option>
-            <option value="aegis">Raja Royal Aegis (Merem)</option>
-            <option value="night">Raja Night's Edge (Bungkam)</option>
-            <option value="weaver">Raja Weaver (Tukar Kursi)</option>
+        <div class="p-body">
+          <select class="raja-select" id="raja-red" onchange="updateUI()">
+            <option value="ironfury" selected>Raja Ironfury — Intimidasi 5 Detik</option>
+            <option value="aegis">Raja Royal Aegis — Tutup Mata</option>
+            <option value="night">Raja Night's Edge — Kutukan Bungkam</option>
+            <option value="weaver">Raja Elemental Weaver — Tukar Kursi</option>
           </select>
-        </div>
 
-        <div class="stat-row">
-          <div class="stat-top">
-            <span class="stat-name">Darah Raja (HP) &amp; Shield</span>
-            <span class="stat-val"><span id="hp-red">20</span>/20 <small style="font-size:12px;color:#eab308;" id="sh-red"></small></span>
+          <div class="stat-row">
+            <span class="stat-lbl">HP &amp; Perisai Raja</span>
+            <div>
+              <span class="stat-num" id="hp-red">20</span><span style="color:var(--muted);font-weight:700;">/20</span>
+              <span class="shield-badge">🛡️ <span id="sh-red">5</span></span>
+            </div>
           </div>
-          <div class="bar-track"><div class="bar-fill bar-hp" id="hpbar-red" style="width:100%"></div></div>
-          <div class="btn-row">
-            <button class="act-btn dmg" onclick="hitKing('red', 3, 'Skak Pion')">Pion -3</button>
-            <button class="act-btn dmg" onclick="hitKing('red', 4, 'Skak Kuda')">Kuda -4</button>
-            <button class="act-btn dmg" onclick="hitKing('red', 5, 'Skak Benteng')">Benteng -5</button>
-            <button class="act-btn dmg" onclick="hitKing('red', 6, 'Skak Ratu')">Ratu -6</button>
+          <div class="bar-bg"><div class="bar-hp" id="hpbar-red" style="width:100%"></div></div>
+
+          <div class="btn-group-lbl">Skak Catur &amp; Damage Kartu</div>
+          <div class="btn-grid">
+            <button class="btn-act btn-dmg" onclick="hitKing('red', 1, 'Skak Pion', false)">Pion -1</button>
+            <button class="btn-act btn-dmg" onclick="hitKing('red', 2, 'Skak Kuda', false)">Kuda -2</button>
+            <button class="btn-act btn-dmg" onclick="hitKing('red', 2, 'Skak Ratu', false)">Ratu -2</button>
+            <button class="btn-act btn-dmg" onclick="hitKing('red', 3, 'Skak Benteng', false)">Benteng -3</button>
+            <button class="btn-act btn-dmg" onclick="hitKing('red', 3, 'Kartu -3', false)">Kartu -3</button>
+            <button class="btn-act btn-pure" onclick="hitKing('red', 3, 'Pure -3', true)">Pure -3</button>
+            <button class="btn-act btn-shield" onclick="addShield('red', 1)">+1 Shield</button>
+            <button class="btn-act btn-heal" onclick="healKing('red', 2)">+2 Heal</button>
           </div>
-          <div class="btn-row" style="margin-top:5px;">
-            <button class="act-btn dmg" onclick="hitKing('red', 1, 'Damage -1')">-1 HP</button>
-            <button class="act-btn" onclick="healKing('red', 3)">+3 Heal</button>
-            <button class="act-btn shield" onclick="addShield('red', 3)">+3 Shield</button>
+
+          <div class="stat-row">
+            <span class="stat-lbl">Pelacak Mana (+2/Giliran)</span>
+            <div><span class="stat-num" style="font-size:18px; color:var(--blue);" id="mana-red">10</span><span style="color:var(--muted);font-weight:700;">/10</span></div>
+          </div>
+          <div class="bar-bg"><div class="bar-mana" id="manabar-red" style="width:100%"></div></div>
+
+          <div class="mana-grid">
+            <button class="btn-act btn-mana" onclick="spendMana('red', 1)">-1</button>
+            <button class="btn-act btn-mana" onclick="spendMana('red', 2)">-2</button>
+            <button class="btn-act btn-mana" onclick="spendMana('red', 3)">-3</button>
+            <button class="btn-act btn-mana" onclick="spendMana('red', 4)">-4</button>
+            <button class="btn-act btn-mana" onclick="spendMana('red', 5)">-5</button>
+            <button class="btn-act" onclick="addMana('red', 1)">+1</button>
+          </div>
+
+          <div class="ulti-box">
+            <div class="ulti-info">
+              <strong>Jurus Ultimate Raja</strong>
+              <span id="cdtext-red">Siap dipakai (Cooldown 10 giliran)</span>
+            </div>
+            <button class="btn-ulti" id="ultibtn-red" onclick="triggerUlti('red')">AKTIFKAN</button>
           </div>
         </div>
-
-        <div class="stat-row">
-          <div class="stat-top">
-            <span class="stat-name">Stok Mana (+2 / Giliran)</span>
-            <span class="stat-val" style="color:#60a5fa;"><span id="mana-red">10</span>/10</span>
-          </div>
-          <div class="bar-track"><div class="bar-fill bar-mana" id="manabar-red" style="width:100%"></div></div>
-          <div class="btn-row">
-            <button class="act-btn mana" onclick="spendMana('red', 1)">-1</button>
-            <button class="act-btn mana" onclick="spendMana('red', 2)">-2</button>
-            <button class="act-btn mana" onclick="spendMana('red', 3)">-3</button>
-            <button class="act-btn mana" onclick="spendMana('red', 4)">-4</button>
-            <button class="act-btn mana" onclick="spendMana('red', 5)">-5</button>
-            <button class="act-btn" onclick="addMana('red', 1)">+1</button>
-          </div>
-        </div>
-
-        <div class="ulti-box">
-          <div class="ulti-info">
-            <strong id="ultiname-red">Intimidasi 5 Detik</strong>
-            <span id="ulticd-red">Siap dipakai!</span>
-          </div>
-          <button class="btn-ulti" id="ultibtn-red" onclick="triggerUlti('red')">AKTIFKAN</button>
-        </div>
-      </div>
-    </div>
-
-    <div class="main-controls">
-      <button class="btn-next-turn" onclick="nextTurn()">AKHIRI GILIRAN (+2 MANA)</button>
-      <button class="btn-skakmat" onclick="declareCheckmate()">SKAKMAT!</button>
+      </section>
     </div>
 
     <div class="log-box">
-      <h3>Catatan Wasit Pertandingan</h3>
-      <div class="log-list" id="logList"></div>
+      <strong>Catatan Wasit Terbaru</strong>
+      <ul class="log-list" id="logList">
+        <li>Permainan dimulai! Biru jalan pertama (Ronde 1 = Raja kebal serangan langsung).</li>
+      </ul>
     </div>
+  </main>
+
+  <div class="dock">
+    <button class="btn-next" onclick="nextTurn()">Ganti Giliran (+2 Mana &amp; Cooldown -1)</button>
+    <button class="btn-skakmat" onclick="declareSkakmat()">Skakmat!</button>
   </div>
 
-  <!-- MODAL (Timer 5 Detik / Ulti / Menang) -->
-  <div class="modal-backdrop" id="modal">
+  <!-- MODAL TIMER / PENGUMUMAN -->
+  <div class="modal-bg" id="modalBg">
     <div class="modal-card">
-      <h2 id="mTitle">JUDUL</h2>
-      <div class="big-timer" id="mTimer" style="display:none;">5.0s</div>
-      <p id="mBody">Pesan</p>
-      <button class="btn-modal" id="mClose" onclick="closeModal()">Tutup</button>
+      <h2 id="modalTitle">Judul</h2>
+      <p id="modalDesc">Keterangan</p>
+      <div class="big-timer" id="modalTimer" style="display:none;">5</div>
+      <button class="btn-modal" onclick="closeModal()">Tutup</button>
     </div>
   </div>
 
   <script>
-    const kingNames = {
-      iron: 'Intimidasi 5 Detik',
-      aegis: 'Tutup Mata (Blind Chess)',
-      night: 'Kutukan Bungkam (-3 HP)',
-      weaver: 'Tukar Kursi (1 Ronde)'
-    };
-
-    let state = {
+    const state = {
       turn: 'blue',
       round: 1,
-      bungkamLeft: 0,
       bungkamTarget: null,
-      over: false,
-      blue: { hp: 20, shield: 0, mana: 10, cd: 0 },
-      red:  { hp: 20, shield: 0, mana: 10, cd: 0 }
+      bungkamLeft: 0,
+      players: {
+        blue: { hp: 20, shield: 5, mana: 10, cd: 0 },
+        red: { hp: 20, shield: 5, mana: 10, cd: 0 }
+      }
     };
 
     let timerInt = null;
-
-    function beep(freq = 880, dur = 0.12) {
+    function beep(freq, dur) {
       try {
         const ctx = new (window.AudioContext || window.webkitAudioContext)();
         const osc = ctx.createOscillator();
@@ -537,217 +535,208 @@
         osc.connect(gain);
         gain.connect(ctx.destination);
         osc.start();
-        setTimeout(() => { osc.stop(); ctx.close(); }, dur * 1000);
-      } catch(e) {}
+        setTimeout(() => { osc.stop(); ctx.close(); }, dur);
+      } catch (e) {}
     }
 
     function addLog(msg) {
-      const box = document.getElementById('logList');
-      const div = document.createElement('div');
-      div.textContent = `[R${state.round}] ${msg}`;
-      box.prepend(div);
+      const ul = document.getElementById('logList');
+      const li = document.createElement('li');
+      li.textContent = `[R${state.round}] ${msg}`;
+      ul.prepend(li);
+      while (ul.children.length > 4) ul.removeChild(ul.lastChild);
     }
 
-    function hitKing(side, dmg, label) {
-      if (state.over) return;
-      if (state.round === 1 && label.startsWith('Skak')) {
-        addLog(`Ronde 1: Raja masih kebal serangan langsung!`);
+    function label(p) { return p === 'blue' ? 'Biru' : 'Merah'; }
+
+    function hitKing(target, dmg, reason, isPure) {
+      if (state.round === 1) {
+        showModal('Kekebalan Ronde 1', 'Di Ronde 1, kedua Raja kebal dari serangan fisik maupun kartu!');
+        return;
       }
-      const p = state[side];
+      const p = state.players[target];
       let rem = dmg;
-      if (p.shield > 0) {
+      if (!isPure && p.shield > 0) {
         const absorb = Math.min(p.shield, rem);
         p.shield -= absorb;
         rem -= absorb;
       }
-      p.hp = Math.max(0, p.hp - rem);
-      addLog(`${side === 'blue' ? 'Biru' : 'Merah'} kena ${label} (-${dmg}) ➔ Sisa ${p.hp} HP`);
+      if (rem > 0) p.hp = Math.max(0, p.hp - rem);
+      addLog(`${label(target)} kena ${reason} (${dmg}${isPure ? ' Pure' : ''}) ➔ HP ${p.hp}, Shield ${p.shield}`);
       updateUI();
-      if (p.hp === 0) {
-        const winSide = side === 'blue' ? 'KUBU MERAH' : 'KUBU BIRU';
-        endMatch(winSide, 'Darah Raja lawan mencapai 0 HP!');
+      if (p.hp <= 0) {
+        const winner = target === 'blue' ? 'MERAH' : 'BIRU';
+        showModal(`PEMAIN ${winner} MENANG!`, `HP Raja ${label(target)} turun sampai 0 (Tengkorak). Permainan selesai!`);
       }
     }
 
-    function healKing(side, amt) {
-      if (state.over) return;
-      state[side].hp = Math.min(20, state[side].hp + amt);
-      addLog(`${side === 'blue' ? 'Biru' : 'Merah'} pulih +${amt} HP`);
+    function addShield(target, val) {
+      state.players[target].shield += val;
+      addLog(`${label(target)} mendapat +${val} Shield (Total ${state.players[target].shield})`);
       updateUI();
     }
 
-    function addShield(side, amt) {
-      if (state.over) return;
-      state[side].shield += amt;
-      addLog(`${side === 'blue' ? 'Biru' : 'Merah'} mendapat +${amt} Shield`);
+    function healKing(target, val) {
+      const p = state.players[target];
+      p.hp = Math.min(20, p.hp + val);
+      addLog(`${label(target)} pulih +${val} HP (HP ${p.hp})`);
       updateUI();
     }
 
-    function spendMana(side, cost) {
-      if (state.over) return;
-      if (state[side].mana < cost) {
-        beep(300, 0.15);
-        addLog(`Mana ${side === 'blue' ? 'Biru' : 'Merah'} tidak cukup (${state[side].mana} < ${cost})!`);
+    function spendMana(target, cost) {
+      const p = state.players[target];
+      if (p.mana < cost) {
+        showModal('Mana Tidak Cukup', `Sisa Mana ${label(target)} hanya ${p.mana}, butuh ${cost} Mana.`);
         return;
       }
-      state[side].mana -= cost;
-      addLog(`${side === 'blue' ? 'Biru' : 'Merah'} memakai kartu (${cost} Mana)`);
+      p.mana -= cost;
+      addLog(`${label(target)} memakai ${cost} Mana (Sisa ${p.mana})`);
       updateUI();
     }
 
-    function addMana(side, amt) {
-      if (state.over) return;
-      state[side].mana = Math.min(10, state[side].mana + amt);
+    function addMana(target, val) {
+      const p = state.players[target];
+      p.mana = Math.min(10, p.mana + val);
       updateUI();
     }
 
-    function triggerUlti(side) {
-      if (state.over || state[side].cd > 0) return;
-      const kType = document.getElementById(`king-${side}`).value;
-      const opp = side === 'blue' ? 'red' : 'blue';
-      state[side].cd = 10;
-      addLog(`${side === 'blue' ? 'Biru' : 'Merah'} mengaktifkan JURUS RAJA: ${kingNames[kType]}!`);
+    function triggerUlti(caster) {
+      const p = state.players[caster];
+      if (p.cd > 0) return;
+      const raja = document.getElementById(`raja-${caster}`).value;
+      p.cd = 10;
+      const enemy = caster === 'blue' ? 'red' : 'blue';
+      addLog(`${label(caster)} mengaktifkan Ultimate (${raja.toUpperCase()})!`);
 
-      if (kType === 'iron') {
-        openTimerModal();
-      } else if (kType === 'night') {
-        state.bungkamLeft = 2;
-        state.bungkamTarget = opp;
-        showModal('KUTUKAN BUNGKAM AKTIF!', `${opp === 'blue' ? 'Kubu Biru' : 'Kubu Merah'} dilarang bersuara/ketawa selama 2 putaran! Tekan tombol hukuman di atas jika keceplosan (-3 HP).`);
-      } else if (kType === 'aegis') {
-        showModal('TUTUP MATA (BLIND CHESS)!', `${opp === 'blue' ? 'Kubu Biru' : 'Kubu Merah'} wajib memejamkan mata saat melangkah di gilirannya! Hanya boleh meraba papan.`);
-      } else if (kType === 'weaver') {
-        showModal('TUKAR KURSI!', `Berdiri dan tukar posisi duduk! Selama 1 ronde, kamu menggerakkan bidak lawan dan lawan menggerakkan bidakmu!`);
+      if (raja === 'ironfury') {
+        start5SecTimer(label(enemy));
+      } else if (raja === 'aegis') {
+        showModal('Tutup Mata (Blind Chess)', `${label(enemy)} wajib memejamkan mata / menutup dengan satu tangan saat melangkah giliran ini!`);
+      } else if (raja === 'night') {
+        state.bungkamTarget = enemy;
+        state.bungkamLeft = 4;
+        showModal('Kutukan Bungkam Aktif!', `${label(enemy)} dilarang bersuara selama 2 putaran! Jika keceplosan, tekan tombol Keceplosan (-3 HP).`);
+      } else if (raja === 'weaver') {
+        showModal('Tukar Kursi!', 'Berdiri dan tukar posisi duduk! Selama 1 ronde penuh, kalian menggerakkan bidak milik lawan.');
       }
       updateUI();
     }
 
     function punishBungkam() {
       if (!state.bungkamTarget) return;
-      hitKing(state.bungkamTarget, 3, 'Keceplosan Kutukan Bungkam');
+      const t = state.bungkamTarget;
+      const p = state.players[t];
+      p.hp = Math.max(0, p.hp - 3);
+      addLog(`${label(t)} keceplosan bicara (Kutukan Bungkam -3 HP) ➔ HP ${p.hp}`);
+      updateUI();
+      if (p.hp <= 0) {
+        const winner = t === 'blue' ? 'MERAH' : 'BIRU';
+        showModal(`PEMAIN ${winner} MENANG!`, `Raja ${label(t)} gugur karena keceplosan bicara!`);
+      }
+    }
+
+    function start5SecTimer(enemyName) {
+      clearInterval(timerInt);
+      let s = 5;
+      const bg = document.getElementById('modalBg');
+      const tm = document.getElementById('modalTimer');
+      document.getElementById('modalTitle').textContent = 'INTIMIDASI 5 DETIK!';
+      document.getElementById('modalDesc').textContent = `${enemyName} wajib menggerakkan bidak sebelum waktu habis!`;
+      tm.style.display = 'block';
+      tm.textContent = s;
+      bg.classList.add('open');
+      beep(660, 120);
+      timerInt = setInterval(() => {
+        s--;
+        tm.textContent = s;
+        if (s > 0) beep(660, 100);
+        if (s <= 0) {
+          clearInterval(timerInt);
+          tm.textContent = 'HABIS!';
+          beep(300, 450);
+        }
+      }, 1000);
     }
 
     function nextTurn() {
-      if (state.over) return;
-      if (state.turn === 'blue') {
-        state.turn = 'red';
-      } else {
-        state.turn = 'blue';
-        state.round++;
+      const ending = state.turn;
+      if (state.players[ending].cd > 0) state.players[ending].cd--;
+
+      if (ending === 'red') state.round++;
+      state.turn = ending === 'blue' ? 'red' : 'blue';
+
+      const incoming = state.players[state.turn];
+      if (state.round > 1 || state.turn === 'red') {
+        if (state.round > 1) incoming.mana = Math.min(10, incoming.mana + 2);
       }
-      const cur = state[state.turn];
-      cur.mana = Math.min(10, cur.mana + 2);
-      if (cur.cd > 0) cur.cd--;
-      if (state.bungkamLeft > 0 && state.turn === state.bungkamTarget) {
+
+      if (state.bungkamLeft > 0) {
         state.bungkamLeft--;
         if (state.bungkamLeft === 0) state.bungkamTarget = null;
       }
-      addLog(`Giliran ${state.turn === 'blue' ? 'Kubu Biru' : 'Kubu Merah'} (+2 Mana ➔ ${cur.mana})`);
+
+      addLog(`Giliran pindah ke ${label(state.turn)} (Mana ${incoming.mana}/10)`);
       updateUI();
     }
 
-    function declareCheckmate() {
-      if (state.over) return;
-      const winner = state.turn === 'blue' ? 'KUBU BIRU' : 'KUBU MERAH';
-      endMatch(winner, 'Skakmat Mutlak di atas papan catur!');
+    function declareSkakmat() {
+      const winner = label(state.turn).toUpperCase();
+      showModal(`SKAKMAT! PEMAIN ${winner} MENANG!`, 'Raja lawan tidak memiliki petak legal maupun kartu untuk menyelamatkan diri.');
     }
 
-    function endMatch(winner, reason) {
-      state.over = true;
-      beep(1046, 0.25);
-      showModal(`PEMENANG: ${winner}!`, reason);
-    }
-
-    function openTimerModal() {
+    function showModal(title, desc) {
       clearInterval(timerInt);
-      const modal = document.getElementById('modal');
-      const mTimer = document.getElementById('mTimer');
-      document.getElementById('mTitle').textContent = 'INTIMIDASI 5 DETIK!';
-      document.getElementById('mBody').textContent = 'Lawan WAJIB menyentuh & menggerakkan bidak sebelum waktu habis!';
-      mTimer.style.display = 'block';
-      mTimer.style.color = '#fde047';
-      modal.classList.add('open');
-
-      let ms = 5000;
-      mTimer.textContent = '5.0s';
-      beep(700, 0.1);
-      timerInt = setInterval(() => {
-        ms -= 100;
-        if (ms <= 0) {
-          clearInterval(timerInt);
-          mTimer.textContent = 'HABIS!';
-          mTimer.style.color = '#ef4444';
-          beep(420, 0.45);
-          document.getElementById('mBody').textContent = 'WAKTU HABIS! Giliran lawan HANGUS — kamu boleh melangkah 2× berturut-turut!';
-        } else {
-          mTimer.textContent = (ms / 1000).toFixed(1) + 's';
-        }
-      }, 100);
-    }
-
-    function showModal(title, body) {
-      clearInterval(timerInt);
-      document.getElementById('mTimer').style.display = 'none';
-      document.getElementById('mTitle').textContent = title;
-      document.getElementById('mBody').textContent = body;
-      document.getElementById('modal').classList.add('open');
+      document.getElementById('modalTimer').style.display = 'none';
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalDesc').textContent = desc;
+      document.getElementById('modalBg').classList.add('open');
     }
 
     function closeModal() {
       clearInterval(timerInt);
-      document.getElementById('modal').classList.remove('open');
+      document.getElementById('modalBg').classList.remove('open');
+    }
+
+    function resetGame() {
+      state.turn = 'blue';
+      state.round = 1;
+      state.bungkamTarget = null;
+      state.bungkamLeft = 0;
+      state.players.blue = { hp: 20, shield: 5, mana: 10, cd: 0 };
+      state.players.red = { hp: 20, shield: 5, mana: 10, cd: 0 };
+      document.getElementById('logList').innerHTML = '<li>Permainan di-reset! Biru jalan pertama.</li>';
+      updateUI();
     }
 
     function updateUI() {
-      const isBlue = state.turn === 'blue';
-      const who = document.getElementById('turnWho');
-      who.textContent = isBlue ? 'GILIRAN KUBU BIRU' : 'GILIRAN KUBU MERAH';
-      who.className = 'turn-who ' + state.turn;
-      document.getElementById('turnMeta').textContent = `Ronde ${state.round} • ${state.round === 1 ? 'Ronde 1: Kebal Skak Awal' : 'Mode Tempur Aktif'}`;
-      document.getElementById('turnInstruction').textContent = state.round === 1
-        ? 'Awal game: pegang 4 kartu & 10 Mana'
-        : (state[state.turn].hp <= 10 ? 'Tarik 2 kartu (Comeback) + Mainkan Kartu & Catur!' : 'Tarik 1 kartu + Mainkan Kartu & Catur!');
+      document.getElementById('roundPill').textContent = `Ronde ${state.round} • Giliran ${label(state.turn).toUpperCase()}`;
+      document.getElementById('r1Alert').classList.toggle('show', state.round === 1);
+      document.getElementById('bungkamAlert').classList.toggle('show', state.bungkamLeft > 0);
 
-      document.getElementById('card-blue').className = 'p-card ' + (isBlue ? 'active-blue' : '');
-      document.getElementById('card-red').className = 'p-card ' + (!isBlue ? 'active-red' : '');
+      ['blue', 'red'].forEach(side => {
+        const p = state.players[side];
+        document.getElementById(`card-${side}`).classList.toggle('active-turn', state.turn === side);
+        document.getElementById(`hp-${side}`).textContent = p.hp;
+        document.getElementById(`sh-${side}`).textContent = p.shield;
+        document.getElementById(`hpbar-${side}`).style.width = `${(p.hp / 20) * 100}%`;
+        document.getElementById(`mana-${side}`).textContent = p.mana;
+        document.getElementById(`manabar-${side}`).style.width = `${(p.mana / 10) * 100}%`;
 
-      document.getElementById('comebackAlert').classList.toggle('show', state[state.turn].hp <= 10 && !state.over);
-      document.getElementById('bungkamAlert').classList.toggle('show', state.bungkamLeft > 0 && !state.over);
-
-      ['blue', 'red'].forEach(s => {
-        const p = state[s];
-        document.getElementById(`hp-${s}`).textContent = p.hp;
-        document.getElementById(`sh-${s}`).textContent = p.shield > 0 ? `(+${p.shield} Shield)` : '';
-        document.getElementById(`hpbar-${s}`).style.width = `${(p.hp / 20) * 100}%`;
-        document.getElementById(`mana-${s}`).textContent = p.mana;
-        document.getElementById(`manabar-${s}`).style.width = `${(p.mana / 10) * 100}%`;
-
-        const kVal = document.getElementById(`king-${s}`).value;
-        document.getElementById(`ultiname-${s}`).textContent = kingNames[kVal];
-        const btn = document.getElementById(`ultibtn-${s}`);
-        const cdTxt = document.getElementById(`ulticd-${s}`);
-        if (p.cd > 0) {
-          btn.disabled = true;
-          cdTxt.textContent = `Cooldown: ${p.cd} giliran lagi`;
-        } else {
+        const btn = document.getElementById(`ultibtn-${side}`);
+        const cdt = document.getElementById(`cdtext-${side}`);
+        if (p.cd === 0) {
           btn.disabled = false;
-          cdTxt.textContent = 'Siap dipakai!';
+          btn.textContent = 'AKTIFKAN';
+          cdt.textContent = 'Siap dipakai (Cooldown 10 giliran)';
+        } else {
+          btn.disabled = true;
+          btn.textContent = `CD ${p.cd}`;
+          cdt.textContent = `Tunggu ${p.cd} giliran lagi`;
         }
       });
     }
 
-    function resetGame() {
-      state = {
-        turn: 'blue', round: 1, bungkamLeft: 0, bungkamTarget: null, over: false,
-        blue: { hp: 20, shield: 0, mana: 10, cd: 0 },
-        red:  { hp: 20, shield: 0, mana: 10, cd: 0 }
-      };
-      document.getElementById('logList').innerHTML = '';
-      addLog('Pertandingan baru dimulai! Kedua Raja: 20 HP, 10 Mana.');
-      updateUI();
-    }
-
-    resetGame();
+    updateUI();
   </script>
 </body>
 </html>
