@@ -387,17 +387,17 @@
             <span class="stat-lbl">HP &amp; Perisai Raja</span>
             <div>
               <span class="stat-num" id="hp-blue">20</span><span style="color:var(--muted);font-weight:700;">/20</span>
-              <span class="shield-badge">🛡️ <span id="sh-blue">5</span></span>
+              <span class="shield-badge">🛡️ <span id="sh-blue">0</span></span>
             </div>
           </div>
           <div class="bar-bg"><div class="bar-hp" id="hpbar-blue" style="width:100%"></div></div>
 
           <div class="btn-group-lbl">Skak Catur &amp; Damage Kartu</div>
           <div class="btn-grid">
-            <button class="btn-act btn-dmg" onclick="hitKing('blue', 1, 'Skak Pion', false)">Pion -1</button>
-            <button class="btn-act btn-dmg" onclick="hitKing('blue', 2, 'Skak Kuda', false)">Kuda -2</button>
-            <button class="btn-act btn-dmg" onclick="hitKing('blue', 2, 'Skak Ratu', false)">Ratu -2</button>
-            <button class="btn-act btn-dmg" onclick="hitKing('blue', 3, 'Skak Benteng', false)">Benteng -3</button>
+            <button class="btn-act btn-dmg" onclick="hitKing('blue', 2, 'Skak Pion', false)">Pion -2</button>
+            <button class="btn-act btn-dmg" onclick="hitKing('blue', 3, 'Skak Kuda', false)">Kuda -3</button>
+            <button class="btn-act btn-dmg" onclick="hitKing('blue', 4, 'Skak Ratu', false)">Ratu -4</button>
+            <button class="btn-act btn-dmg" onclick="hitKing('blue', 5, 'Skak Benteng', false)">Benteng -5</button>
             <button class="btn-act btn-dmg" onclick="hitKing('blue', 3, 'Kartu -3', false)">Kartu -3</button>
             <button class="btn-act btn-pure" onclick="hitKing('blue', 3, 'Pure -3', true)">Pure -3</button>
             <button class="btn-act btn-shield" onclick="addShield('blue', 1)">+1 Shield</button>
@@ -447,17 +447,17 @@
             <span class="stat-lbl">HP &amp; Perisai Raja</span>
             <div>
               <span class="stat-num" id="hp-red">20</span><span style="color:var(--muted);font-weight:700;">/20</span>
-              <span class="shield-badge">🛡️ <span id="sh-red">5</span></span>
+              <span class="shield-badge">🛡️ <span id="sh-red">0</span></span>
             </div>
           </div>
           <div class="bar-bg"><div class="bar-hp" id="hpbar-red" style="width:100%"></div></div>
 
           <div class="btn-group-lbl">Skak Catur &amp; Damage Kartu</div>
           <div class="btn-grid">
-            <button class="btn-act btn-dmg" onclick="hitKing('red', 1, 'Skak Pion', false)">Pion -1</button>
-            <button class="btn-act btn-dmg" onclick="hitKing('red', 2, 'Skak Kuda', false)">Kuda -2</button>
-            <button class="btn-act btn-dmg" onclick="hitKing('red', 2, 'Skak Ratu', false)">Ratu -2</button>
-            <button class="btn-act btn-dmg" onclick="hitKing('red', 3, 'Skak Benteng', false)">Benteng -3</button>
+            <button class="btn-act btn-dmg" onclick="hitKing('red', 2, 'Skak Pion', false)">Pion -2</button>
+            <button class="btn-act btn-dmg" onclick="hitKing('red', 3, 'Skak Kuda', false)">Kuda -3</button>
+            <button class="btn-act btn-dmg" onclick="hitKing('red', 4, 'Skak Ratu', false)">Ratu -4</button>
+            <button class="btn-act btn-dmg" onclick="hitKing('red', 5, 'Skak Benteng', false)">Benteng -5</button>
             <button class="btn-act btn-dmg" onclick="hitKing('red', 3, 'Kartu -3', false)">Kartu -3</button>
             <button class="btn-act btn-pure" onclick="hitKing('red', 3, 'Pure -3', true)">Pure -3</button>
             <button class="btn-act btn-shield" onclick="addShield('red', 1)">+1 Shield</button>
@@ -520,8 +520,8 @@
       bungkamTarget: null,
       bungkamLeft: 0,
       players: {
-        blue: { hp: 20, shield: 5, mana: 10, cd: 0 },
-        red: { hp: 20, shield: 5, mana: 10, cd: 0 }
+        blue: { hp: 20, shield: 0, mana: 10, cd: 0 },
+        red: { hp: 20, shield: 0, mana: 10, cd: 0 }
       }
     };
 
@@ -611,13 +611,19 @@
       if (raja === 'ironfury') {
         start5SecTimer(label(enemy));
       } else if (raja === 'aegis') {
-        showModal('Tutup Mata (Blind Chess)', `${label(enemy)} wajib memejamkan mata / menutup dengan satu tangan saat melangkah giliran ini!`);
+        showModal('Tutup Mata (Blind Chess)', `${label(enemy)} wajib memejamkan mata / menutup dengan satu tangan saat melangkah giliran ini! (Jika bidak tak sengaja kesenggol, kembalikan ke posisi semula.)`);
       } else if (raja === 'night') {
+        state.players[enemy].hp = Math.max(0, state.players[enemy].hp - 2);
         state.bungkamTarget = enemy;
         state.bungkamLeft = 4;
-        showModal('Kutukan Bungkam Aktif!', `${label(enemy)} dilarang bersuara selama 2 putaran! Jika keceplosan, tekan tombol Keceplosan (-3 HP).`);
+        addLog(`Kutukan Bungkam: ${label(enemy)} langsung -2 HP (HP ${state.players[enemy].hp})`);
+        if (state.players[enemy].hp <= 0) {
+          showModal(`PEMAIN ${label(caster).toUpperCase()} MENANG!`, `Raja ${label(enemy)} gugur terkena Kutukan Bungkam!`);
+        } else {
+          showModal('Kutukan Bungkam Aktif! (-2 HP)', `${label(enemy)} langsung kena -2 HP dan dilarang bersuara selama 2 putaran! Jika keceplosan, tekan Keceplosan (-3 HP).`);
+        }
       } else if (raja === 'weaver') {
-        showModal('Tukar Kursi!', 'Berdiri dan tukar posisi duduk! Selama 1 ronde penuh, kalian menggerakkan bidak milik lawan.');
+        showModal('Tukar Kursi!', 'Berdiri dan tukar posisi duduk! Selama 1 ronde penuh, kalian menggerakkan bidak milik lawan. (Dilarang langsung memindahkan Raja lawan ke posisi Skakmat instan.)');
       }
       updateUI();
     }
@@ -702,8 +708,8 @@
       state.round = 1;
       state.bungkamTarget = null;
       state.bungkamLeft = 0;
-      state.players.blue = { hp: 20, shield: 5, mana: 10, cd: 0 };
-      state.players.red = { hp: 20, shield: 5, mana: 10, cd: 0 };
+      state.players.blue = { hp: 20, shield: 0, mana: 10, cd: 0 };
+      state.players.red = { hp: 20, shield: 0, mana: 10, cd: 0 };
       document.getElementById('logList').innerHTML = '<li>Permainan di-reset! Biru jalan pertama.</li>';
       updateUI();
     }
