@@ -312,6 +312,30 @@
       .grid-2, .grid-2-eq, .sim-stage { grid-template-columns: 1fr; }
       .grid-4 { grid-template-columns: 1fr 1fr; }
       .flow-row { grid-template-columns: 1fr 1fr; }
+      .sim-grid { margin: 0 auto; }
+    }
+    @media (max-width: 580px) {
+      .top-hero { padding: 20px 14px 18px; }
+      .btn-wasit { width: 100%; max-width: 340px; padding: 10px 14px; }
+      .subnav {
+        justify-content: flex-start;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        padding: 8px 12px;
+      }
+      .subnav::-webkit-scrollbar { display: none; }
+      .subnav a { flex-shrink: 0; font-size: 11.5px; padding: 5px 10px; }
+      .page-body { padding: 14px 12px 30px; }
+      .page-divider { flex-direction: column; align-items: flex-start; gap: 2px; padding: 10px 14px; margin: 18px 0 12px; }
+      .page-divider h2 { font-size: 15px; }
+      .grid-4 { grid-template-columns: 1fr; }
+      .slot-box { flex-direction: column; align-items: flex-start; gap: 8px; }
+      .panel-inner { padding: 12px; font-size: 13px; }
+      .clean-tbl th { white-space: nowrap; font-size: 10.5px; padding: 6px 8px; }
+      .clean-tbl td { font-size: 12px; padding: 6px 8px; }
+      .piece-tokens { justify-content: center; gap: 14px; }
     }
   </style>
 </head>
