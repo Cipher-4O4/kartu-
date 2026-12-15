@@ -593,7 +593,7 @@
         <div class="panel">
           <div class="panel-bar bar-green">Kekebalan Ronde 1</div>
           <div class="panel-inner">
-            <p>Di Ronde 1, <strong>Raja kedua pihak kebal penuh</strong> dari serangan fisik maupun kartu. Ronde 1 khusus untuk manuver awal (anti Turn 1 Snipe).</p>
+            <p>Di Ronde 1, <strong>Raja kedua pihak kebal penuh</strong> dari serangan fisik maupun kartu. Kartu serangan langsung ke Raja tidak boleh dimainkan di Ronde 1 (anti Turn 1 Snipe).</p>
           </div>
         </div>
       </div>
@@ -887,14 +887,16 @@
       <div class="panel-inner" style="padding:0; overflow-x:auto;">
         <table class="clean-tbl gloss-tbl">
           <tbody>
-            <tr><td style="width:190px;"><strong>AoE (Area of Effect)</strong></td><td>Serangan area/ledakan: mengenai semua bidak di area tertentu (mis. 2×2 atau 3×3), bukan satu target.</td></tr>
-            <tr><td><strong>Invisibility</strong></td><td>Kebal target 1 giliran. Bidak dilarang diserang, dipukul catur, atau ditarget sihir lawan.</td></tr>
+            <tr><td><strong>Trap (Jebakan)</strong></td><td>Tandai 1 petak kosong dengan penanda/koin/kertas kecil; bidak biasa musuh pertama yang masuk langsung mati (jika Raja: -3 HP).</td></tr>
+            <tr><td><strong>Counter (Reaksi)</strong></td><td>Kartu jebakan yang boleh dibanting langsung saat giliran lawan ketika bidakmu dimakan.</td></tr>
+            <tr><td><strong>Revive (Bangkit)</strong></td><td>Menghidupkan kembali 1 Pionmu yang sudah mati ke petak kosong di baris awal.</td></tr>
+            <tr><td><strong>Heal (Pulih)</strong></td><td>Memulihkan HP Raja (maksimal tetap 20 HP) dan menghapus efek Stun pada 1 bidakmu.</td></tr>
+            <tr><td><strong>AoE (Area of Effect)</strong></td><td>Efek area yang mengenai semua bidak di petak sekeliling target, bukan satu bidak saja.</td></tr>
             <tr><td><strong>Dark / Pure Damage</strong></td><td>Menembus perisai: langsung mengikis HP Raja tanpa bisa ditahan Token Perisai.</td></tr>
             <tr><td><strong>Physical Damage</strong></td><td>Serangan fisik biasa, bisa diserap lebih dulu oleh Token Perisai.</td></tr>
-            <tr><td><strong>Petak Gelap (Dark Tile)</strong></td><td>Petak hitam/gelap pada papan ATAU petak di wilayah paruh lapangan musuh.</td></tr>
-            <tr><td><strong>Stun / Freeze</strong></td><td>Bidak dilarang digerakkan pada giliran berikutnya (beku 1 giliran penuh).</td></tr>
+            <tr><td><strong>Stun (Tidurkan)</strong></td><td>Rebahkan bidak di petaknya; bidak dilarang digerakkan pada 1 ronde berikutnya, lalu berdirikan kembali.</td></tr>
             <tr><td><strong>Shield (Perisai)</strong></td><td>Lapisan pelindung (Token Perisai Biru), selalu hancur sebelum HP berkurang.</td></tr>
-            <tr><td><strong>Swap (Tukar Posisi)</strong></td><td>Menukar posisi dua bidak seketika tanpa memedulikan rintangan jalur.</td></tr>
+            <tr><td><strong>Swap (Tukar Posisi)</strong></td><td>Menukar posisi dua bidak seketika tanpa memedulikan rintangan jalur. <strong>Dilarang menarget Raja!</strong></td></tr>
             <tr><td><strong>Knockback (Dorongan)</strong></td><td>Dorong target mundur lurus sejauh petak di kartu. Jika terbentur bidak lain, dorongan berhenti di depan bidak tersebut.</td></tr>
           </tbody>
         </table>
@@ -923,6 +925,7 @@
         <p style="font-weight:800; margin-bottom:6px;">Bidak yang sama tidak boleh men-Skak berulang-ulang di petak bolak-balik yang sama.</p>
         <ul>
           <li>Jika bidak itu <strong>mengulang posisi yang sama 2 kali berturut-turut</strong>, Skak tersebut <strong>tidak dihitung damage</strong> (HP Raja tidak berkurang).</li>
+          <li><strong>Batas Kuda Jalan 2× (Terjang Kavaleri):</strong> Damage Skak dari bidak yang sama hanya dihitung <strong>maksimal 1× per giliran</strong>.</li>
           <li>Aturan ini berlaku untuk bidak yang sama di petak yang sama. Skak oleh bidak lain atau dari petak baru tetap dihitung seperti biasa.</li>
         </ul>
       </div>
