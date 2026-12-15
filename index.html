@@ -452,7 +452,7 @@
               <p>Di dunia <strong>Glyphia</strong>, dua Komandan saling beradu taktik di arena catur <strong>6×9</strong> menggunakan pasukan bidak catur, <strong>Kartu Aksi</strong>, dan <strong>1 Kartu Ultimate Raja</strong>.</p>
               <p><strong>Cara Menang (pilih salah satu):</strong></p>
               <ul>
-                <li><strong>Raja Gugur (0 HP):</strong> Turunkan HP Raja lawan dari <strong>20 HP</strong> sampai simbol <strong>Tengkorak (0 HP)</strong> di Dashboard lewat ancaman <strong>Skak</strong> (serangan langsung bidak catur ke Raja) atau kartu serangan.</li>
+                <li><strong>Raja Gugur (0 HP):</strong> Turunkan HP Raja lawan dari <strong>20 HP</strong> sampai simbol <strong>Tengkorak (0 HP)</strong> di Papan Pencatat HP fisik lewat ancaman <strong>Skak</strong> (serangan langsung bidak catur ke Raja) atau kartu serangan.</li>
                 <li><strong>Skakmat:</strong> Raja lawan sedang terancam Skak dan <strong>tidak memiliki langkah catur maupun kartu penyelamat</strong> untuk lolos ➔ <strong>Langsung menang!</strong></li>
               </ul>
             </div>
@@ -682,7 +682,7 @@
             <div class="panel-bar bar-red">5. Skak dan Skakmat</div>
             <div class="panel-inner">
               <ul>
-                <li><strong>Skak:</strong> Terjadi saat bidak catur melangkah dan mengancam petak Raja lawan. HP Raja langsung berkurang <strong>1× seketika saat Skak terjadi</strong>.</li>
+                <li><strong>Skak:</strong> Terjadi saat bidak catur melangkah dan mengancam petak Raja lawan. HP Raja langsung berkurang <strong>1 kali (seketika saat Skak terjadi) sesuai damage bidak penyerang</strong>: <strong>Pion -2</strong>, <strong>Kuda -3</strong>, <strong>Ratu -4</strong>, <strong>Benteng -5</strong>.</li>
                 <li><strong>Wajib Keluar dari Skak:</strong> Di gilirannya sendiri, pemain yang Rajanya di-Skak <strong>wajib</strong> menghentikan ancaman itu (geser Raja ke petak aman, tutup jalur, makan penyerang, atau singkirkan penyerang dengan kartu). Raja juga <strong>dilarang</strong> melangkah masuk ke petak Skak.</li>
                 <li><strong>Skak Ganda (Double / Discovered Check):</strong> Jika satu langkah membuat 2 bidak men-Skak sekaligus, hanya <strong>1 damage tertinggi</strong> yang dihitung (tidak dijumlahkan).</li>
                 <li><strong>Skakmat:</strong> Jika tidak ada cara keluar dari Skak, permainan langsung berakhir dan lawan menang!</li>
@@ -736,7 +736,7 @@
             <ul>
               <li><strong>Langkah Pertama Pion:</strong> Boleh maju <strong>2 petak lurus</strong> jika jalur kosong (selanjutnya 1 petak lurus; makan 1 petak serong depan).</li>
               <li><strong>Rokade &amp; En Passant:</strong> <strong>TIDAK BERLAKU</strong> di papan 6×9.</li>
-              <li><strong>Skak &amp; Promosi via Kartu:</strong> Jika perpindahan bidak akibat kartu apa pun (<em>TUKAR, TENDANG, SERBU, TELEPORT, KABUR, NGEBUT</em>) menimbulkan Skak, damage Skak tetap dihitung 1×; jika memajukan Pion ke baris ujung lawan, Promosi Pion tetap berlaku.</li>
+              <li><strong>Skak &amp; Promosi via Kartu:</strong> Jika perpindahan bidak akibat kartu apa pun (<em>TUKAR, TENDANG, SERBU, TELEPORT, KABUR, NGEBUT</em>) menimbulkan Skak, damage Skak tetap dihitung 1 kali sesuai bidak yang mengancam (Pion -2, Kuda -3, Ratu -4, Benteng -5); jika memajukan Pion ke baris ujung lawan, Promosi Pion tetap berlaku.</li>
             </ul>
           </div>
         </div>
@@ -1098,7 +1098,7 @@
           </div>
           <div>
             <p><strong>T: Sisa Mana bisa ditabung?</strong><br>J: Bisa! Giliran 1 mulai 10 Mana, lalu tiap Awal Giliran Anda berikutnya sisa Mana +2 (maksimal 10).</p>
-            <p><strong>T: Raja kena Skak, apakah HP terus berkurang tiap giliran?</strong><br>J: Tidak. HP berkurang 1× saat Skak terjadi, dan di giliran Anda, Anda <strong>wajib</strong> keluar dari Skak (jika tidak bisa, itu Skakmat = langsung kalah).</p>
+            <p><strong>T: Raja kena Skak, apakah HP terus berkurang tiap giliran?</strong><br>J: Tidak. HP hanya berkurang <strong>1 kali</strong> saat Skak terjadi (sesuai bidak penyerang: Pion -2, Kuda -3, Ratu -4, Benteng -5), dan di giliran Anda, Anda <strong>wajib</strong> keluar dari Skak (jika tidak bisa, itu Skakmat = langsung kalah).</p>
             <p><strong>T: Raja boleh memakan bidak lawan?</strong><br>J: Boleh! Raja melangkah 1 petak ke segala arah selama tidak masuk ke petak Skak.</p>
           </div>
         </div>
