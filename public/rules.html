@@ -357,7 +357,7 @@
                 <ul style="margin-top:3px;">
                   <li><strong>Ironfury:</strong> <em>Intimidasi 5 Detik</em> (batas waktu 5 detik di Fase Catur lawan).</li>
                   <li><strong>Royal Aegis:</strong> <em>Tutup Mata</em> (lawan melangkah sambil merem/meraba bidak).</li>
-                  <li><strong>Night's Edge:</strong> <em>Kutukan Bungkam</em> (-2 Pure Damage + -3 tiap lawan bersuara).</li>
+                  <li><strong>Night's Edge:</strong> <em>Kutukan Bungkam</em> (-2 Damage Murni + -3 tiap lawan bersuara).</li>
                   <li><strong>Elemental Weaver:</strong> <em>Tukar Kursi</em> (tukar kendali bidak selama 2 giliran).</li>
                 </ul>
               </li>
@@ -503,7 +503,7 @@
             <ul>
               <li><strong>Wajib Keluar dari Skak:</strong> Jika Raja Anda sedang di-Skak, pada giliran Anda <strong>wajib</strong> menghentikan ancaman itu (geser Raja ke petak aman, tutup jalur, makan penyerang, atau singkirkan penyerang dengan kartu). Raja juga <strong>dilarang</strong> melangkah masuk ke petak yang membuatnya di-Skak.</li>
               <li><strong>Skak Ganda (Double / Discovered Check):</strong> Jika satu langkah membuat 2 bidak men-Skak Raja sekaligus, hanya <strong>1 damage tertinggi</strong> yang dihitung (tidak dijumlahkan).</li>
-              <li><strong>Skak &amp; Promosi via Kartu:</strong> Jika perpindahan bidak akibat kartu (<em>Swap, Knockback, Serbu</em>) menimbulkan Skak, damage Skak tetap dihitung 1×. Jika kartu memajukan Pion ke baris ujung lawan, Promosi Pion tetap berlaku.</li>
+              <li><strong>Skak &amp; Promosi via Kartu:</strong> Jika perpindahan bidak akibat kartu (<em>TUKAR, TENDANG, SERBU</em>) menimbulkan Skak, damage Skak tetap dihitung 1×. Jika kartu memajukan Pion ke baris ujung lawan, Promosi Pion tetap berlaku.</li>
               <li><strong>Skakmat:</strong> Jika tidak ada cara keluar dari Skak, game langsung selesai (lawan menang).</li>
             </ul>
           </div>
@@ -514,9 +514,9 @@
           <div class="panel-inner">
             <ul>
               <li><strong>1 Token Perisai = 1 poin Shield</strong> (maksimal <strong>5 Shield per pemain</strong>; kelebihan Shield di atas 5 tidak ditumpuk). Pemain mulai dengan <strong>0 Shield</strong>.</li>
-              <li><strong>Skak Catur = Physical Damage:</strong> Tertahan oleh Shield lebih dulu sebelum HP Raja berkurang.</li>
+              <li><strong>Skak Catur = Damage Biasa:</strong> Tertahan oleh Shield lebih dulu sebelum HP Raja berkurang.</li>
               <li><strong>Jika Damage lebih besar dari Shield:</strong> Sisa damage langsung memotong HP Raja. <em>(Contoh: punya 2 Shield, kena Skak Benteng -5 ➔ 2 Shield hancur, HP Raja berkurang -3.)</em></li>
-              <li><strong>Pure Damage:</strong> Menembus langsung ke HP Raja (Shield tetap utuh tidak hancur).</li>
+              <li><strong>Damage Murni (TEMBUS):</strong> Menembus langsung ke HP Raja (Shield tetap utuh tidak hancur).</li>
             </ul>
           </div>
         </div>
@@ -594,7 +594,7 @@
       <div class="panel-inner" style="padding:0; overflow-x:auto;">
         <table class="clean-tbl">
           <thead>
-            <tr><th>Bidak</th><th>Ketahanan</th><th>Damage Skak (Physical)</th><th>Keterangan</th></tr>
+            <tr><th>Bidak</th><th>Ketahanan</th><th>Damage Skak</th><th>Keterangan</th></tr>
           </thead>
           <tbody>
             <tr><td><strong>Pion (♙)</strong></td><td>1× makan mati</td><td><strong>-2 HP</strong></td><td>Maju 1 petak (boleh 2 di langkah awal), makan serong depan.</td></tr>
@@ -631,7 +631,7 @@
           </div>
           <div class="num-list-row"><div class="num-badge">3</div><div><strong>Ilustrasi:</strong> Ikon penanda tema efek kartu.</div></div>
           <div class="num-list-row"><div class="num-badge">4</div><div><strong>Kategori Kartu:</strong> Semua 40 kartu bersifat <strong>Universal</strong> (bebas dipakai faksi mana pun) dan terbagi dalam 5 kategori: <strong>Serangan</strong> (damage), <strong>Pertahanan</strong> (Shield/Counter), <strong>Gerakan</strong> (manuver bidak), <strong>Taktik</strong> (Stun/Swap/Trap/Heal/Curi Mana), dan <strong>Area</strong> (efek sekeliling).</div></div>
-          <div class="num-list-row"><div class="num-badge">5</div><div><strong>Label Efek &amp; Jenis Damage:</strong> Kata kunci efek utama (mis. <em>TENDANG, SHIELD, STUN, COUNTER, TEMBUS</em>). <strong>Aturan Default Damage:</strong> Semua damage kartu, Trap, dan Skak catur adalah <strong>Physical Damage</strong> (tertahan Shield), <strong>kecuali</strong> jika teks kartu secara eksplisit menyebut <strong>murni / mengabaikan Shield</strong> (= <strong>Pure Damage</strong>).</div></div>
+          <div class="num-list-row"><div class="num-badge">5</div><div><strong>Label Efek &amp; Jenis Damage:</strong> Kata kunci efek utama di kartu (mis. <em>TENDANG, SHIELD, STUN, COUNTER, TEMBUS</em>). <strong>Aturan Default Damage:</strong> Semua damage kartu, Trap, dan Skak catur adalah <strong>Damage Biasa</strong> (tertahan Shield), <strong>kecuali</strong> jika teks kartu menyebut <strong>Damage murni / mengabaikan Shield</strong> (= label <strong>TEMBUS</strong>).</div></div>
           <div class="num-list-row"><div class="num-badge">6</div><div><strong>Teks Efek:</strong> Aturan yang langsung dijalankan saat kartu dibanting.</div></div>
           <div class="num-list-row"><div class="num-badge">7</div><div><strong>Kode Kartu:</strong> Nomor identifikasi koleksi (<code>UNI-01</code> s.d. <code>UNI-20</code>, masing-masing 2 salinan = 40 kartu).</div></div>
         </div>
@@ -800,7 +800,7 @@
         <p style="font-size:13px;"><strong>Karakteristik:</strong> Serangan psikologis langsung &amp; hukuman suara di meja.</p>
         <div class="dyn-ulti">
           <strong style="color:#7e22ce;">ULTIMATE: Kutukan Bungkam (CD 10 giliran)</strong><br>
-          Langsung memberikan <strong>-2 Pure Damage</strong> (tembus Shield; tidak boleh dipakai di Ronde 1) ke Raja lawan saat diaktifkan, PLUS selama <strong>2 putaran penuh</strong> (2 giliran lawan + 2 giliran Anda) lawan dilarang bersuara! Setiap kali keceplosan (termasuk "aduh", "eh", atau ketawa), Raja lawan kena <strong>-3 Pure Damage</strong>. <em>(Lawan boleh menunjuk papan/kartu dengan tangan untuk bermain kartu atau menyatakan Skakmat tanpa bersuara.)</em>
+          Langsung memberikan <strong>-2 Damage Murni</strong> (tembus Shield; tidak boleh dipakai di Ronde 1) ke Raja lawan saat diaktifkan, PLUS selama <strong>2 putaran penuh</strong> (2 giliran lawan + 2 giliran Anda) lawan dilarang bersuara! Setiap kali keceplosan (termasuk "aduh", "eh", atau ketawa), Raja lawan kena <strong>-3 Damage Murni</strong>. <em>(Lawan boleh menunjuk papan/kartu dengan tangan untuk bermain kartu atau menyatakan Skakmat tanpa bersuara.)</em>
         </div>
       </div>
 
@@ -816,22 +816,22 @@
     </div>
 
     <div class="panel">
-      <div class="panel-bar bar-navy">Kamus Istilah Kartu (100% Sesuai Deck 40 Kartu)</div>
+      <div class="panel-bar bar-navy">Kamus Istilah Kartu</div>
       <div class="panel-inner" style="padding:0; overflow-x:auto;">
         <table class="clean-tbl gloss-tbl">
           <tbody>
-            <tr><td><strong>Pure Damage</strong></td><td>Serangan penembus perisai: langsung mengikis HP Raja tanpa mengurangi atau ditahan Shield.</td></tr>
-            <tr><td><strong>Physical Damage</strong></td><td>Serangan biasa &amp; Skak catur: ditahan oleh Shield lebih dulu sebelum mengurangi HP Raja.</td></tr>
-            <tr><td><strong>Shield (Perisai)</strong></td><td>Lapisan pelindung Raja (1 Token = 1 poin), selalu hancur lebih dulu sebelum HP berkurang.</td></tr>
-            <tr><td><strong>Stun (Tidurkan)</strong></td><td>Rebahkan bidak di petaknya; bidak dilarang melangkah selama <strong>1 giliran berikutnya milik pemiliknya</strong>, lalu berdiri kembali di Akhir Giliran pemiliknya. Bidak Stun <strong>tetap bisa dimakan</strong>, <strong>tidak dapat men-Skak</strong> saat rebahan, dan <strong>Raja tidak bisa terkena Stun</strong>.</td></tr>
-            <tr><td><strong>Knockback (Dorongan)</strong></td><td>Dorong target mundur lurus <strong>ke arah baris asal pemilik target</strong>. Jika terbentur pinggir papan atau bidak lain, dorongan berhenti sebelum halangan.</td></tr>
-            <tr><td><strong>Swap (Tukar Posisi)</strong></td><td>Menukar posisi dua bidak seketika tanpa memedulikan rintangan jalur. <strong>Dilarang menarget Raja!</strong></td></tr>
-            <tr><td><strong>Trap (Jebakan)</strong></td><td>Tandai 1 petak kosong secara <strong>terbuka (terlihat kedua pemain)</strong> memakai Penanda Trap/koin. Bertahan permanen hingga terinjak bidak musuh pertama: bidak biasa langsung mati (jika Raja: <strong>-3 Physical Damage</strong>), lalu penanda dibuang.</td></tr>
-            <tr><td><strong>Counter (Kartu Reaksi)</strong></td><td>Kartu reaksi yang boleh dimainkan langsung <strong>di giliran lawan</strong> seketika syaratnya terpenuhi (tidak dihitung dalam batas 3 kartu giliran Anda sendiri).</td></tr>
-            <tr><td><strong>Curi Mana</strong></td><td>Mengambil sejumlah Mana dari stok lawan dan menambahkannya ke stok Mana Anda (maksimal tetap 10 Mana).</td></tr>
-            <tr><td><strong>Revive (Bangkit)</strong></td><td>Menghidupkan kembali 1 Pion yang sudah mati ke petak kosong di <strong>Baris Pion awal Anda</strong> (Baris 2 untuk Merah, Baris 8 untuk Biru).</td></tr>
-            <tr><td><strong>Heal (Pulih)</strong></td><td>Memulihkan HP Raja (maksimal tetap 20 HP) dan menghapus efek Stun pada 1 bidak Anda.</td></tr>
-            <tr><td><strong>AoE (Area)</strong></td><td>Efek area yang mengenai semua bidak musuh di petak sekeliling target.</td></tr>
+            <tr><td><strong>TEMBUS (Damage Murni)</strong></td><td>Langsung mengurangi HP Raja tanpa ditahan atau menghancurkan Shield.</td></tr>
+            <tr><td><strong>Damage Biasa</strong></td><td>Serangan kartu biasa, Trap, &amp; Skak catur: ditahan Shield lebih dulu sebelum mengurangi HP Raja.</td></tr>
+            <tr><td><strong>SHIELD (Perisai)</strong></td><td>Pelindung HP Raja (1 Token = 1 poin, maks. 5 per pemain); selalu hancur lebih dulu sebelum HP berkurang.</td></tr>
+            <tr><td><strong>STUN (Tidurkan)</strong></td><td>Rebahkan bidak di petaknya; tidak boleh melangkah selama <strong>1 giliran berikutnya milik pemiliknya</strong>, lalu berdiri di Akhir Giliran pemiliknya. Bidak Stun tetap bisa dimakan, tidak dapat men-Skak, dan <strong>Raja tidak bisa terkena Stun</strong>.</td></tr>
+            <tr><td><strong>TENDANG</strong></td><td>Dorong target mundur lurus <strong>ke arah baris asal pemilik target</strong>. Jika terbentur pinggir papan atau bidak lain, dorongan berhenti sebelum halangan.</td></tr>
+            <tr><td><strong>TUKAR</strong></td><td>Menukar posisi dua bidak seketika tanpa peduli rintangan jalur. <strong>Dilarang menarget Raja!</strong></td></tr>
+            <tr><td><strong>TRAP</strong></td><td>Tandai 1 petak kosong secara <strong>terbuka</strong> memakai Penanda Trap/koin. Bertahan hingga terinjak bidak musuh pertama: bidak biasa langsung mati (jika Raja: <strong>-3 Damage Biasa</strong>), lalu penanda dibuang.</td></tr>
+            <tr><td><strong>COUNTER</strong></td><td>Kartu reaksi yang boleh dimainkan langsung <strong>di giliran lawan</strong> saat syaratnya terpenuhi (tidak masuk hitungan batas 3 kartu giliran Anda).</td></tr>
+            <tr><td><strong>CURI</strong></td><td>Mengambil sejumlah Mana dari stok lawan dan menambahkannya ke stok Anda (maks. 10 Mana).</td></tr>
+            <tr><td><strong>REVIVE</strong></td><td>Menghidupkan kembali 1 Pion yang sudah mati ke petak kosong di <strong>Baris Pion awal Anda</strong> (Baris 2 Merah / Baris 8 Biru).</td></tr>
+            <tr><td><strong>HEAL</strong></td><td>Memulihkan HP Raja (maks. 20 HP) dan menghapus efek Stun pada 1 bidak Anda.</td></tr>
+            <tr><td><strong>AREA</strong></td><td>Efek yang mengenai semua bidak musuh di petak sekeliling bidak target.</td></tr>
           </tbody>
         </table>
       </div>
