@@ -571,8 +571,8 @@
     }
 
     function addShield(target, val) {
-      state.players[target].shield += val;
-      addLog(`${label(target)} mendapat +${val} Shield (Total ${state.players[target].shield})`);
+      state.players[target].shield = Math.min(5, state.players[target].shield + val);
+      addLog(`${label(target)} mendapat +${val} Shield (Total ${state.players[target].shield}/5)`);
       updateUI();
     }
 
@@ -604,7 +604,12 @@
       const p = state.players[caster];
       if (p.cd > 0) return;
       const raja = document.getElementById(`raja-${caster}`).value;
+      if (raja === 'night' && state.round === 1) {
+        showModal('Kekebalan Ronde 1', 'Kutukan Bungkam tidak boleh dipakai di Ronde 1 karena kedua Raja masih kebal damage!');
+        return;
+      }
       p.cd = 10;
+      p.justCastUlti = true;
       const enemy = caster === 'blue' ? 'red' : 'blue';
       addLog(`${label(caster)} mengaktifkan Ultimate (${raja.toUpperCase()})!`);
 
@@ -666,7 +671,11 @@
 
     function nextTurn() {
       const ending = state.turn;
-      if (state.players[ending].cd > 0) state.players[ending].cd--;
+      if (state.players[ending].justCastUlti) {
+        state.players[ending].justCastUlti = false;
+      } else if (state.players[ending].cd > 0) {
+        state.players[ending].cd--;
+      }
 
       if (ending === 'red') state.round++;
       state.turn = ending === 'blue' ? 'red' : 'blue';
